@@ -10,7 +10,7 @@
 # with its own Postgres 18 and pgvector, published as ghcr.io/keptinventory/kept-ha.
 # It runs as uid 10001 (user `kept`) with a read-only root filesystem: the only writable paths are
 # /data (local file storage), /config (first-boot keys, D193), /owner (the database owner's
-# password, which Compose's bootstrap writes and only migrate mounts) and /tmp.
+# password, which Compose's bootstrap writes and migrate and kept mount read-only) and /tmp.
 #
 # Both installs share the pnpm store and pnpm's cache directory as BuildKit cache mounts, so a warm
 # build reuses downloaded packages. (The lockfile's supply-chain check still asks the registry for
@@ -139,6 +139,11 @@ FROM ${NODE_IMAGE} AS os-base
 # Postgres client: a build after Debian publishes the next security update fails here and the pin
 # is bumped, rather than the image quietly changing.
 #
+# ca-certificates gives restic (a Go binary) the system roots it verifies an HTTPS S3 or other
+# remote with; Node bundles its own, but without these every restic request over TLS fails with
+# "x509: certificate signed by unknown authority" and retries without end (#573). Pinned the same
+# way, to bookworm-security's version (read 2026-11-18; architecture `all`).
+#
 # Full Perl (~49 MB installed) comes only from postgresql-client-common, whose /usr/bin/pg_dump,
 # psql, … are Perl wrappers that pick a version. Kept never runs them: the PATH below puts
 # /usr/lib/postgresql/18/bin first. So Perl is purged (perl-base, which Debian requires, stays)
@@ -153,7 +158,9 @@ RUN chmod 0644 /usr/share/keyrings/pgdg.asc \
  && apt-get update \
  && apt-get install -y --no-install-recommends \
       postgresql-client-18=18.6-1.pgdg12+2 \
+      postgresql-client-common=294.pgdg12+2 \
       openssh-client=1:9.2p1-2+deb12u10 \
+      ca-certificates=20250419~deb12u2 \
  && rm -rf /var/lib/apt/lists/* /var/cache/apt/* /var/log/apt /var/log/dpkg.log
 
 COPY --from=restic /restic /usr/local/bin/restic
@@ -197,12 +204,14 @@ RUN dpkg --purge --force-depends perl libperl5.36 perl-modules-5.36 \
 # server, postgresql-common and pgvector come from the same PGDG repository and key as the client,
 # each pinned to the version in bookworm-pgdg's index for both amd64 and arm64 (read 2026-10-28:
 # postgresql-18 18.6-1.pgdg12+2, the client's own; postgresql-18-pgvector 0.8.7-1.pgdg12+1;
-# postgresql-common 293.pgdg12+1, Architecture: all). Perl and locales come back as their
+# postgresql-common 294.pgdg12+2, Architecture: all; read again 2026-11-12, when PGDG moved
+# postgresql-client-common to 294 and the unpinned client-common no longer matched common 293, so
+# client-common is now pinned with the client in os-base). Perl and locales come back as their
 # dependencies. postgresql-common is installed first and told to make no cluster: the app's start
 # script makes its own under /data (docker/ha/kept-ha-start), and nothing may live outside /data.
 FROM os-base AS ha-os
 RUN apt-get update \
- && apt-get install -y --no-install-recommends postgresql-common=293.pgdg12+1 \
+ && apt-get install -y --no-install-recommends postgresql-common=294.pgdg12+2 \
  && sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf \
  && apt-get install -y --no-install-recommends \
       postgresql-18=18.6-1.pgdg12+2 \
@@ -361,7 +370,7 @@ COPY --from=prod-deps /src/packages/mcp/node_modules ./packages/mcp/node_modules
 COPY --from=build /src/package.json ./package.json
 COPY --from=build /src/apps/server/package.json ./apps/server/package.json
 COPY --from=build /src/apps/server/dist ./apps/server/dist
-# The inventory report's fonts (D201): eight TTFs the server build converts from the @ibm/plex-*
+# The inventory report's fonts (D201): eleven TTFs the server build converts from the @ibm/plex-*
 # devDependencies, with their OFL texts. dist/ already holds the report's child renderer and
 # Typst template beside the modules that load them (src/reports/render/build-assets.ts).
 COPY --from=build /src/apps/server/assets ./apps/server/assets

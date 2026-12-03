@@ -20,7 +20,7 @@ Kept se connecte à Postgres avec quatre connexions, chacune autorisée uniqueme
 
 Chaque requête s'exécute dans une transaction qui nomme la personne connectée, et chaque politique interroge une fonction qui détermine les lieux auxquels cette personne appartient. Lorsqu'aucune personne n'est définie, les politiques ne retournent rien, donc un chemin de code qui oublie la portée échoue fermé. Un test de fuite couvrant le schéma vérifie les chemins requête, auth et worker. Les détails se trouvent dans [sécurité au niveau des lignes](/fr/developers/rls/).
 
-Cela signifie pour vous : le conteneur de service ne contient jamais la connexion du propriétaire, sauf si vous lui en fournissez une pour les sauvegardes ([sauvegardes](/fr/admin/backups/#lactiver)). Un administrateur d'instance n'a **aucun accès dans l'application** aux lieux des autres personnes ; un opérateur ayant un accès à la base de données peut contourner cela, c'est pourquoi la base de données elle-même doit rester privée au serveur.
+Cela signifie pour vous : les requêtes ne s'exécutent jamais en tant que propriétaire. Le processus qui exécute la sauvegarde nocturne détient la connexion du propriétaire, parce qu'une sauvegarde lit chaque table ([la connexion du propriétaire](/fr/admin/backups/#lactiver)) ; avec Compose, c'est le conteneur `kept`. Le propriétaire peut ce que les autres connexions ne peuvent pas : modifier le schéma et réécrire le journal d'audit. Retirer les deux lignes d'environnement et la ligne du volume du service `kept` dans `compose.yaml` l'ôte de ce conteneur, et désactive les sauvegardes propres à Kept. Un administrateur d'instance n'a **aucun accès dans l'application** aux lieux des autres personnes ; un opérateur ayant un accès à la base de données peut contourner cela, c'est pourquoi la base de données elle-même doit rester privée au serveur.
 
 ## Clés et chiffrement
 
@@ -116,7 +116,7 @@ Les fichiers stockés sont récupérés via un lien signé de cinq minutes sur u
 - **Rien concernant Kept lui-même.** Il n'y a aucune télémétrie quelconque ; la télémétrie propre à la bibliothèque de connexion est désactivée. Le suivi et le signalement des erreurs ne vont qu'à un collecteur que vous définissez
 ([surveillance](/fr/admin/observability/#suivi-et-rapport-derreurs)).
 - **La vérification de mise à jour est désactivée par défaut.** Activée, elle interroge GitHub pour la dernière version une fois par jour,
-  en n'envoyant que la requête
+  et une fois après une mise à jour, en n'envoyant que la requête
   ([mises à niveau](/fr/admin/upgrades/#savoir-quune-nouvelle-version-existe)).
 - **Ce qu'un fournisseur d'IA voit**, lorsqu'un lieu en utilise un : photos sous forme de copie ré-encodée avec EXIF et XMP supprimés (Kept refuse d'envoyer une image qui les conserve encore), le prompt fixe et les langues du lieu pour l'extraction, la question et les résultats des outils que le rôle de l'utilisateur autorise pour l'assistant, ainsi que les champs descriptifs pour la recherche sémantique. **Jamais de valeurs secrètes**,
   et jamais d'argent pour la recherche. L'enregistrement propre à Kept de chaque appel enregistre les jetons et le coût, jamais le prompt, l'image, la réponse ou la clé. Consultez [fournisseurs d'IA](/fr/users/ai-providers/).

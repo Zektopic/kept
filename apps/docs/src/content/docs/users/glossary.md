@@ -50,6 +50,10 @@ box on a shelf. A container is a thing, not a place.
 is kept, with what was found and what was missing. Also called a stocktake.
 [Counts and stocktakes](/users/counts/)
 
+## D
+
+**Draft**: a thing Capture saved without a name, not accepted yet. It waits in the Inbox until it is accepted or discarded. [Capture and the Inbox](/users/everyday-use/#capture-and-the-inbox)
+
 ## F
 
 **Furniture**: a place kind for storage furniture added with its compartments in one step: a cube
@@ -204,7 +208,7 @@ allows viewers to see it; the assistant answers but can't change anything.
 
 ## W
 
-**What's new**: the card after Kept is updated, with that release's highlights, once per person;
+**What's new**: the card after Kept is updated, with that release's highlights or fixes only, once per person;
 **Help** shows it again. [Take a tour](/users/first-run/#7-take-a-tour)
 
 ## Related

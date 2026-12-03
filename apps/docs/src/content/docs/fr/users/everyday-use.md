@@ -43,6 +43,40 @@ sections pour ce qu'il suit : **Détails**, **Documents et garanties**, **Valeur
 **Prêts**, **Réclamations**, **Liens**, **Échéances** et **Historique**. Les sections dont le
 module est désactivé dans le lieu ne s'affichent pas.
 
+## La capture et la Réception
+
+**Capture**, l'onglet du milieu sur un téléphone, enregistre un objet à partir de sa photo, à
+l'emplacement qu'indique la puce en haut. Enregistré sans nom, il commence en brouillon et attend
+dans la Réception ; avec un fournisseur d'IA, Kept le nomme à partir de la photo. Une capture que
+vous avez nommée est enregistrée telle quelle, et les valeurs que l'IA lit pour elle attendent dans
+la Réception comme suggestions.
+
+### Ce que veut dire Brouillon
+
+Un objet capturé sans nom est marqué **Brouillon** : enregistré, à son emplacement, avec sa photo
+et son ID court, mais pas encore accepté. Tant qu'il n'est pas accepté, il attend dans la **Réception**,
+les totaux de l'**Accueil** et des **Statistiques** l'ignorent, et la recherche le liste avec le
+filtre **Brouillon**. Le modifier sur sa propre page ne le termine pas ; c'est la Réception qui le
+fait.
+
+### Terminer une capture dans la Réception
+
+1. **Ouvrez la Réception** : l'onglet après **Capture** sur un téléphone, ou **Réception** dans la
+   barre latérale. **Brouillons** n'affiche que les captures qui y attendent.
+2. **Choisissez-le.** Sur un ordinateur, choisissez-le dans la liste et il s'ouvre à côté. Sur un
+   téléphone, chaque capture est une carte de la liste.
+3. **Vérifiez ses champs.** Un brouillon sans nom s'affiche comme **Objet sans nom** :
+   **Modifier**, tapez le nom, puis **Enregistrer**. Les valeurs que l'IA a lues sans les remplir
+   attendent comme suggestions : **Confirmer** ou **Refuser**, une par une. **Déplacer** et
+   **Définir le type** corrigent son emplacement et son type ; sur un téléphone, ceux-ci et
+   **Rejeter** sont sous **Plus**.
+4. **Accepter** ou **Rejeter**. **Accepter** le termine, une fois qu'il a un nom et que chaque
+   suggestion est confirmée ou refusée ; **Enregistrer** après **Modifier** le termine aussi.
+   **Rejeter** l'envoie à la corbeille avec ses photos, où il peut être restauré pendant 30 jours.
+
+Pour en terminer plusieurs à la fois, cochez-les, puis **Accepter les noms**. Les brouillons sans
+nom, ou avec des valeurs à confirmer, restent à vérifier.
+
 ## ID courts et étiquettes
 
 Détails complets : [ID courts et étiquettes](/fr/users/short-ids/).
@@ -76,6 +110,7 @@ entier. Sur ordinateur, ⌘K ou Ctrl+K ouvre la même recherche depuis n'importe
 
 - **Déplacer** sur un objet choisit le nouvel emplacement ou la nouvelle boîte. Un déplacement
   vers un autre lieu auquel vous appartenez avertit ceux qui risquent de perdre l'objet de vue.
+- Dans **Déplacer**, le × de **Lieu** ou de **Pièce, endroit ou boîte** vide le champ et ouvre sa liste : il suffit de taper pour chercher le nouveau ; vider **Lieu** vide aussi **Pièce, endroit ou boîte**. **Scannez une étiquette**, juste à côté, lit l'étiquette d'un emplacement ou d'une boîte, et **Déplacer ici** est prêt : scannez la boîte, **Déplacer**, scannez l'étagère, **Déplacer ici**. Une étiquette d'un autre lieu est refusée tant que vous n'avez pas choisi ce lieu ou vidé **Lieu**.
 - **Le plateau** : **Prendre** plusieurs objets (depuis leur menu, ou par scan), puis ouvrir la
   destination et **Déplacer ici**, ou **Scanner la destination**. Le plateau reste avec vous
   hors ligne.

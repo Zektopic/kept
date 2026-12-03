@@ -117,7 +117,7 @@ function useItems(extra: Item[] = []): Item[] {
   if (thing.isContainer && can('things.mark-seen'))
     items.push({ id: 'box-check', label: t`Box check`, icon: <CheckCircleIcon /> });
   // Scan sessions (#168): count a box's labels in one walk (a viewer's count is a check), or pack.
-  if (thing.isContainer && can('content.view'))
+  if (thing.isContainer && can('content.view') && moduleOn('counts'))
     items.push({ id: 'scan-count', label: t`Count this box`, icon: <QrIcon /> });
   if (thing.isContainer && edit)
     items.push({ id: 'scan-pack', label: t`Pack into this box`, icon: <QrIcon /> });
@@ -402,7 +402,7 @@ export function ActionMenu({
         <Popover
           placement="bottom end"
           offset={6}
-          className="z-50 min-w-64 rounded-[10px] border border-line bg-surface shadow-[0_10px_30px_rgba(0,0,0,.14)] outline-none"
+          className="z-50 min-w-64 overflow-y-auto rounded-[10px] border border-line bg-surface shadow-[0_10px_30px_rgba(0,0,0,.14)] outline-none"
         >
           <Items items={items} onAction={onAction} />
         </Popover>

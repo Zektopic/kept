@@ -23,6 +23,7 @@ import { createMockApi, MockReply } from '@/api/mock/server';
 import { AppProviders } from '@/app-providers';
 import { ContentsList, contentsSearch } from '@/components/places/contents-list';
 import { activateLocale } from '@/i18n/i18n';
+import { setPlaceTreeBeside, setSidebarPref } from '@/lib/prefs';
 import { pageStore } from '@/pwa/page-store';
 import { findHeading, pathOf, renderApp } from '@/test/app';
 import { openFilters } from '@/test/filters';
@@ -683,6 +684,18 @@ describe('select and trash (#294)', () => {
     expect(deleted()).toEqual([null, null]);
   });
 
+  it('offers Move to Trash for things selected inside a box (discussion #183)', async () => {
+    const { user } = await renderApp(`/t/${T.cableBox}`);
+    await findHeading('Cable box');
+    await user.click(await screen.findByRole('button', { name: 'Select' }));
+    await user.click((await screen.findAllByRole('checkbox'))[0] as HTMLElement);
+    const bar = await screen.findByRole('toolbar', { name: 'Selection' });
+    // Off while it loads (it is fetched on demand), then on.
+    await waitFor(() =>
+      expect(within(bar).getByRole('button', { name: 'Move to Trash' })).toBeEnabled(),
+    );
+  });
+
   it('asks what happens to what is inside a box first', async () => {
     const { user, mock } = await renderApp(`/loc/${IDS.home}`);
     const dialog = await pick(user, ['Select Galaxy S23', 'Select Cable box']);
@@ -1318,6 +1331,97 @@ describe('inside a location', () => {
         screen.queryByText((_, el) => el?.tagName === 'SUMMARY' && el.textContent === 'All places'),
       ).toBeNull();
     } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('keeps the outline beside the page at a tablet width once Always beside is chosen (#505)', async () => {
+    // 900 px: the sidebar's width, under the 1280 px the outline docks at by default.
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q === '(min-width: 768px)',
+      media: q,
+      onchange: null,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+      dispatchEvent: () => false,
+    }));
+    const outline = () =>
+      screen.queryByText((_, el) => el?.tagName === 'SUMMARY' && el.textContent === 'All places');
+    try {
+      await renderApp(`/p/${P.deskDrawer}`);
+      await findHeading('Desk drawer');
+      // By default it is in the page below 1280 px.
+      await waitFor(() => expect(outline()).not.toBeNull());
+      expect(screen.queryByRole('navigation', { name: 'Places in Home' })).toBeNull();
+      setPlaceTreeBeside('always');
+      const panel = await screen.findByRole('navigation', { name: 'Places in Home' });
+      expect(within(panel).getByRole('link', { current: 'page' })).toHaveTextContent('Desk drawer');
+      expect(screen.getByRole('button', { name: 'Collapse places' })).toBeInTheDocument();
+      expect(outline()).toBeNull();
+    } finally {
+      setPlaceTreeBeside('wide');
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('with the sidebar open, Always beside waits for 1024 px: the page keeps a phone’s width (#505)', async () => {
+    let widths = ['(min-width: 768px)'];
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: widths.includes(q),
+      media: q,
+      onchange: null,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+      dispatchEvent: () => false,
+    }));
+    setPlaceTreeBeside('always');
+    setSidebarPref('expanded');
+    try {
+      const { unmount } = await renderApp(`/p/${P.deskDrawer}`);
+      await findHeading('Desk drawer');
+      // 900 px with the 240 px sidebar open: inside the page.
+      await screen.findByText(
+        (_, el) => el?.tagName === 'SUMMARY' && el.textContent === 'All places',
+      );
+      expect(screen.queryByRole('navigation', { name: 'Places in Home' })).toBeNull();
+      unmount();
+      // 1100 px: beside it.
+      widths = ['(min-width: 768px)', '(min-width: 1024px)'];
+      await renderApp(`/p/${P.deskDrawer}`);
+      await findHeading('Desk drawer');
+      await screen.findByRole('navigation', { name: 'Places in Home' });
+    } finally {
+      setPlaceTreeBeside('wide');
+      setSidebarPref('auto');
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('a phone keeps the outline in the page even with Always beside (#505)', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: false,
+      media: q,
+      onchange: null,
+      addEventListener() {},
+      removeEventListener() {},
+      addListener() {},
+      removeListener() {},
+      dispatchEvent: () => false,
+    }));
+    setPlaceTreeBeside('always');
+    try {
+      await renderApp(`/p/${P.deskDrawer}`);
+      await findHeading('Desk drawer');
+      await screen.findByText(
+        (_, el) => el?.tagName === 'SUMMARY' && el.textContent === 'All places',
+      );
+      expect(screen.queryByRole('navigation', { name: 'Places in Home' })).toBeNull();
+    } finally {
+      setPlaceTreeBeside('wide');
       vi.unstubAllGlobals();
     }
   });

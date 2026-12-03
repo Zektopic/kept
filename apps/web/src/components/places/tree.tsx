@@ -14,7 +14,7 @@ import { comparePlaceSiblings } from '@kept/shared';
 import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from '@tanstack/react-router';
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import type { BoxNode, PlaceNode } from '@/api/inventory/types';
 import { ChevronDownIcon } from '@/components/icons';
 import { TypeIcon } from '@/components/type-icon';
@@ -24,6 +24,7 @@ import { cn } from '@/lib/utils';
 import { childrenOf } from './api';
 import { foldableIds, isFoldedAll, keptOpen, nestEntries, type TreeItem } from './fold';
 import { placeIcon, usePlaceName } from './labels';
+import { useTreeScroll } from './tree-scroll';
 import { usePlaceFolds } from './use-place-folds';
 
 export type TreeRow = { place: PlaceNode; depth: number };
@@ -256,10 +257,11 @@ export function PlaceTree({
 
 /**
  * The location's places as a panel beside the page (1.1, the maintainer's "railing" sidebar):
- * always open, the location heading it and the current place marked. Pages show it from 1280 px
- * (`useMediaQuery(DOCKED)`), and the collapsed outline below that. Each place folds (#358), and
- * the header folds or opens them all. Page's column gives it a width to drag and a rail to fold
- * to (#427, PageAside).
+ * always open, the location heading it and the current place marked. Pages show it from 1280 px,
+ * or from 768 px by choice (`usePlaceTreeBeside`, #505), and the collapsed outline otherwise.
+ * Each place folds (#358), and the header folds or opens them all. Page's column gives it a width
+ * to drag and a rail to fold to (#427, PageAside). It keeps its scroll from page to page and ends
+ * a tall tree with Back to top (#574, tree-scroll.ts).
  */
 export function PlacesPanel({
   places,
@@ -276,16 +278,22 @@ export function PlacesPanel({
   const rows = useMemo(() => treeEntries(places, boxes), [places, boxes]);
   const folding = useFolding(places, boxes, currentId, location.id, rows);
   const name = location.name;
+  const nav = useRef<HTMLElement>(null);
+  const { tall, toTop } = useTreeScroll(nav, location.id, currentId);
   return (
-    <nav aria-label={t`Places in ${name}`} className="grid gap-1">
+    <nav ref={nav} aria-label={t`Places in ${name}`} className="grid gap-1">
       {/* Stays in view as the rows scroll under it. The room at its start is for the column's
-          fold button (PageAside), which holds its place whether the panel is open or not. */}
-      <div className="sticky top-0 z-[1] flex items-center gap-1 bg-paper ps-10 pointer-coarse:ps-11">
+          fold button (PageAside), which holds its place whether the panel is open or not.
+          The name and Fold all wrap as a pair (#462, as the box rows since #431): the name asks
+          for its whole width first, so when both don't fit the button goes under it, at its
+          start, and the name keeps the line in whole words. overflow-wrap:anywhere is for a
+          word too long for that line. */}
+      <div className="sticky top-0 z-[1] flex flex-wrap items-center gap-x-1 bg-paper ps-10 pointer-coarse:ps-11">
         <Link
           to="/loc/$id"
           params={{ id: location.address ?? location.id }}
           aria-current={currentId === undefined ? 'page' : undefined}
-          className="flex min-h-10 min-w-0 flex-1 items-center rounded-lg px-2 font-semibold text-[14px] text-ink outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-info aria-[current=page]:bg-sunken"
+          className="flex min-h-10 min-w-0 flex-auto items-center rounded-lg px-2 font-semibold text-[14px] text-ink outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-info aria-[current=page]:bg-sunken"
         >
           <bdi className="[overflow-wrap:anywhere]">{name}</bdi>
         </Link>
@@ -299,6 +307,17 @@ export function PlacesPanel({
           look={LOOKS.panel}
         />
       </ul>
+      {/* #574: one control after the last row, only when the tree is taller than its column. Its
+          room is there either way: the panel learns it is tall only after it is drawn, and a
+          scroll restored before then would stop short by the button's height. */}
+      <div className="flex h-10 items-center pointer-coarse:h-12">
+        {tall ? (
+          <Button variant="ghost" size="small" onPress={toTop} className="pointer-coarse:min-h-10">
+            <ChevronDownIcon aria-hidden="true" className="size-4 rotate-180" />
+            <Trans>Back to top</Trans>
+          </Button>
+        ) : null}
+      </div>
     </nav>
   );
 }

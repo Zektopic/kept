@@ -23,8 +23,12 @@ funzione a quali luoghi quella persona appartiene. Quando nessuna persona è imp
 nulla, quindi un percorso di codice che dimentica il contesto fallisce in modo sicuro. Un test anti-perdita a livello di schema verifica i
 percorsi di richiesta, autenticazione e worker. I dettagli sono in [sicurezza a livello di riga](/it/developers/rls/).
 
-Cosa significa per te: il container di servizio non conserva mai l'account del proprietario, a meno che non gliene dia uno
-per i backup ([Backup](/it/admin/backups/#come-attivarlo)). Un amministratore dell'istanza non ha **nessun accesso dall'app**
+Cosa significa per te: le richieste non vengono mai eseguite come proprietario. Il processo che esegue il backup
+notturno conserva il login del proprietario, perché un backup legge ogni tabella
+([il login del proprietario](/it/admin/backups/#come-attivarlo)); con Compose è il container `kept`.
+Il proprietario può ciò che gli altri login non possono: cambiare lo schema e riscrivere il registro di audit.
+Togliere le due righe di ambiente e la riga del volume dal servizio `kept` in `compose.yaml` lo toglie da quel
+container, e disattiva i backup di Kept. Un amministratore dell'istanza non ha **nessun accesso dall'app**
 ai luoghi di altre persone; un operatore con accesso al database può aggirarlo, ed è per questo che il database stesso
 deve restare privato al server.
 
@@ -165,7 +169,7 @@ policy `nosniff` e `default-src 'none'; sandbox`, e come download a meno che il 
   disattivata. Tracciamento e segnalazione degli errori vanno solo a un collector che imposti
   ([monitoraggio](/it/admin/observability/#tracciamento-e-segnalazione-degli-errori)).
 - **Il controllo aggiornamenti è disattivato per default.** Se attivo, chiede a GitHub l'ultima release una volta al
-  giorno, inviando solo la richiesta ([aggiornamenti](/it/admin/upgrades/#sapere-se-cè-una-nuova-versione)).
+  giorno, e una volta dopo un aggiornamento, inviando solo la richiesta ([aggiornamenti](/it/admin/upgrades/#sapere-se-cè-una-nuova-versione)).
 - **Cosa vede un provider IA**, quando un luogo ne usa uno: le foto come copia ricodificata con EXIF e XMP rimossi
   (Kept rifiuta di inviare un'immagine che li ha ancora), il prompt fisso e le lingue del luogo per l'estrazione, la
   domanda e i risultati degli strumenti che il ruolo di chi chiede consente all'assistente, e i campi descrittivi per la

@@ -50,6 +50,10 @@ scatola su un ripiano. Un contenitore è un oggetto, non un posto.
 è conservata, con ciò che è stato trovato e ciò che mancava. Chiamata anche inventario.
 [Conte e inventari](/it/users/counts/)
 
+## D
+
+**Bozza**: un oggetto salvato senza nome da Acquisisci, non ancora accettato. Attende in In arrivo finché non viene accettato o scartato. [Acquisire e In arrivo](/it/users/everyday-use/#acquisire-e-in-arrivo)
+
 ## F
 
 **Mobili**: un tipo di posto per mobili contenitori aggiunti con i loro comparti in un passaggio: una scaffalatura a cubi,
@@ -204,7 +208,7 @@ permetta ai visualizzatori di vederli; l’assistente risponde ma non può modif
 
 ## W
 
-**Novità**: la scheda che appare dopo l’aggiornamento di Kept, con i punti salienti di quel rilascio, una volta per persona;
+**Novità**: la scheda che appare dopo l’aggiornamento di Kept, con i punti salienti di quel rilascio o solo le sue correzioni, una volta per persona;
 **Aiuto** la mostra di nuovo. [Fai un tour](/it/users/first-run/#7-fai-il-tour)
 
 ## Correlati

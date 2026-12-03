@@ -71,13 +71,20 @@ export function Page({
 }: {
   title: ReactNode;
   /** Where the back arrow goes. Phones show it; the desktop has the sidebar. */
-  back?: LinkProps['to'] | { to: LinkProps['to']; params?: Record<string, string> };
+  back?:
+    | LinkProps['to']
+    | {
+        to: LinkProps['to'];
+        params?: Record<string, string>;
+        /** A list's filters to land on, e.g. the Counts list in the right location. */
+        search?: Record<string, string>;
+      };
   actions?: ReactNode;
   /** A small line above the title on desktop, e.g. the location name. */
   eyebrow?: ReactNode;
   /**
-   * A column beside the page that stays in view (1.1: a location's places, from 1280 px). Its
-   * width can be dragged and it folds to a rail (#427): see PageAside.
+   * A column beside the page that stays in view (1.1: a location's places, from 1280 px, or from
+   * 768 px by choice, #505). Its width can be dragged and it folds to a rail (#427): see PageAside.
    */
   aside?: ReactNode;
   children: ReactNode;

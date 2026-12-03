@@ -50,6 +50,10 @@ verschachteln, eine Kiste in einer Kiste auf einem Regal. Ein Behälter ist ein 
 dem, was gefunden wurde, und was fehlte. Auch als Bestandsaufnahme bezeichnet.
 [Zählen und Bestandsaufnahmen](/de/users/counts/)
 
+## D
+
+**Entwurf**: ein Ding, das Erfassen ohne Namen gespeichert hat und das noch nicht übernommen ist. Es wartet im Eingang, bis es übernommen oder verworfen wird. [Erfassen und der Eingang](/de/users/everyday-use/#erfassen-und-der-eingang)
+
 ## F
 
 **Möbel**: eine Ortsart für Aufbewahrungsmöbel, die mit ihren Fächern in einem Schritt hinzugefügt wird: ein
@@ -204,7 +208,7 @@ lässt Betrachter es sehen; der Assistent antwortet, kann aber nichts ändern.
 
 ## W
 
-**Was ist neu**: die Karte nach einer Aktualisierung von Kept, mit den Highlights dieser Version, einmal pro Person;
+**Was ist neu**: die Karte nach einer Aktualisierung von Kept, mit den Highlights dieser Version oder nur ihren Fehlerbehebungen, einmal pro Person;
 **Hilfe** zeigt sie wieder. [Eine Tour machen](/de/users/first-run/#7-eine-tour-machen)
 
 ## Verwandtes

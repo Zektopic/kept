@@ -23,8 +23,12 @@ function which locations that person belongs to. When no person is set, the poli
 nothing, so a code path that forgets the scope fails closed. A schema-wide leak test checks the
 request, auth and worker paths. The depth is in [row-level security](/developers/rls/).
 
-What this means for you: the serving container never holds the owner's login unless you give it
-one for backups ([backups](/admin/backups/#turning-it-on)). An instance admin has **no in-app
+What this means for you: requests never run as the owner. The process that runs the nightly
+backup holds the owner's login, because a backup reads every table
+([the owner login](/admin/backups/#the-owner-login)); with Compose that is the `kept` container.
+The owner can do what the other logins can't: change the schema and rewrite the audit log.
+Removing the two environment lines and the volume line from the `kept` service in `compose.yaml`
+takes it out of that container, and turns Kept's own backups off. An instance admin has **no in-app
 access** to other people's locations; an operator with database access can bypass that, which is
 why the database itself must stay private to the server.
 
@@ -169,7 +173,7 @@ Kept's own re-encoded JPEGs. Exported CSV cells that start like a formula are ne
   telemetry is switched off. Tracing and error reporting go only to a collector you set
   ([monitoring](/admin/observability/#tracing-and-error-reporting)).
 - **The update check is off by default.** On, it asks GitHub for the latest release once a day,
-  sending nothing but the request ([upgrades](/admin/upgrades/#knowing-theres-a-new-version)).
+  and once after an upgrade, sending nothing but the request ([upgrades](/admin/upgrades/#knowing-theres-a-new-version)).
 - **What an AI provider sees**, when a location uses one: photos as a re-encoded copy with
   EXIF and XMP removed (Kept refuses to send an image that still has them), the fixed prompt and
   the location's languages for extraction, the question and the tool results the asker's role

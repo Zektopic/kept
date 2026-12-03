@@ -88,8 +88,8 @@ msgstr "yêu cầu vượt quá giới hạn gói cho phép trong một phút"
 msgid "…this one"
 msgstr "…cái này"
 
-msgid "· inherited"
-msgstr "· được kế thừa"
+msgid ", inherited"
+msgstr ", được kế thừa"
 
 msgid "“{clash}” is already a field of this type, one it inherits from, or one below it. Pick another key."
 msgstr "“{clash}” đã là một trường của loại này, một trường nó kế thừa, hoặc một trường bên dưới nó. Hãy chọn khóa khác."
@@ -136,8 +136,8 @@ msgstr "{0, plural, one {# đồ vật} other {# đồ vật}}"
 msgid "{0, plural, one {Also affects # location you can't see.} other {Also affects # locations you can't see.}}"
 msgstr "{0, plural, one {Cũng ảnh hưởng đến # địa điểm bạn không thấy.} other {Cũng ảnh hưởng đến # địa điểm bạn không thấy.}}"
 
-msgid "{0, plural, one {Box inside · # thing, not opened} other {Box inside · # things, not opened}}"
-msgstr "{0, plural, one {Hộp bên trong · # đồ vật, chưa mở} other {Hộp bên trong · # đồ vật, chưa mở}}"
+msgid "{0, plural, one {Box inside, # thing, not opened} other {Box inside, # things, not opened}}"
+msgstr "{0, plural, one {Hộp bên trong, # đồ vật, chưa mở} other {Hộp bên trong, # đồ vật, chưa mở}}"
 
 msgid "{0, plural, one {Carrying #} other {Carrying #}}"
 msgstr "{0, plural, one {Đang mang #} other {Đang mang #}}"
@@ -265,8 +265,8 @@ msgstr "{first} sẽ không còn thấy {it}."
 msgid "{group} group"
 msgstr "Nhóm {group}"
 
-msgid "{group} group · shared by {shared}"
-msgstr "Nhóm {group} · được chia sẻ bởi {shared}"
+msgid "{group} group, shared by {shared}"
+msgstr "Nhóm {group}, được chia sẻ bởi {shared}"
 
 msgid "{inviter} invites you to"
 msgstr "{inviter} mời bạn tham gia"
@@ -337,8 +337,8 @@ msgstr "{n} dòng cần liên kết"
 msgid "{n} rows in audit_events_default. Move them into their month's partition as kept_owner; the alert then resolves."
 msgstr "{n} hàng trong audit_events_default. Hãy chuyển chúng vào phân vùng theo tháng của chúng với vai trò kept_owner; cảnh báo sẽ được giải quyết sau đó."
 
-msgid "{name} · Location settings"
-msgstr "{name} · Cài đặt địa điểm"
+msgid "{name}, Location settings"
+msgstr "{name}, Cài đặt địa điểm"
 
 msgid "{name} asks for two-factor. You can join now; it stays hidden until you add a passkey or an authenticator app."
 msgstr "{name} yêu cầu xác thực hai yếu tố. Bạn có thể tham gia ngay; nó vẫn ẩn cho đến khi bạn thêm khóa truy cập hoặc ứng dụng xác thực."
@@ -388,11 +388,11 @@ msgstr "{place} yêu cầu mọi người dùng xác thực hai yếu tố. Họ
 msgid "{places, plural, one {# place} other {# places}}"
 msgstr "{places, plural, one {# vị trí} other {# vị trí}}"
 
-msgid "{provider} isn't answering · retrying at {0}"
-msgstr "{provider} không phản hồi · đang thử lại lúc {0}"
+msgid "{provider} isn't answering, retrying at {0}"
+msgstr "{provider} không phản hồi, đang thử lại lúc {0}"
 
-msgid "{provider} rejected the key · Replace it in AI settings"
-msgstr "{provider} đã từ chối khóa · Hãy thay nó trong cài đặt AI"
+msgid "{provider} rejected the key. Replace it in AI settings"
+msgstr "{provider} đã từ chối khóa. Hãy thay nó trong cài đặt AI"
 
 msgid "{repointed, plural, one {# thing changed type.} other {# things changed type.}}"
 msgstr "{repointed, plural, one {# đồ vật đã đổi loại.} other {# đồ vật đã đổi loại.}}"
@@ -415,8 +415,8 @@ msgstr "{synced, plural, one {# đã đồng bộ} other {# đã đồng bộ}}"
 msgid "{target} belongs to someone else's account: its type, tags and purchase are copied there."
 msgstr "{target} thuộc về tài khoản của người khác: loại, thẻ và thông tin mua hàng của nó được sao chép sang đó."
 
-msgid "{thingName} · {meterName}"
-msgstr "{thingName} · {meterName}"
+msgid "{thingName}, {meterName}"
+msgstr "{thingName}, {meterName}"
 
 msgid "{things, plural, one {# thing} other {# things}}"
 msgstr "{things, plural, one {# đồ vật} other {# đồ vật}}"
@@ -442,8 +442,8 @@ msgstr "{waiting, plural, one {# đang chờ đồng bộ} other {# đang chờ 
 msgid "{waiting, plural, one {Open to finish syncing (#).} other {Open to finish syncing (#).}}"
 msgstr "{waiting, plural, one {Mở ra để hoàn tất đồng bộ (#).} other {Mở ra để hoàn tất đồng bộ (#).}}"
 
-msgid "{when} · {count} captured · <0>{where}</0>"
-msgstr "{when} · {count} đã chụp · <0>{where}</0>"
+msgid "{when}, {count} captured, <0>{where}</0>"
+msgstr "{when}, {count} đã chụp, <0>{where}</0>"
 
 msgid "{who} (you)"
 msgstr "{who} (bạn)"
@@ -508,8 +508,8 @@ msgstr "+ ảnh vào đồ vật này"
 msgid "× {0}"
 msgstr "× {0}"
 
-msgid "<0>{0}</0> · {when}"
-msgstr "<0>{0}</0> · {when}"
+msgid "<0>{0}</0>, {when}"
+msgstr "<0>{0}</0>, {when}"
 
 msgid "<0>{0}</0> has {inside} inside. What should happen to them?"
 msgstr "<0>{0}</0> có {inside} bên trong. Nên làm gì với chúng?"
@@ -529,11 +529,11 @@ msgstr "<0>{entity}</0> đã bị đưa vào thùng rác bởi <1>{by}</1>."
 msgid "<0>{seen}</0> receipt"
 msgstr "Biên lai <0>{seen}</0>"
 
-msgid "<0>{thingName}</0> · {meterName}"
-msgstr "<0>{thingName}</0> · {meterName}"
+msgid "<0>{thingName}</0>, {meterName}"
+msgstr "<0>{thingName}</0>, {meterName}"
 
-msgid "<0>{timezone} · {currency}</0> from this device. Change these and single modules in Location settings."
-msgstr "<0>{timezone} · {currency}</0> từ thiết bị này. Hãy thay đổi các mục này và từng mô-đun trong Cài đặt địa điểm."
+msgid "<0>{timezone}, {currency}</0> from this device. Change these and single modules in Location settings."
+msgstr "<0>{timezone}, {currency}</0> từ thiết bị này. Hãy thay đổi các mục này và từng mô-đun trong Cài đặt địa điểm."
 
 msgid "<0>{vendor}</0> receipt"
 msgstr "Biên lai <0>{vendor}</0>"
@@ -724,8 +724,8 @@ msgstr "Phụ kiện của"
 msgid "Account"
 msgstr "Tài khoản"
 
-msgid "Account settings · Types"
-msgstr "Cài đặt tài khoản · Các loại"
+msgid "Account settings, Types"
+msgstr "Cài đặt tài khoản, Các loại"
 
 msgid "Account-wide"
 msgstr "Toàn tài khoản"
@@ -739,8 +739,8 @@ msgstr "Hành động"
 msgid "Actions for {name}"
 msgstr "Hành động cho {name}"
 
-msgid "Active {active} · signed in {since}"
-msgstr "Đang hoạt động {active} · đã đăng nhập từ {since}"
+msgid "Active {active}, signed in {since}"
+msgstr "Đang hoạt động {active}, đã đăng nhập từ {since}"
 
 msgid "Active {when}"
 msgstr "Đang hoạt động {when}"
@@ -907,11 +907,11 @@ msgstr "AI trong địa điểm này"
 msgid "AI is paused"
 msgstr "AI đã tạm dừng"
 
-msgid "AI isn't working here · ask {0}"
-msgstr "AI không hoạt động ở đây · hãy hỏi {0}"
+msgid "AI isn't working here, ask {0}"
+msgstr "AI không hoạt động ở đây, hãy hỏi {0}"
 
-msgid "AI isn't working here · ask an admin"
-msgstr "AI không hoạt động ở đây · hãy hỏi quản trị viên"
+msgid "AI isn't working here, ask an admin"
+msgstr "AI không hoạt động ở đây, hãy hỏi quản trị viên"
 
 msgid "AI paused"
 msgstr "AI đã tạm dừng"
@@ -1006,11 +1006,11 @@ msgstr "Lưu trữ hoặc xóa nhà này."
 msgid "Archived fields"
 msgstr "Các trường đã lưu trữ"
 
-msgid "Archived fields · {0}"
-msgstr "Các trường đã lưu trữ · {0}"
+msgid "Archived fields, {0}"
+msgstr "Các trường đã lưu trữ, {0}"
 
-msgid "Archived fields · values are kept"
-msgstr "Các trường đã lưu trữ · giá trị vẫn được giữ"
+msgid "Archived fields, values are kept"
+msgstr "Các trường đã lưu trữ, giá trị vẫn được giữ"
 
 msgid "As a room or spot it can't keep its {lost}. They are removed; its history stays."
 msgstr "Là một phòng hoặc vị trí, nó không thể giữ {lost} của nó. Chúng sẽ bị xóa; lịch sử của nó vẫn còn."
@@ -1120,6 +1120,7 @@ msgstr "Kết quả khớp nhất trước"
 msgid "Between 1 and {0}."
 msgstr "Từ 1 đến {0}."
 
+#: src/components/things/move-scan.tsx
 msgid "Blank label"
 msgstr "Nhãn trống"
 
@@ -1141,14 +1142,14 @@ msgstr "Hộp 3"
 msgid "Box check"
 msgstr "Kiểm tra hộp"
 
-msgid "Box check · in progress"
-msgstr "Kiểm tra hộp · đang thực hiện"
+msgid "Box check, in progress"
+msgstr "Kiểm tra hộp, đang thực hiện"
 
 msgid "Box check done"
 msgstr "Kiểm tra hộp xong"
 
-msgid "Box inside · not opened"
-msgstr "Hộp bên trong · chưa mở"
+msgid "Box inside, not opened"
+msgstr "Hộp bên trong, chưa mở"
 
 msgid "Boxes"
 msgstr "Các hộp"
@@ -1195,17 +1196,17 @@ msgstr "Trình duyệt chỉ cho phép máy ảnh, cài đặt ứng dụng, th�
 msgid "Built in"
 msgstr "Tích hợp sẵn"
 
-msgid "Built in · Customise it to rename it or give it fields"
-msgstr "Tích hợp sẵn · Tùy chỉnh nó để đổi tên hoặc thêm trường"
+msgid "Built in. Customise it to rename it or give it fields"
+msgstr "Tích hợp sẵn. Tùy chỉnh nó để đổi tên hoặc thêm trường"
 
-msgid "Built in · read-only · its fields are listed above"
-msgstr "Tích hợp sẵn · chỉ đọc · các trường của nó được liệt kê ở trên"
+msgid "Built in, read-only. Its fields are listed above"
+msgstr "Tích hợp sẵn, chỉ đọc. Các trường của nó được liệt kê ở trên"
 
-msgid "Built in · read-only until you customise it"
-msgstr "Tích hợp sẵn · chỉ đọc cho đến khi bạn tùy chỉnh nó"
+msgid "Built in, read-only until you customise it"
+msgstr "Tích hợp sẵn, chỉ đọc cho đến khi bạn tùy chỉnh nó"
 
-msgid "Built-in field group · read-only"
-msgstr "Nhóm trường tích hợp sẵn · chỉ đọc"
+msgid "Built-in field group, read-only"
+msgstr "Nhóm trường tích hợp sẵn, chỉ đọc"
 
 msgid "Built-in types are customised first: use Customise to make an editable copy."
 msgstr "Các loại tích hợp sẵn được tùy chỉnh trước: hãy dùng Tùy chỉnh để tạo một bản sao có thể chỉnh sửa."
@@ -1219,8 +1220,8 @@ msgstr "Đi kèm với"
 msgid "Buttons"
 msgstr "Các nút"
 
-msgid "By {by} · link expires {expires}"
-msgstr "Bởi {by} · liên kết hết hạn {expires}"
+msgid "By {by}, link expires {expires}"
+msgstr "Bởi {by}, liên kết hết hạn {expires}"
 
 msgid "by {groupName}"
 msgstr "bởi {groupName}"
@@ -1361,8 +1362,8 @@ msgstr "Đổi email của bạn"
 msgid "Changed"
 msgstr "Đã thay đổi"
 
-msgid "changed · value not recorded"
-msgstr "đã thay đổi · giá trị không được ghi lại"
+msgid "changed, value not recorded"
+msgstr "đã thay đổi, giá trị không được ghi lại"
 
 msgid "Changed a file on {name}"
 msgstr "Đã thay đổi một tệp trên {name}"
@@ -1611,8 +1612,8 @@ msgstr "Chuyển thành phòng hoặc vị trí"
 msgid "Copied"
 msgstr "Đã sao chép"
 
-msgid "Copied · logged"
-msgstr "Đã sao chép · đã ghi nhật ký"
+msgid "Copied, logged"
+msgstr "Đã sao chép, đã ghi nhật ký"
 
 msgid "Copy"
 msgstr "Sao chép"
@@ -1860,8 +1861,8 @@ msgstr "Xóa chúng"
 msgid "Deleted {0}"
 msgstr "Đã xóa {0}"
 
-msgid "Deleted {deletedOn} · gone for good on {purgeOn}"
-msgstr "Đã xóa {deletedOn} · sẽ mất vĩnh viễn vào {purgeOn}"
+msgid "Deleted {deletedOn}, gone for good on {purgeOn}"
+msgstr "Đã xóa {deletedOn}, sẽ mất vĩnh viễn vào {purgeOn}"
 
 msgid "Deleted {name}"
 msgstr "Đã xóa {name}"
@@ -2173,8 +2174,8 @@ msgstr "Mọi người có thể làm quản trị viên thì đã là quản tr
 msgid "Everyone's"
 msgstr "Của mọi người"
 
-msgid "Everyone's · {0}"
-msgstr "Của mọi người · {0}"
+msgid "Everyone's, {0}"
+msgstr "Của mọi người, {0}"
 
 msgid "Everything else"
 msgstr "Mọi thứ khác"
@@ -2315,8 +2316,8 @@ msgstr "Hoàn tất kiểm tra"
 msgid "Finish setup"
 msgstr "Hoàn tất thiết lập"
 
-msgid "First {first} · last {last}"
-msgstr "Lần đầu {first} · lần cuối {last}"
+msgid "First {first}, last {last}"
+msgstr "Lần đầu {first}, lần cuối {last}"
 
 msgid "First account"
 msgstr "Tài khoản đầu tiên"
@@ -2354,8 +2355,8 @@ msgstr "Quên mật khẩu của bạn?"
 msgid "Found"
 msgstr "Đã tìm thấy"
 
-msgid "Found here · moves into this box"
-msgstr "Tìm thấy ở đây · chuyển vào hộp này"
+msgid "Found here, moves into this box"
+msgstr "Tìm thấy ở đây, chuyển vào hộp này"
 
 msgid "Found here, from elsewhere"
 msgstr "Tìm thấy ở đây, từ nơi khác"
@@ -2375,14 +2376,14 @@ msgstr "Từ {0}"
 msgid "From {from}"
 msgstr "Từ {from}"
 
-msgid "From {from} · inherited"
-msgstr "Từ {from} · được kế thừa"
+msgid "From {from}, inherited"
+msgstr "Từ {from}, được kế thừa"
 
 msgid "From the {kindLabel} template. Rename, remove or add; change them any time."
 msgstr "Từ mẫu {kindLabel}. Đổi tên, xóa hoặc thêm; thay đổi chúng bất cứ lúc nào."
 
-msgid "From the label · tap to change"
-msgstr "Từ nhãn · chạm để thay đổi"
+msgid "From the label, tap to change"
+msgstr "Từ nhãn, chạm để thay đổi"
 
 msgid "From this phone, as of last sync {0}"
 msgstr "Từ điện thoại này, tính đến lần đồng bộ cuối {0}"
@@ -2570,8 +2571,8 @@ msgstr "Chưa có lần sao lưu nào thành công. Lần chạy thành công ti
 msgid "History rows landed outside a monthly partition"
 msgstr "Các hàng lịch sử rơi ra ngoài phân vùng theo tháng"
 
-msgid "Hold steady · fill the frame · original kept"
-msgstr "Giữ máy ổn định · lấp đầy khung hình · giữ lại bản gốc"
+msgid "Hold steady, fill the frame, original kept"
+msgstr "Giữ máy ổn định, lấp đầy khung hình, giữ lại bản gốc"
 
 msgid "Home"
 msgstr "Trang chủ"
@@ -3002,8 +3003,8 @@ msgstr "Kept chưa sẵn sàng nhận tệp trên thiết bị này. Giờ thì 
 msgid "Key"
 msgstr "Khóa"
 
-msgid "Key <0>{0}</0> · {1}"
-msgstr "Khóa <0>{0}</0> · {1}"
+msgid "Key <0>{0}</0>, {1}"
+msgstr "Khóa <0>{0}</0>, {1}"
 
 msgid "Keyboard shortcuts"
 msgstr "Phím tắt"
@@ -3087,11 +3088,11 @@ msgstr "Trả lời gần nhất: {lastConfirm}"
 msgid "Last day"
 msgstr "Ngày cuối"
 
-msgid "Last place · tap to change"
-msgstr "Vị trí gần nhất · chạm để thay đổi"
+msgid "Last place, tap to change"
+msgstr "Vị trí gần nhất, chạm để thay đổi"
 
-msgid "Last saved: {lastName} · ID pending"
-msgstr "Lưu gần nhất: {lastName} · ID đang chờ"
+msgid "Last saved: {lastName}, ID pending"
+msgstr "Lưu gần nhất: {lastName}, ID đang chờ"
 
 msgid "Last seen"
 msgstr "Lần thấy gần nhất"
@@ -3274,8 +3275,8 @@ msgstr "Địa điểm"
 msgid "Log a reading"
 msgstr "Ghi một chỉ số"
 
-msgid "Log a reading · {0}"
-msgstr "Ghi một chỉ số · {0}"
+msgid "Log a reading, {0}"
+msgstr "Ghi một chỉ số, {0}"
 
 msgid "Log the first one to start its history."
 msgstr "Ghi chỉ số đầu tiên để bắt đầu lịch sử của nó."
@@ -3352,8 +3353,8 @@ msgstr "Quản lý {who}"
 msgid "Managed account"
 msgstr "Tài khoản được quản lý"
 
-msgid "Managed account · by {by}"
-msgstr "Tài khoản được quản lý · bởi {by}"
+msgid "Managed account, by {by}"
+msgstr "Tài khoản được quản lý, bởi {by}"
 
 msgid "Managed account created"
 msgstr "Đã tạo tài khoản được quản lý"
@@ -3493,8 +3494,8 @@ msgstr "Đồng hồ đo"
 msgid "Mine"
 msgstr "Của tôi"
 
-msgid "Mine · {0}"
-msgstr "Của tôi · {0}"
+msgid "Mine, {0}"
+msgstr "Của tôi, {0}"
 
 msgid "model"
 msgstr "mẫu"
@@ -3620,8 +3621,8 @@ msgstr "Tên"
 msgid "Name (optional)"
 msgstr "Tên (tùy chọn)"
 
-msgid "Name accepted by AI · ready"
-msgstr "Tên đã được AI chấp nhận · sẵn sàng"
+msgid "Name accepted by AI, ready"
+msgstr "Tên đã được AI chấp nhận, sẵn sàng"
 
 msgid "name matches"
 msgstr "tên trùng khớp"
@@ -3638,14 +3639,14 @@ msgstr "Tên được so khớp không phân biệt chữ hoa/thường, dấu v
 msgid "Naming…"
 msgstr "Đang đặt tên…"
 
-msgid "Nearby · tap to change"
-msgstr "Gần đây · chạm để thay đổi"
+msgid "Nearby, tap to change"
+msgstr "Gần đây, chạm để thay đổi"
 
 msgid "Needs {needs}"
 msgstr "Cần {needs}"
 
-msgid "Needs {needs} · off in this location"
-msgstr "Cần {needs} · đã tắt tại địa điểm này"
+msgid "Needs {needs}, off in this location"
+msgstr "Cần {needs}, đã tắt tại địa điểm này"
 
 msgid "Needs a connection"
 msgstr "Cần kết nối"
@@ -3827,9 +3828,10 @@ msgstr "Không có địa điểm nào của bạn ở gần đây."
 msgid "None open"
 msgstr "Không có mục nào đang mở"
 
-msgid "Not a duplicate · keep both"
-msgstr "Không phải trùng lặp · giữ cả hai"
+msgid "Not a duplicate, keep both"
+msgstr "Không phải trùng lặp, giữ cả hai"
 
+#: src/components/things/move-scan.tsx
 msgid "Not a Kept label"
 msgstr "Không phải nhãn Kept"
 
@@ -3851,6 +3853,7 @@ msgstr "Không tìm thấy trong cơ sở dữ liệu sản phẩm."
 msgid "Not here"
 msgstr "Không ở đây"
 
+#: src/components/things/move-scan.tsx
 msgid "Not in your Kept"
 msgstr "Không có trong Kept của bạn"
 
@@ -3860,6 +3863,7 @@ msgstr "Không nằm trong loại khác"
 msgid "Not now"
 msgstr "Để sau"
 
+#: src/components/things/move-scan.tsx
 msgid "Not on this phone"
 msgstr "Không có trên điện thoại này"
 
@@ -3989,11 +3993,11 @@ msgstr "Văn phòng"
 msgid "Offline"
 msgstr "Ngoại tuyến"
 
-msgid "Offline · {queue}"
-msgstr "Ngoại tuyến · {queue}"
+msgid "Offline, {queue}"
+msgstr "Ngoại tuyến, {queue}"
 
-msgid "Offline · as of last sync, {time}"
-msgstr "Ngoại tuyến · tính đến lần đồng bộ cuối, {time}"
+msgid "Offline, as of last sync, {time}"
+msgstr "Ngoại tuyến, tính đến lần đồng bộ cuối, {time}"
 
 msgid "Offline support (service worker)"
 msgstr "Hỗ trợ ngoại tuyến (service worker)"
@@ -4031,11 +4035,11 @@ msgstr "Trên biên lai"
 msgid "On this phone"
 msgstr "Trên điện thoại này"
 
-msgid "On this phone · as of last sync, {time}"
-msgstr "Trên điện thoại này · tính đến lần đồng bộ gần nhất, {time}"
+msgid "On this phone, as of last sync, {time}"
+msgstr "Trên điện thoại này, tính đến lần đồng bộ gần nhất, {time}"
 
-msgid "On this phone · waiting to sync"
-msgstr "Trên điện thoại này · đang chờ đồng bộ"
+msgid "On this phone, waiting to sync"
+msgstr "Trên điện thoại này, đang chờ đồng bộ"
 
 msgid "On this phone; it syncs when you're online."
 msgstr "Trên điện thoại này; nó sẽ đồng bộ khi bạn trực tuyến."
@@ -4127,8 +4131,8 @@ msgstr "Chỉ mục này"
 msgid "Only you"
 msgstr "Chỉ bạn"
 
-msgid "Only you · nothing yet · captures with no location land here"
-msgstr "Chỉ bạn · chưa có gì · các bản chụp không có địa điểm sẽ về đây"
+msgid "Only you, nothing yet. Captures with no location land here"
+msgstr "Chỉ bạn, chưa có gì. Các bản chụp không có địa điểm sẽ về đây"
 
 msgid "Only you see these. Restore one to bring it back with everything in it and everyone who had access."
 msgstr "Chỉ bạn thấy những mục này. Khôi phục một mục để đưa nó trở lại cùng mọi thứ bên trong và mọi người từng có quyền truy cập."
@@ -4386,8 +4390,8 @@ msgstr "Các loại vị trí"
 msgid "Places"
 msgstr "Các vị trí"
 
-msgid "Places · <0>{placeCount}</0>"
-msgstr "Vị trí · <0>{placeCount}</0>"
+msgid "Places, <0>{placeCount}</0>"
+msgstr "Vị trí, <0>{placeCount}</0>"
 
 msgid "Point at a Kept label"
 msgstr "Hướng vào một nhãn Kept"
@@ -4780,11 +4784,11 @@ msgstr "Đã trả lại cho chủ sở hữu"
 msgid "Reveal"
 msgstr "Hiển thị"
 
-msgid "Reveal: owner and admins by default · AI: not allowed"
-msgstr "Hiển thị: mặc định cho chủ sở hữu và quản trị viên · AI: không được phép"
+msgid "Reveal: owner and admins by default. AI: not allowed"
+msgstr "Hiển thị: mặc định cho chủ sở hữu và quản trị viên. AI: không được phép"
 
-msgid "Revealed · logged"
-msgstr "Đã hiển thị · đã ghi nhật ký"
+msgid "Revealed, logged"
+msgstr "Đã hiển thị, đã ghi nhật ký"
 
 msgid "Review"
 msgstr "Xem lại"
@@ -5047,8 +5051,8 @@ msgstr "Tầng hai"
 msgid "Secret"
 msgstr "Bí mật"
 
-msgid "Secret · you can't reveal this one"
-msgstr "Bí mật · bạn không thể tiết lộ mục này"
+msgid "Secret, you can't reveal this one"
+msgstr "Bí mật, bạn không thể tiết lộ mục này"
 
 msgid "Secret changed"
 msgstr "Đã thay đổi bí mật"
@@ -5197,8 +5201,8 @@ msgstr "Đã chia sẻ vào Kept"
 msgid "Shared with {name}"
 msgstr "Đã chia sẻ với {name}"
 
-msgid "Shared with {name} · by {by}"
-msgstr "Đã chia sẻ với {name} · bởi {by}"
+msgid "Shared with {name}, by {by}"
+msgstr "Đã chia sẻ với {name}, bởi {by}"
 
 msgid "She will lose access straight away. Things she added stay."
 msgstr "Cô ấy sẽ mất quyền truy cập ngay lập tức. Những thứ cô ấy đã thêm vẫn còn."
@@ -5374,8 +5378,8 @@ msgstr "Sắp xếp chúng"
 msgid "Sort Unplaced"
 msgstr "Sắp xếp đồ chưa có vị trí"
 
-msgid "Sort Unplaced · {n} of {total}"
-msgstr "Sắp xếp đồ chưa có vị trí · {n} trên {total}"
+msgid "Sort Unplaced, {n} of {total}"
+msgstr "Sắp xếp đồ chưa có vị trí, {n} trên {total}"
 
 msgid "Source"
 msgstr "Nguồn"
@@ -5449,11 +5453,11 @@ msgstr "Gợi ý vị trí của tôi"
 msgid "Suggested"
 msgstr "Được gợi ý"
 
-msgid "Suggested · {fieldName}"
-msgstr "Được gợi ý · {fieldName}"
+msgid "Suggested, {fieldName}"
+msgstr "Được gợi ý, {fieldName}"
 
-msgid "Suggested · read from the receipt. Check it before you accept."
-msgstr "Được gợi ý · đọc từ biên lai. Hãy kiểm tra trước khi chấp nhận."
+msgid "Suggested, read from the receipt. Check it before you accept."
+msgstr "Được gợi ý, đọc từ biên lai. Hãy kiểm tra trước khi chấp nhận."
 
 msgid "Suggested {fieldName}"
 msgstr "{fieldName} được gợi ý"
@@ -5962,8 +5966,8 @@ msgstr "Để xác nhận: {list}"
 msgid "Today"
 msgstr "Hôm nay"
 
-msgid "Today · {long}"
-msgstr "Hôm nay · {long}"
+msgid "Today, {long}"
+msgstr "Hôm nay, {long}"
 
 msgid "Today's AI budget is used up"
 msgstr "Ngân sách AI hôm nay đã dùng hết"
@@ -6348,23 +6352,23 @@ msgstr "Người xem chỉ xem quanh và sao chép liên kết. Họ không th�
 msgid "Views"
 msgstr "Dạng xem"
 
-msgid "Waiting · ID pending"
-msgstr "Đang chờ · Chưa có ID"
+msgid "Waiting, ID pending"
+msgstr "Đang chờ, chưa có ID"
 
-msgid "Waiting for {provider} · about {seconds} s"
-msgstr "Đang chờ {provider} · khoảng {seconds} giây"
+msgid "Waiting for {provider}, about {seconds} s"
+msgstr "Đang chờ {provider}, khoảng {seconds} giây"
 
-msgid "Waiting for {provider} · next in line"
-msgstr "Đang chờ {provider} · tiếp theo trong hàng đợi"
+msgid "Waiting for {provider}, next in line"
+msgstr "Đang chờ {provider}, tiếp theo trong hàng đợi"
 
 msgid "Waiting for a place"
 msgstr "Đang chờ một vị trí"
 
-msgid "Waiting for an AI provider · <0>Connect one in Settings → AI</0>"
-msgstr "Đang chờ nhà cung cấp AI · <0>Kết nối một nhà cung cấp trong Cài đặt → AI</0>"
+msgid "Waiting for an AI provider. <0>Connect one in Settings → AI</0>"
+msgstr "Đang chờ nhà cung cấp AI. <0>Kết nối một nhà cung cấp trong Cài đặt → AI</0>"
 
-msgid "Waiting for an AI provider · ask an admin to connect one"
-msgstr "Đang chờ nhà cung cấp AI · hãy nhờ quản trị viên kết nối một nhà cung cấp"
+msgid "Waiting for an AI provider, ask an admin to connect one"
+msgstr "Đang chờ nhà cung cấp AI, hãy nhờ quản trị viên kết nối một nhà cung cấp"
 
 msgid "Waiting for the AI provider"
 msgstr "Đang chờ nhà cung cấp AI"
@@ -6543,8 +6547,8 @@ msgstr "Có hoặc không"
 msgid "Yesterday"
 msgstr "Hôm qua"
 
-msgid "Yesterday · {long}"
-msgstr "Hôm qua · {long}"
+msgid "Yesterday, {long}"
+msgstr "Hôm qua, {long}"
 
 msgid "You"
 msgstr "Bạn"
@@ -6675,20 +6679,20 @@ msgstr "Của bạn"
 msgid "Z to A"
 msgstr "Z đến A"
 
-msgid "· attempt {0} of request <0>{1}</0>"
-msgstr "· lần thử {0} của yêu cầu <0>{1}</0>"
+msgid ", attempt {0} of request <0>{1}</0>"
+msgstr ", lần thử {0} của yêu cầu <0>{1}</0>"
 
-msgid "· from the price table"
-msgstr "· từ bảng giá"
+msgid ", from the price table"
+msgstr ", từ bảng giá"
 
-msgid "· from the price table (version {0})"
-msgstr "· từ bảng giá (phiên bản {0})"
+msgid ", from the price table (version {0})"
+msgstr ", từ bảng giá (phiên bản {0})"
 
-msgid "· from the price table, added later"
-msgstr "· từ bảng giá, thêm sau"
+msgid ", from the price table, added later"
+msgstr ", từ bảng giá, thêm sau"
 
-msgid "· reported by the provider"
-msgstr "· do nhà cung cấp báo cáo"
+msgid ", reported by the provider"
+msgstr ", do nhà cung cấp báo cáo"
 
 msgid "\"Test connection\""
 msgstr "\"Kiểm tra kết nối\""
@@ -6738,14 +6742,14 @@ msgstr "{0} mỗi hình ảnh"
 msgid "{0} cached"
 msgstr "{0} đã lưu trong bộ nhớ đệm"
 
-msgid "{0} in · {1} out"
-msgstr "{0} đầu vào · {1} đầu ra"
+msgid "{0} in, {1} out"
+msgstr "{0} đầu vào, {1} đầu ra"
 
-msgid "{0} of {1} · {2}% so far"
-msgstr "{0} trên {1} · {2}% tính đến nay"
+msgid "{0} of {1}, {2}% so far"
+msgstr "{0} trên {1}, {2}% tính đến nay"
 
-msgid "{0} of {1} tokens · {2}% so far"
-msgstr "{0} trên {1} token · {2}% tính đến nay"
+msgid "{0} of {1} tokens, {2}% so far"
+msgstr "{0} trên {1} token, {2}% tính đến nay"
 
 msgid "{0} sent"
 msgstr "{0} đã gửi"
@@ -6774,11 +6778,11 @@ msgstr "{held, plural, one {# bị Kept giữ lại} other {# bị Kept giữ l�
 msgid "{name}'s terms, checked {0}"
 msgstr "Điều khoản của {name}, đã kiểm tra {0}"
 
-msgid "{provider} isn't answering · retrying at {at}"
-msgstr "{provider} không phản hồi · sẽ thử lại lúc {at}"
+msgid "{provider} isn't answering, retrying at {at}"
+msgstr "{provider} không phản hồi, sẽ thử lại lúc {at}"
 
-msgid "{provider} rejected the key · Replace key"
-msgstr "{provider} đã từ chối khóa · Thay khóa"
+msgid "{provider} rejected the key. Replace key"
+msgstr "{provider} đã từ chối khóa. Thay khóa"
 
 msgid "{who} in the account"
 msgstr "{who} trong tài khoản"
@@ -6789,8 +6793,8 @@ msgstr "{who} dùng khóa của máy chủ này"
 msgid "{who}'s account"
 msgstr "Tài khoản của {who}"
 
-msgid "<0>{0}</0> · {person}"
-msgstr "<0>{0}</0> · {person}"
+msgid "<0>{0}</0>, {person}"
+msgstr "<0>{0}</0>, {person}"
 
 msgid "<0>{model}</0> is no longer offered by {provName}. Pick another."
 msgstr "<0>{model}</0> không còn được {provName} cung cấp nữa. Hãy chọn mô hình khác."
@@ -6831,8 +6835,8 @@ msgstr "vài token"
 msgid "A model you chose is no longer offered by {0}"
 msgstr "Một mô hình bạn đã chọn không còn được {0} cung cấp nữa"
 
-msgid "A nameplate: {0} tokens · {1}"
-msgstr "Một tem thông số: {0} token · {1}"
+msgid "A nameplate: {0} tokens, {1}"
+msgstr "Một tem thông số: {0} token, {1}"
 
 msgid "a personal key"
 msgstr "một khóa cá nhân"
@@ -6840,8 +6844,8 @@ msgstr "một khóa cá nhân"
 msgid "A personal key"
 msgstr "Một khóa cá nhân"
 
-msgid "A receipt: {0} tokens · {1}"
-msgstr "Một biên lai: {0} token · {1}"
+msgid "A receipt: {0} tokens, {1}"
+msgstr "Một biên lai: {0} token, {1}"
 
 msgid "A server on your own network (an address like 192.168.x.x) needs private addresses allowed on this server."
 msgstr "Một máy chủ trong mạng của riêng bạn (địa chỉ dạng 192.168.x.x) cần cho phép địa chỉ riêng tư trên máy chủ này."
@@ -6864,8 +6868,8 @@ msgstr "Cài đặt quản trị"
 msgid "Advanced"
 msgstr "Nâng cao"
 
-msgid "AI · {provider} · {tokens} tokens"
-msgstr "AI · {provider} · {tokens} token"
+msgid "AI, {provider}, {tokens} tokens"
+msgstr "AI, {provider}, {tokens} token"
 
 msgid "AI call"
 msgstr "Cuộc gọi AI"
@@ -6897,8 +6901,8 @@ msgstr "AI đang tắt trong <0>{locationName}</0>: chưa kết nối nhà cung 
 msgid "AI isn't working here"
 msgstr "AI không hoạt động ở đây"
 
-msgid "AI isn't working here · ask {who}"
-msgstr "AI không hoạt động ở đây · hỏi {who}"
+msgid "AI isn't working here, ask {who}"
+msgstr "AI không hoạt động ở đây, hỏi {who}"
 
 msgid "AI resumed"
 msgstr "Đã tiếp tục AI"
@@ -6918,8 +6922,8 @@ msgstr "AI sẽ đọc lại ảnh"
 msgid "An account's key"
 msgstr "Khóa của một tài khoản"
 
-msgid "An odometer: {0} tokens · {1}"
-msgstr "Một công-tơ-mét: {0} token · {1}"
+msgid "An odometer: {0} tokens, {1}"
+msgstr "Một công-tơ-mét: {0} token, {1}"
 
 msgid "and {0} of {1} tokens"
 msgstr "và {0} trên {1} token"
@@ -6948,14 +6952,14 @@ msgstr "Theo tốc độ 30 ngày qua của bạn: ~{0} token mỗi tháng ({1, 
 msgid "attempt {0}"
 msgstr "lần thử {0}"
 
-msgid "Attempt {0} · {1} · {2}"
-msgstr "Lần thử {0} · {1} · {2}"
+msgid "Attempt {0}, {1}, {2}"
+msgstr "Lần thử {0}, {1}, {2}"
 
 msgid "Base URL"
 msgstr "URL cơ sở"
 
-msgid "Budget · {0}"
-msgstr "Ngân sách · {0}"
+msgid "Budget, {0}"
+msgstr "Ngân sách, {0}"
 
 msgid "Budgets per task"
 msgstr "Ngân sách cho mỗi tác vụ"
@@ -7002,8 +7006,8 @@ msgstr "Chi phí chưa rõ: không có giá cho mô hình này khi nó chạy."
 msgid "Costed {0} calls with this price"
 msgstr "Đã tính chi phí {0} cuộc gọi với giá này"
 
-msgid "Couldn't read this photo · {0}"
-msgstr "Không đọc được ảnh này · {0}"
+msgid "Couldn't read this photo, {0}"
+msgstr "Không đọc được ảnh này, {0}"
 
 msgid "Custom"
 msgstr "Tùy chỉnh"
@@ -7119,8 +7123,8 @@ msgstr "Hình ảnh"
 msgid "In Kept's test on {date}, it read receipts, labels and nameplates correctly for the least money of any model measured:"
 msgstr "Trong thử nghiệm của Kept vào {date}, nó đọc biên lai, nhãn và tem thông số chính xác với chi phí thấp nhất trong các mô hình đã đo:"
 
-msgid "Input {0} · output {1} per million tokens"
-msgstr "Đầu vào {0} · đầu ra {1} cho mỗi triệu token"
+msgid "Input {0}, output {1} per million tokens"
+msgstr "Đầu vào {0}, đầu ra {1} cho mỗi triệu token"
 
 msgid "Input, per million tokens"
 msgstr "Đầu vào, cho mỗi triệu token"
@@ -7152,8 +7156,8 @@ msgstr "Kept đọc nhà cung cấp từ khóa. Nó gửi khóa lên máy chủ 
 msgid "Key saved"
 msgstr "Đã lưu khóa"
 
-msgid "Key saved · <0>••••{0}</0> · never shown again"
-msgstr "Đã lưu khóa · <0>••••{0}</0> · không bao giờ hiển thị lại"
+msgid "Key saved, <0>••••{0}</0>, never shown again"
+msgstr "Đã lưu khóa, <0>••••{0}</0>, không bao giờ hiển thị lại"
 
 msgid "Keyword only (no embeddings model)"
 msgstr "Chỉ từ khóa (không có mô hình embeddings)"
@@ -7188,8 +7192,8 @@ msgstr "Trông giống khóa {0}."
 msgid "Low (the default)"
 msgstr "Thấp (mặc định)"
 
-msgid "Measured by Kept on {0} with Groq · <0>{1}</0>"
-msgstr "Kept đo vào {0} với Groq · <0>{1}</0>"
+msgid "Measured by Kept on {0} with Groq, <0>{1}</0>"
+msgstr "Kept đo vào {0} với Groq, <0>{1}</0>"
 
 msgid "Medium"
 msgstr "Trung bình"
@@ -7248,8 +7252,8 @@ msgstr "Không giới hạn"
 msgid "No location"
 msgstr "Không có địa điểm"
 
-msgid "No location · {person}"
-msgstr "Không có địa điểm · {person}"
+msgid "No location, {person}"
+msgstr "Không có địa điểm, {person}"
 
 msgid "No monthly limit. Set one under Advanced."
 msgstr "Không có giới hạn hàng tháng. Đặt một giới hạn trong Nâng cao."
@@ -7689,8 +7693,8 @@ msgstr "Đang dùng"
 msgid "Version {0}"
 msgstr "Phiên bản {0}"
 
-msgid "Waiting for {provider} · about {secs} s"
-msgstr "Đang chờ {provider} · khoảng {secs} giây"
+msgid "Waiting for {provider}, about {secs} s"
+msgstr "Đang chờ {provider}, khoảng {secs} giây"
 
 msgid "What for"
 msgstr "Để làm gì"
@@ -8301,8 +8305,8 @@ msgstr "{n, plural, one {# nhãn} other {# nhãn}}"
 msgid "Recent batches"
 msgstr "Các đợt gần đây"
 
-msgid "<0>{where}</0> · {stock} · {when}"
-msgstr "<0>{where}</0> · {stock} · {when}"
+msgid "<0>{where}</0>, {stock}, {when}"
+msgstr "<0>{where}</0>, {stock}, {when}"
 
 msgid "Printed"
 msgstr "Đã in"
@@ -8424,26 +8428,26 @@ msgstr "{a} × {b} mm"
 msgid "{cell} roll"
 msgstr "Cuộn {cell}"
 
-msgid "Label printer · one label per thing"
-msgstr "Máy in nhãn · một nhãn cho mỗi đồ vật"
+msgid "Label printer, one label per thing"
+msgstr "Máy in nhãn, một nhãn cho mỗi đồ vật"
 
 msgid "{width} mm tape"
 msgstr "Băng {width} mm"
 
-msgid "Label maker · QR code, short ID and name"
-msgstr "Máy làm nhãn · mã QR, ID ngắn và tên"
+msgid "Label maker{separator}QR code, short ID and name"
+msgstr "Máy làm nhãn{separator}mã QR, ID ngắn và tên"
 
-msgid "Label maker · short ID large, and the name"
-msgstr "Máy làm nhãn · ID ngắn lớn, và tên"
+msgid "Label maker{separator}short ID large, and the name"
+msgstr "Máy làm nhãn{separator}ID ngắn lớn, và tên"
 
-msgid "{paper} sheet · {count}"
-msgstr "Tờ {paper} · {count}"
+msgid "{paper} sheet, {count}"
+msgstr "Tờ {paper}, {count}"
 
-msgid "{cols} × {rows}, each {cell} · QR and code only"
-msgstr "{cols} × {rows}, mỗi ô {cell} · chỉ mã QR và mã"
+msgid "{cols} × {rows}, each {cell}, QR and code only"
+msgstr "{cols} × {rows}, mỗi ô {cell}, chỉ mã QR và mã"
 
-msgid "{cols} × {rows}, each {cell} · any office printer"
-msgstr "{cols} × {rows}, mỗi ô {cell} · bất kỳ máy in văn phòng nào"
+msgid "{cols} × {rows}, each {cell}, any office printer"
+msgstr "{cols} × {rows}, mỗi ô {cell}, bất kỳ máy in văn phòng nào"
 
 msgid "Label stock"
 msgstr "Loại nhãn"
@@ -8571,11 +8575,11 @@ msgstr "Chọn đồ vật"
 msgid "Couldn't pick them up on this phone."
 msgstr "Không thể lấy chúng trên điện thoại này."
 
-msgid "<0>{name}</0> · <1>{meter}</1>"
-msgstr "<0>{name}</0> · <1>{meter}</1>"
+msgid "<0>{name}</0>, <1>{meter}</1>"
+msgstr "<0>{name}</0>, <1>{meter}</1>"
 
-msgid "<0>{name}</0> · <1>{meterLabel}</1> (<2>{unit}</2>)"
-msgstr "<0>{name}</0> · <1>{meterLabel}</1> (<2>{unit}</2>)"
+msgid "<0>{name}</0>, <1>{meterLabel}</1> (<2>{unit}</2>)"
+msgstr "<0>{name}</0>, <1>{meterLabel}</1> (<2>{unit}</2>)"
 
 msgid "A reading goes on the thing whose meter it is, with the photo as proof. Only things with a meter are listed."
 msgstr "Chỉ số được ghi vào đồ vật có đồng hồ đó, kèm ảnh làm bằng chứng. Chỉ những đồ vật có đồng hồ mới được liệt kê."
@@ -8595,8 +8599,8 @@ msgstr "Đang tìm đồ vật có đồng hồ…"
 msgid "Nothing here has a meter yet"
 msgstr "Chưa có gì ở đây có đồng hồ"
 
-msgid "Only things with a meter · tap to change"
-msgstr "Chỉ đồ vật có đồng hồ · nhấn để thay đổi"
+msgid "Only things with a meter, tap to change"
+msgstr "Chỉ đồ vật có đồng hồ, nhấn để thay đổi"
 
 msgid "Reading {meter} of {name}. Change"
 msgstr "Chỉ số {meter} của {name}. Thay đổi"
@@ -8865,11 +8869,11 @@ msgstr "{0, plural, one {# ngày quá hạn} other {# ngày quá hạn}}"
 msgid "{0, plural, one {Every month} other {Every # months}}"
 msgstr "{0, plural, one {Mỗi tháng} other {Mỗi # tháng}}"
 
-msgid "{0} lent out · {1} borrowed · {2} overdue"
-msgstr "{0} đã cho mượn · {1} đã mượn · {2} quá hạn"
+msgid "{0} lent out, {1} borrowed, {2} overdue"
+msgstr "{0} đã cho mượn, {1} đã mượn, {2} quá hạn"
 
-msgid "{0} overdue · {1} due"
-msgstr "{0} quá hạn · {1} đến hạn"
+msgid "{0} overdue, {1} due"
+msgstr "{0} quá hạn, {1} đến hạn"
 
 msgid "{0}, {1}"
 msgstr "{0}, {1}"
@@ -8886,8 +8890,8 @@ msgstr "{months, plural, one {Mỗi {every} hoặc # tháng} other {Mỗi {every
 msgid "{n, plural, one {In # day} other {In # days}}"
 msgstr "{n, plural, one {Trong # ngày} other {Trong # ngày}}"
 
-msgid "{since} to {back} · returned"
-msgstr "{since} đến {back} · đã trả"
+msgid "{since} to {back}, returned"
+msgstr "{since} đến {back}, đã trả"
 
 msgid "10% of the interval past the due reading, unless you change it."
 msgstr "10% của chu kỳ, tính sau chỉ số đến hạn, trừ khi bạn thay đổi."
@@ -9241,11 +9245,11 @@ msgstr "Đặt tần suất: mỗi bao nhiêu tháng hoặc đơn vị, hoặc m
 msgid "Since"
 msgstr "Từ"
 
-msgid "Since {since} · due {due}"
-msgstr "Từ {since} · hạn {due}"
+msgid "Since {since}, due {due}"
+msgstr "Từ {since}, hạn {due}"
 
-msgid "Since {since} · no due date"
-msgstr "Từ {since} · không có ngày đến hạn"
+msgid "Since {since}, no due date"
+msgstr "Từ {since}, không có ngày đến hạn"
 
 msgid "Skip once"
 msgstr "Bỏ qua một lần"
@@ -9529,8 +9533,8 @@ msgstr "{0, plural, one {# tài liệu} other {# tài liệu}}"
 msgid "{0, plural, one {# year} other {# years}}"
 msgstr "{0, plural, one {# năm} other {# năm}}"
 
-msgid "{0} · overdue"
-msgstr "{0} · quá hạn"
+msgid "{line}{separator}overdue"
+msgstr "{line}{separator}quá hạn"
 
 msgid "{0} from {started}"
 msgstr "{0} từ {started}"
@@ -9553,8 +9557,8 @@ msgstr "{months, plural, one {# tháng} other {# tháng}}"
 msgid "{n, plural, one {Due in # day} other {Due in # days}}"
 msgstr "{n, plural, one {Đến hạn trong # ngày} other {Đến hạn trong # ngày}}"
 
-msgid "{source} by <0>{by}</0> · {on} · {latestOf}"
-msgstr "{source} bởi <0>{by}</0> · {on} · {latestOf}"
+msgid "{source} by <0>{by}</0>, {on}, {latestOf}"
+msgstr "{source} bởi <0>{by}</0>, {on}, {latestOf}"
 
 msgid "+ New person: {typed}"
 msgstr "+ Người mới: {typed}"
@@ -9673,8 +9677,8 @@ msgstr "Yêu cầu: {0}"
 msgid "Claims"
 msgstr "Yêu cầu bảo hành"
 
-msgid "Claims · {0}"
-msgstr "Yêu cầu · {0}"
+msgid "Claims, {0}"
+msgstr "Yêu cầu, {0}"
 
 msgid "claims:"
 msgstr "yêu cầu:"
@@ -9757,8 +9761,8 @@ msgstr "từ {started}"
 msgid "From {who} since {since}"
 msgstr "Mượn của {who} từ {since}"
 
-msgid "From {who} since {since} · due back {due}"
-msgstr "Mượn của {who} từ {since} · hạn trả {due}"
+msgid "From {who} since {since}, due back {due}"
+msgstr "Mượn của {who} từ {since}, hạn trả {due}"
 
 msgid "From the purchase date; change it if it started later."
 msgstr "Từ ngày mua; đổi lại nếu nó bắt đầu muộn hơn."
@@ -9847,8 +9851,8 @@ msgstr "Khoản cho mượn"
 msgid "Loan removed"
 msgstr "Đã xóa khoản cho mượn"
 
-msgid "Loans · {0} open"
-msgstr "Các khoản cho mượn · {0} đang mở"
+msgid "Loans, {0} open"
+msgstr "Các khoản cho mượn, {0} đang mở"
 
 msgid "Longest cover"
 msgstr "Bảo hành dài nhất"
@@ -9886,8 +9890,8 @@ msgstr "Không có bảo hành"
 msgid "Not lent out"
 msgstr "Chưa cho mượn"
 
-msgid "Not registered yet · register by {deadline}"
-msgstr "Chưa đăng ký · đăng ký trước {deadline}"
+msgid "Not registered yet, register by {deadline}"
+msgstr "Chưa đăng ký, đăng ký trước {deadline}"
 
 msgid "Of {0}. Lending some splits them off; they merge back when returned."
 msgstr "Của {0}. Cho mượn một phần sẽ tách chúng ra; chúng sẽ gộp lại khi được trả."
@@ -10028,8 +10032,8 @@ msgstr "Giá trị"
 msgid "Valued on"
 msgstr "Định giá vào"
 
-msgid "Warranties · {0}"
-msgstr "Bảo hành · {0}"
+msgid "Warranties, {0}"
+msgstr "Bảo hành, {0}"
 
 msgid "Warranty added"
 msgstr "Đã thêm bảo hành"
@@ -10085,8 +10089,8 @@ msgstr "Ai đã cho bạn mượn nó?"
 msgid "With {who} since {since}"
 msgstr "Đang ở chỗ {who} từ {since}"
 
-msgid "With {who} since {since} · due {due}"
-msgstr "Đang ở chỗ {who} từ {since} · hạn trả {due}"
+msgid "With {who} since {since}, due {due}"
+msgstr "Đang ở chỗ {who} từ {since}, hạn trả {due}"
 
 msgid "search word ({language})"
 msgstr "từ tìm kiếm ({language})"
@@ -10097,8 +10101,8 @@ msgstr "Cần có kết nối để xem chi tiết."
 msgid "From {who}"
 msgstr "Từ {who}"
 
-msgid "From {who} · due back {due}"
-msgstr "Từ {who} · hạn trả lại {due}"
+msgid "From {who}, due back {due}"
+msgstr "Từ {who}, hạn trả lại {due}"
 
 msgid "Inside {0}"
 msgstr "Bên trong {0}"
@@ -10118,8 +10122,8 @@ msgstr "Các đồ vật trong {name}"
 msgid "With {who}"
 msgstr "Đang ở chỗ {who}"
 
-msgid "With {who} · due {due}"
-msgstr "Đang ở chỗ {who} · hạn {due}"
+msgid "With {who}, due {due}"
+msgstr "Đang ở chỗ {who}, hạn {due}"
 
 msgid "{browser} on {os}"
 msgstr "{browser} trên {os}"
@@ -10175,8 +10179,8 @@ msgstr "Liên kết lịch"
 msgid "Calendars subscribed to it stop updating. A new link can be made any time."
 msgstr "Các lịch đã đăng ký nó sẽ ngừng cập nhật. Bạn có thể tạo liên kết mới bất cứ lúc nào."
 
-msgid "Checked {at} · {n} new"
-msgstr "Đã kiểm tra lúc {at} · {n} mới"
+msgid "Checked {at}, {n} new"
+msgstr "Đã kiểm tra lúc {at}, {n} mới"
 
 msgid "Complete {heading}"
 msgstr "Hoàn thành {heading}"
@@ -10376,8 +10380,8 @@ msgstr "Thông báo đẩy cần HTTPS. Trên HTTP thường, email và trung t�
 msgid "Push on since {added}"
 msgstr "Đã bật thông báo đẩy từ {added}"
 
-msgid "Push on since {added} · last delivered {last}"
-msgstr "Đã bật thông báo đẩy từ {added} · lần gửi gần nhất {last}"
+msgid "Push on since {added}, last delivered {last}"
+msgstr "Đã bật thông báo đẩy từ {added}, lần gửi gần nhất {last}"
 
 msgid "Quiet hours"
 msgstr "Giờ yên lặng"
@@ -10466,11 +10470,11 @@ msgstr "Chưa đọc:"
 msgid "Warranties running out"
 msgstr "Bảo hành sắp hết"
 
-msgid "Warranty · {on}"
-msgstr "Bảo hành · {on}"
+msgid "Warranty, {on}"
+msgstr "Bảo hành, {on}"
 
-msgid "Warranty registration · {on}"
-msgstr "Đăng ký bảo hành · {on}"
+msgid "Warranty registration, {on}"
+msgstr "Đăng ký bảo hành, {on}"
 
 msgid "Warranty registration deadlines"
 msgstr "Hạn đăng ký bảo hành"
@@ -10682,8 +10686,8 @@ msgstr "Cho công ty bảo hiểm"
 msgid "From {0} to {1}. To change the pair or the day, add a new rate."
 msgstr "Từ {0} đến {1}. Để đổi cặp tiền tệ hoặc ngày, hãy thêm một tỷ giá mới."
 
-msgid "From {day} · by <0>{who}</0>"
-msgstr "Từ ngày {day} · bởi <0>{who}</0>"
+msgid "From {day}, by <0>{who}</0>"
+msgstr "Từ ngày {day}, bởi <0>{who}</0>"
 
 msgid "Gathering the files…"
 msgstr "Đang thu thập các tệp…"
@@ -11145,11 +11149,11 @@ msgstr "Được nhập bởi"
 msgid "Why it needs a look"
 msgstr "Vì sao cần xem lại"
 
-msgid "Claim · open"
-msgstr "Yêu cầu bảo hành · đang mở"
+msgid "Claim, open"
+msgstr "Yêu cầu bảo hành, đang mở"
 
-msgid "Claim · closed"
-msgstr "Yêu cầu bảo hành · đã đóng"
+msgid "Claim, closed"
+msgstr "Yêu cầu bảo hành, đã đóng"
 
 msgid "{provider} warranty"
 msgstr "Bảo hành {provider}"
@@ -11169,8 +11173,8 @@ msgstr "Cần đọc chỉ số"
 msgid "Reading due {day}"
 msgstr "Chỉ số đến hạn {day}"
 
-msgid "Reading needed · {on}"
-msgstr "Cần đọc chỉ số · {on}"
+msgid "Reading needed, {on}"
+msgstr "Cần đọc chỉ số, {on}"
 
 msgid "{0, plural, one {# earlier term} other {# earlier terms}}"
 msgstr "{0, plural, one {# kỳ hạn trước} other {# kỳ hạn trước}}"
@@ -12606,20 +12610,20 @@ msgstr "{days, plural, one {Khoảng {perDay} {unit} mỗi ngày trong # ngày q
 msgid "{n, plural, one {Added # schedule} other {Added # schedules}}"
 msgstr "{n, plural, one {Đã thêm # lịch trình} other {Đã thêm # lịch trình}}"
 
-msgid "{name} · at {at}"
-msgstr "{name} · lúc {at}"
+msgid "{name}, at {at}"
+msgstr "{name}, lúc {at}"
 
-msgid "{name} · at {at} · reading needed"
-msgstr "{name} · lúc {at} · cần chỉ số"
+msgid "{name}, at {at}, reading needed"
+msgstr "{name}, lúc {at}, cần chỉ số"
 
-msgid "{name} · due {day}"
-msgstr "{name} · đến hạn {day}"
+msgid "{name}, due {day}"
+msgstr "{name}, đến hạn {day}"
 
-msgid "{name} · estimated ~{day}"
-msgstr "{name} · ước tính ~{day}"
+msgid "{name}, estimated ~{day}"
+msgstr "{name}, ước tính ~{day}"
 
-msgid "{name} · reading needed"
-msgstr "{name} · cần chỉ số"
+msgid "{name}, reading needed"
+msgstr "{name}, cần chỉ số"
 
 msgid "{name} ran out on {day}"
 msgstr "{name} đã hết vào {day}"
@@ -12885,11 +12889,11 @@ msgstr "Tính năng Xe đang tắt trong các địa điểm của bạn"
 msgid "Whichever comes first. These are common defaults, not your maker's advice: check the handbook and edit them to match."
 msgstr "Tùy điều kiện nào đến trước. Đây là các mặc định phổ biến, không phải lời khuyên của hãng xe: hãy xem sổ tay và sửa cho khớp."
 
-msgid "{at} · HTTP <0>{0}</0> · {1, plural, one {# attempt} other {# attempts}}"
-msgstr "{at} · HTTP <0>{0}</0> · {1, plural, one {# lần thử} other {# lần thử}}"
+msgid "{at}, HTTP <0>{0}</0>, {1, plural, one {# attempt} other {# attempts}}"
+msgstr "{at}, HTTP <0>{0}</0>, {1, plural, one {# lần thử} other {# lần thử}}"
 
-msgid "{at} · no answer · {0, plural, one {# attempt} other {# attempts}}"
-msgstr "{at} · không có phản hồi · {0, plural, one {# lần thử} other {# lần thử}}"
+msgid "{at}, no answer, {0, plural, one {# attempt} other {# attempts}}"
+msgstr "{at}, không có phản hồi, {0, plural, one {# lần thử} other {# lần thử}}"
 
 msgid "{got} of {size}"
 msgstr "{got} trên {size}"
@@ -12900,23 +12904,23 @@ msgstr "{label}: {plain}"
 msgid "{name} can't reach your Kept any more"
 msgstr "{name} không còn kết nối được tới Kept của bạn nữa"
 
-msgid "{scope} · <0>{where}</0> · allowed {granted} · not used yet"
-msgstr "{scope} · <0>{where}</0> · đã cấp {granted} · chưa dùng lần nào"
+msgid "{scope}, <0>{where}</0>, allowed {granted}, not used yet"
+msgstr "{scope}, <0>{where}</0>, đã cấp {granted}, chưa dùng lần nào"
 
-msgid "{scope} · <0>{where}</0> · allowed {granted} · used {used}"
-msgstr "{scope} · <0>{where}</0> · đã cấp {granted} · đã dùng {used}"
+msgid "{scope}, <0>{where}</0>, allowed {granted}, used {used}"
+msgstr "{scope}, <0>{where}</0>, đã cấp {granted}, đã dùng {used}"
 
-msgid "{scope} · <0>{where}</0> · expires {expires}"
-msgstr "{scope} · <0>{where}</0> · hết hạn {expires}"
+msgid "{scope}, <0>{where}</0>, expires {expires}"
+msgstr "{scope}, <0>{where}</0>, hết hạn {expires}"
 
-msgid "{scope} · <0>{where}</0> · no expiry"
-msgstr "{scope} · <0>{where}</0> · không có hạn"
+msgid "{scope}, <0>{where}</0>, no expiry"
+msgstr "{scope}, <0>{where}</0>, không có hạn"
 
-msgid "{scope} · <0>{where}</0> · not used yet"
-msgstr "{scope} · <0>{where}</0> · chưa dùng lần nào"
+msgid "{scope}, <0>{where}</0>, not used yet"
+msgstr "{scope}, <0>{where}</0>, chưa dùng lần nào"
 
-msgid "{scope} · <0>{where}</0> · used {used}"
-msgstr "{scope} · <0>{where}</0> · đã dùng {used}"
+msgid "{scope}, <0>{where}</0>, used {used}"
+msgstr "{scope}, <0>{where}</0>, đã dùng {used}"
 
 msgid "<0>{name}</0> wants to use your Kept"
 msgstr "<0>{name}</0> muốn dùng Kept của bạn"
@@ -13161,8 +13165,8 @@ msgstr "Chỉ từ khóa (tìm kiếm ngữ nghĩa đang tắt trên máy chủ 
 msgid "Last: {lastWords} {lastAt}"
 msgstr "Lần cuối: {lastWords} {lastAt}"
 
-msgid "Last: {lastWords} {lastAt} · HTTP <0>{0}</0>"
-msgstr "Lần cuối: {lastWords} {lastAt} · HTTP <0>{0}</0>"
+msgid "Last: {lastWords} {lastAt}, HTTP <0>{0}</0>"
+msgstr "Lần cuối: {lastWords} {lastAt}, HTTP <0>{0}</0>"
 
 msgid "Leave empty to keep it until you revoke it."
 msgstr "Để trống để giữ nó cho đến khi bạn thu hồi."
@@ -13314,17 +13318,17 @@ msgstr "Tìm kiếm token và ứng dụng"
 msgid "Search webhooks"
 msgstr "Tìm kiếm webhook"
 
-msgid "Semantic search is off on this server · keyword results"
-msgstr "Tìm kiếm ngữ nghĩa đang tắt trên máy chủ này · kết quả từ khóa"
+msgid "Semantic search is off on this server, keyword results"
+msgstr "Tìm kiếm ngữ nghĩa đang tắt trên máy chủ này, kết quả từ khóa"
 
-msgid "Semantic search is waiting for the AI provider · keyword results"
-msgstr "Tìm kiếm ngữ nghĩa đang chờ nhà cung cấp AI · kết quả từ khóa"
+msgid "Semantic search is waiting for the AI provider, keyword results"
+msgstr "Tìm kiếm ngữ nghĩa đang chờ nhà cung cấp AI, kết quả từ khóa"
 
-msgid "Semantic search paused · keyword results"
-msgstr "Tìm kiếm ngữ nghĩa đã tạm dừng · kết quả từ khóa"
+msgid "Semantic search paused, keyword results"
+msgstr "Tìm kiếm ngữ nghĩa đã tạm dừng, kết quả từ khóa"
 
-msgid "Semantic search paused until {until} · keyword results"
-msgstr "Tìm kiếm ngữ nghĩa tạm dừng đến {until} · kết quả từ khóa"
+msgid "Semantic search paused until {until}, keyword results"
+msgstr "Tìm kiếm ngữ nghĩa tạm dừng đến {until}, kết quả từ khóa"
 
 msgid "Send a test"
 msgstr "Gửi bản thử"
@@ -13686,8 +13690,8 @@ msgstr "{0, plural, one {Đã lưu # thay đổi} other {Đã lưu # thay đổi
 msgid "Some changes couldn't be saved. Ask again."
 msgstr "Một số thay đổi không thể lưu được. Hãy hỏi lại."
 
-msgid "Expired · ask again"
-msgstr "Đã hết hạn · hỏi lại"
+msgid "Expired, ask again"
+msgstr "Đã hết hạn, hỏi lại"
 
 msgid "Nothing was changed"
 msgstr "Không có gì thay đổi"
@@ -13749,8 +13753,8 @@ msgstr "AI chưa được thiết lập ở đây"
 msgid "The assistant is still answering here. Wait for it, or cancel it."
 msgstr "Trợ lý vẫn đang trả lời ở đây. Hãy chờ hoặc hủy."
 
-msgid "Enter to send · this thread is private to you"
-msgstr "Enter để gửi · cuộc trò chuyện này chỉ riêng bạn"
+msgid "Enter to send, this thread is private to you"
+msgstr "Enter để gửi, cuộc trò chuyện này chỉ riêng bạn"
 
 msgid "This thread is private to you"
 msgstr "Cuộc trò chuyện này chỉ riêng bạn"
@@ -13782,8 +13786,8 @@ msgstr "Giới thiệu"
 msgid "Thinking…"
 msgstr "Đang suy nghĩ…"
 
-msgid "Waiting for <0>{provider}</0> · about {secs} s"
-msgstr "Đang chờ <0>{provider}</0> · khoảng {secs} giây"
+msgid "Waiting for <0>{provider}</0>, about {secs} s"
+msgstr "Đang chờ <0>{provider}</0>, khoảng {secs} giây"
 
 msgid "Waiting for <0>{provider}</0>"
 msgstr "Đang chờ <0>{provider}</0>"
@@ -15163,8 +15167,8 @@ msgstr "Lưu lại để bật lại."
 msgid "The last check failed"
 msgstr "Lần kiểm tra gần nhất đã thất bại"
 
-msgid "<0>{0}</0> · folder <1>{1}</1>"
-msgstr "<0>{0}</0> · thư mục <1>{1}</1>"
+msgid "<0>{0}</0>, folder <1>{1}</1>"
+msgstr "<0>{0}</0>, thư mục <1>{1}</1>"
 
 msgid "Checked {0}"
 msgstr "Đã kiểm tra {0}"
@@ -15385,8 +15389,8 @@ msgstr "Báo cáo bắt đầu với các phòng của địa điểm. Thêm ph�
 msgid "Day of the walk-through"
 msgstr "Ngày kiểm tra"
 
-msgid "Shared from Kept · read-only"
-msgstr "Được chia sẻ từ Kept · chỉ đọc"
+msgid "Shared from Kept, read-only"
+msgstr "Được chia sẻ từ Kept, chỉ đọc"
 
 msgid "Shared with you"
 msgstr "Được chia sẻ với bạn"
@@ -15730,8 +15734,8 @@ msgstr "Không có kết quả phù hợp."
 msgid "{w} × {d} m"
 msgstr "{w} × {d} m"
 
-msgid "What’s here · {0}"
-msgstr "Có gì ở đây · {0}"
+msgid "What’s here, {0}"
+msgstr "Có gì ở đây, {0}"
 
 msgid "Put on the map"
 msgstr "Đặt lên bản đồ"
@@ -15760,8 +15764,8 @@ msgstr "{c} sắp đến hạn bên trong"
 msgid "Down to {0}"
 msgstr "Còn {0}"
 
-msgid "Inside · {n}"
-msgstr "Bên trong · {n}"
+msgid "Inside, {n}"
+msgstr "Bên trong, {n}"
 
 msgid "Turn"
 msgstr "Xoay"
@@ -17068,11 +17072,11 @@ msgstr "Ổ đĩa ngoài"
 msgid "Large"
 msgstr "Lớn"
 
-msgid "Things · <0>{thingCount}</0>"
-msgstr "Đồ vật · <0>{thingCount}</0>"
+msgid "Things, <0>{thingCount}</0>"
+msgstr "Đồ vật, <0>{thingCount}</0>"
 
-msgid "Things here · <0>{thingCount}</0>"
-msgstr "Đồ vật ở đây · <0>{thingCount}</0>"
+msgid "Things here, <0>{thingCount}</0>"
+msgstr "Đồ vật ở đây, <0>{thingCount}</0>"
 
 msgid "Put on…"
 msgstr "Đặt lên…"
@@ -17098,8 +17102,8 @@ msgstr "Tai nghe có mic"
 msgid "Earbuds"
 msgstr "Tai nghe nhét tai"
 
-msgid "{shape} · on {on}"
-msgstr "{shape} · trên {on}"
+msgid "{shape}, on {on}"
+msgstr "{shape}, trên {on}"
 
 msgid "Put {0} on…"
 msgstr "Đặt {0} lên…"
@@ -18602,13 +18606,13 @@ msgid "Every count is kept"
 msgstr "Mọi lần kiểm kê đều được giữ lại"
 
 msgid "Counts lists each count and box check: what was found, what was missing, and what changed since the last one."
-msgstr "Kiểm kê liệt kê từng lần kiểm kê và lần kiểm tra thùng: những gì đã tìm thấy, những gì còn thiếu, và những gì đã thay đổi kể từ lần trước."
+msgstr "Kiểm kê liệt kê từng lần kiểm kê và lần kiểm tra hộp: những gì đã tìm thấy, những gì còn thiếu, và những gì đã thay đổi kể từ lần trước."
 
 msgid "{a} of {b} found"
 msgstr "{a} trên {b} đã tìm thấy"
 
 msgid "Box check of {name}"
-msgstr "Kiểm tra thùng của {name}"
+msgstr "Kiểm tra hộp của {name}"
 
 msgid "by <0>{0}</0>"
 msgstr "bởi <0>{0}</0>"
@@ -18722,7 +18726,7 @@ msgid "Stop counting regularly"
 msgstr "Ngừng kiểm kê định kỳ"
 
 msgid "Box checks"
-msgstr "Kiểm tra thùng"
+msgstr "Kiểm tra hộp"
 
 msgid "Had missing"
 msgstr "Có đồ thiếu"
@@ -18973,8 +18977,8 @@ msgstr "Một bộ nhớ những gì nên có trong nó. Các bộ phận của 
 msgid "Incomplete kits"
 msgstr "Các bộ chưa đầy đủ"
 
-msgid "With {who} (in {box}) since {since} · due {due}"
-msgstr "Ở chỗ {who} (trong {box}) từ {since} · hạn {due}"
+msgid "With {who} (in {box}) since {since}, due {due}"
+msgstr "Ở chỗ {who} (trong {box}) từ {since}, hạn {due}"
 
 msgid "With {who} (in {box}) since {since}"
 msgstr "Ở chỗ {who} (trong {box}) từ {since}"
@@ -19099,8 +19103,8 @@ msgstr "Khóa truy cập đó không phải là khóa mà tài khoản này dùn
 msgid "They add one in Sign-in and security"
 msgstr "Họ thêm một cái trong mục Đăng nhập và bảo mật"
 
-msgid "Kept emails you a sign-in link; opening it confirms the address. Opening it also removes this account's password, passkeys and other sessions, so nobody who set them up before you keeps a way in. Then come back here within ten minutes."
-msgstr "Kept gửi cho bạn một liên kết đăng nhập qua email; mở liên kết sẽ xác nhận địa chỉ. Mở liên kết cũng sẽ xóa mật khẩu, khóa truy cập và các phiên khác của tài khoản này, để không ai từng thiết lập chúng trước bạn còn đường vào. Sau đó quay lại đây trong vòng mười phút."
+msgid "Kept emails you a sign-in link. Open it in this same browser, while you're signed in here: that confirms the address and keeps your password. Opened anywhere else, it also removes this account's password, passkeys and other sessions, so nobody who set them up before you keeps a way in. Then come back here."
+msgstr "Kept gửi cho bạn một liên kết đăng nhập qua email. Hãy mở nó trong chính trình duyệt này, khi bạn vẫn đang đăng nhập ở đây: việc đó xác nhận địa chỉ và giữ nguyên mật khẩu của bạn. Nếu mở ở nơi khác, liên kết cũng sẽ xóa mật khẩu, khóa truy cập và các phiên khác của tài khoản này, để không ai từng thiết lập chúng trước bạn còn đường vào. Sau đó quay lại đây."
 
 msgid "After this, signing in with a sign-in link or Google also asks for a 6-digit code from an authenticator app (1Password, Google Authenticator, Aegis…)."
 msgstr "Sau bước này, đăng nhập bằng liên kết đăng nhập hoặc Google cũng sẽ yêu cầu mã 6 chữ số từ ứng dụng xác thực (1Password, Google Authenticator, Aegis…)."
@@ -19149,9 +19153,6 @@ msgstr "Để bạn phân biệt được các khóa truy cập của mình."
 
 msgid "Adding a passkey needs a sign-in in the last ten minutes."
 msgstr "Thêm khóa truy cập cần một lần đăng nhập trong mười phút gần nhất."
-
-msgid "Sign in once with a link sent to your email address, then add the passkey."
-msgstr "Đăng nhập một lần bằng liên kết gửi tới địa chỉ email của bạn, rồi thêm khóa truy cập."
 
 msgid "This device already has a passkey for your account."
 msgstr "Thiết bị này đã có khóa truy cập cho tài khoản của bạn."
@@ -20983,7 +20984,7 @@ msgstr "{units, plural, one {Tủ rack 19 inch, #U} other {Tủ rack 19 inch, #U
 #: src/components/places/furniture.tsx
 msgctxt "rack"
 msgid "Units"
-msgstr "Số đơn vị"
+msgstr "Đơn vị rack"
 
 #: src/components/places/furniture.tsx
 msgid "How many rack units (U) high."
@@ -21227,6 +21228,7 @@ msgid "Couldn't change the units"
 msgstr "Không thể đổi đơn vị"
 
 #: src/components/display-prefs.tsx
+msgctxt "measurement"
 msgid "Units"
 msgstr "Đơn vị đo"
 
@@ -21345,3 +21347,1142 @@ msgstr "Chỉ số đã quy đổi"
 #: src/components/history/labels.ts
 msgid "Meter unit changed"
 msgstr "Đã đổi đơn vị đồng hồ đo"
+
+#: src/map/labels.ts
+msgid "Water purifier"
+msgstr "Máy lọc nước"
+
+#: src/map/size.tsx
+msgctxt "how many shelves"
+msgid "Shelves"
+msgstr "Số tầng kệ"
+
+#: src/components/counts/counts-list.tsx
+#: src/components/scan/session/session-screen.tsx
+msgid "Counts are off"
+msgstr "Kiểm kê đang tắt"
+
+#: src/components/counts/counts-list.tsx
+#: src/components/scan/session/session-screen.tsx
+msgid "An owner or admin turns them on in a location's What to track."
+msgstr "Chủ sở hữu hoặc quản trị viên bật nó trong mục Theo dõi gì của một địa điểm."
+
+#: src/components/counts/counts-list.tsx
+msgid "Counts are off here: this lists the box checks."
+msgstr "Kiểm kê đang tắt ở đây: danh sách này hiện các lần kiểm tra hộp."
+
+#: src/components/labels/stock-picker.tsx
+msgid "The QR code holds"
+msgstr "Mã QR chứa"
+
+#: src/components/labels/stock-picker.tsx
+msgid "The link"
+msgstr "Liên kết"
+
+#: src/components/labels/stock-picker.tsx
+msgid "Any phone camera opens it."
+msgstr "Camera của mọi điện thoại đều mở được."
+
+#: src/components/labels/stock-picker.tsx
+msgid "The code only"
+msgstr "Chỉ mã"
+
+#: src/components/labels/stock-picker.tsx
+msgid "A smaller QR code. Scan it with Kept's scanner."
+msgstr "Mã QR nhỏ hơn. Quét bằng trình quét của Kept."
+
+#: src/components/scan/session/session-screen.tsx
+msgid "Counts are off there"
+msgstr "Kiểm kê đang tắt ở đó"
+
+#: src/map/labels.ts
+msgid "Corner sofa"
+msgstr "Sofa góc"
+
+#: src/map/labels.ts
+msgid "Kitchen island"
+msgstr "Đảo bếp"
+
+#: src/map/labels.ts
+msgid "Oven"
+msgstr "Lò nướng"
+
+#: src/map/labels.ts
+msgid "Stick vacuum"
+msgstr "Máy hút bụi không dây"
+
+#: src/map/labels.ts
+msgid "Guitar"
+msgstr "Đàn guitar"
+
+#: src/map/labels.ts
+msgid "Aquarium"
+msgstr "Bể cá"
+
+#: src/map/labels.ts
+msgid "Wall guitar"
+msgstr "Đàn guitar treo tường"
+
+#: src/components/display-prefs.tsx
+msgid "Place tree"
+msgstr "Cây vị trí"
+
+#: src/components/display-prefs.tsx
+msgid "Beside the page from 1280 px, inside it on a narrower window. Phones always show it inside the page."
+msgstr "Bên cạnh trang từ 1280 px, trong trang khi cửa sổ hẹp hơn. Điện thoại luôn hiện nó trong trang."
+
+#: src/components/display-prefs.tsx
+msgid "On wide screens"
+msgstr "Trên màn hình rộng"
+
+#: src/components/display-prefs.tsx
+msgid "Always beside"
+msgstr "Luôn bên cạnh"
+
+#: src/components/places/tree.tsx
+msgid "Back to top"
+msgstr "Lên đầu"
+
+#: src/components/things/photos.tsx
+msgid "Edit photos"
+msgstr "Sửa ảnh"
+
+#: src/components/things/photo-edit.tsx
+msgid "Photos of {0}"
+msgstr "Ảnh của {0}"
+
+#: src/components/things/photo-edit.tsx
+msgid "The first photo is the cover, shown in lists and at the top of the page. Drag a photo, or use its buttons, to change the order."
+msgstr "Ảnh đầu tiên là ảnh bìa, hiện trong danh sách và ở đầu trang. Kéo một ảnh, hoặc dùng các nút của nó, để đổi thứ tự."
+
+#: src/components/things/photo-edit.tsx
+msgid "The first photo is the cover, shown in lists and at the top of the page."
+msgstr "Ảnh đầu tiên là ảnh bìa, hiện trong danh sách và ở đầu trang."
+
+#: src/components/things/photo-edit.tsx
+msgid "Photo {n}"
+msgstr "Ảnh {n}"
+
+#: src/components/things/photo-edit.tsx
+msgid "Cover"
+msgstr "Ảnh bìa"
+
+#: src/components/things/photo-edit.tsx
+msgid "Make photo {n} the cover"
+msgstr "Đặt ảnh {n} làm ảnh bìa"
+
+#: src/components/things/photo-edit.tsx
+msgid "Make cover"
+msgstr "Đặt làm ảnh bìa"
+
+#: src/components/things/photo-edit.tsx
+msgid "Move photo {n} earlier"
+msgstr "Đưa ảnh {n} lên trước"
+
+#: src/components/things/photo-edit.tsx
+msgid "Move photo {n} later"
+msgstr "Đưa ảnh {n} ra sau"
+
+#: src/components/things/photo-edit.tsx
+msgid "That photo is now the cover."
+msgstr "Ảnh đó giờ là ảnh bìa."
+
+#: src/components/things/photo-edit.tsx
+msgid "Photo moved to {0} of {1}"
+msgstr "Đã chuyển ảnh sang {0} trên {1}"
+
+#: src/components/things/photo-edit.tsx
+msgid "Photo removed"
+msgstr "Đã xóa ảnh"
+
+#: src/components/history/labels.ts
+msgid "Put the photos of {name} in a new order"
+msgstr "Đã sắp xếp lại ảnh của {name}"
+
+#: src/components/things/drop-files.tsx
+msgid "{addedFiles, plural, one {# file added to Paperwork} other {# files added to Paperwork}}"
+msgstr "{addedFiles, plural, one {Đã thêm # tệp vào Giấy tờ} other {Đã thêm # tệp vào Giấy tờ}}"
+
+#: src/components/things/drop-files.tsx
+msgid "{addedPhotos, plural, one {# photo added} other {# photos added}}"
+msgstr "{addedPhotos, plural, one {Đã thêm # ảnh} other {Đã thêm # ảnh}}"
+
+#: src/components/things/drop-files.tsx
+msgid "Drop to add to <0>{name}</0>"
+msgstr "Thả để thêm vào <0>{name}</0>"
+
+#: src/components/things/drop-files.tsx
+msgid "Photos go to its photos, other files to Paperwork."
+msgstr "Ảnh vào phần ảnh của nó, các tệp khác vào Giấy tờ."
+
+#: src/components/scan/scanner-view.tsx
+msgid "Switch camera"
+msgstr "Đổi máy ảnh"
+
+#: src/components/codes/code-settings.tsx
+msgid "{codes, plural, one {Remove # Homebox code?} other {Remove # Homebox codes?}}"
+msgstr "{codes, plural, one {Xóa # mã Homebox?} other {Xóa # mã Homebox?}}"
+
+#: src/components/codes/code-settings.tsx
+msgid "{places, plural, one {# place still has its Homebox asset ID.} other {# places still have their Homebox asset IDs.}}"
+msgstr "{places, plural, one {# vị trí vẫn còn ID tài sản Homebox.} other {# vị trí vẫn còn ID tài sản Homebox.}}"
+
+#: src/components/codes/code-settings.tsx
+msgid "{removed, plural, one {Removed # Homebox code} other {Removed # Homebox codes}}"
+msgstr "{removed, plural, one {Đã xóa # mã Homebox} other {Đã xóa # mã Homebox}}"
+
+#: src/components/codes/code-settings.tsx
+msgid "{things, plural, one {# thing still has its Homebox asset ID.} other {# things still have their Homebox asset IDs.}}"
+msgstr "{things, plural, one {# đồ vật vẫn còn ID tài sản Homebox.} other {# đồ vật vẫn còn ID tài sản Homebox.}}"
+
+#: src/components/codes/code-settings.tsx
+msgid "A Homebox import kept them so old Homebox labels still scan. If you don't use those labels, remove them."
+msgstr "Một lần nhập từ Homebox đã giữ chúng để nhãn Homebox cũ vẫn quét được. Nếu bạn không dùng các nhãn đó, hãy xóa chúng."
+
+#: src/components/codes/code-settings.tsx
+msgid "Homebox codes"
+msgstr "Mã Homebox"
+
+#: src/components/codes/code-settings.tsx
+msgid "No Homebox codes left here."
+msgstr "Ở đây không còn mã Homebox nào."
+
+#: src/components/codes/code-settings.tsx
+msgid "Old Homebox labels with these codes won't open their things any more. Codes you added stay."
+msgstr "Nhãn Homebox cũ có các mã này sẽ không còn mở đồ vật của chúng. Các mã bạn đã thêm vẫn được giữ."
+
+#: src/components/codes/code-settings.tsx
+msgid "Remove Homebox codes"
+msgstr "Xóa mã Homebox"
+
+#: src/components/history/labels.ts
+msgid "Removed the Homebox codes in {name}"
+msgstr "Đã xóa mã Homebox trong {name}"
+
+#: src/components/history/labels.ts
+msgid "Removed the Homebox code {code} from {name}"
+msgstr "Đã xóa mã Homebox {code} khỏi {name}"
+
+#: src/components/codes/code-settings.tsx
+msgid "The number changed since you looked."
+msgstr "Số lượng đã thay đổi kể từ lúc bạn xem."
+
+#: src/components/things/photo-edit.tsx
+msgid "Make cover, photo {n}"
+msgstr "Đặt làm ảnh bìa, ảnh {n}"
+
+#: src/components/scan/scanner-view.tsx
+msgid "Camera switched"
+msgstr "Đã đổi máy ảnh"
+
+#: src/components/places/cover.tsx
+msgid "Add a cover photo"
+msgstr "Thêm ảnh bìa"
+
+#: src/components/places/cover.tsx
+msgid "Change the cover"
+msgstr "Đổi ảnh bìa"
+
+#: src/components/places/cover.tsx
+msgid "Choose a photo"
+msgstr "Chọn một ảnh"
+
+#: src/components/places/cover.tsx
+msgid "Cover photo"
+msgstr "Ảnh bìa"
+
+#: src/components/places/cover.tsx
+msgid "The cover of {0}"
+msgstr "Ảnh bìa của {0}"
+
+#: src/components/places/cover.tsx
+msgid "From its photos"
+msgstr "Từ các ảnh của nó"
+
+#: src/components/inbox/room-review.tsx
+msgid "Keep as cover"
+msgstr "Giữ làm ảnh bìa"
+
+#: src/components/inbox/room-review.tsx
+msgid "Keep photo {0} as the cover"
+msgstr "Giữ ảnh {0} làm ảnh bìa"
+
+#: src/components/inbox/room-review.tsx
+msgid "Photo {n} stays on {where} as its cover; the other full photos are deleted. The drafts and their own pictures stay in the inbox."
+msgstr "Ảnh {n} được giữ trên {where} làm ảnh bìa; các ảnh đầy đủ khác sẽ bị xóa. Các bản nháp và ảnh riêng của chúng vẫn ở trong hộp thư đến."
+
+#: src/components/places/cover.tsx
+msgid "Photo {n}, the cover"
+msgstr "Ảnh {n}, ảnh bìa"
+
+#: src/components/places/cover.tsx
+msgid "The cover shows at the top of <0>{name}</0>, on its tile, in search and on the map."
+msgstr "Ảnh bìa hiện ở đầu trang <0>{name}</0>, trên ô của nó, trong tìm kiếm và trên bản đồ."
+
+#: src/components/inbox/room-review.tsx
+msgid "The photos stay on {where}, photo {n} as its cover. The drafts and their pictures stay in the inbox."
+msgstr "Các ảnh vẫn ở trên {where}, ảnh {n} làm ảnh bìa. Các bản nháp và ảnh của chúng vẫn ở trong hộp thư đến."
+
+msgid "Updated to <0>{version}</0>"
+msgstr "Đã cập nhật lên <0>{version}</0>"
+
+msgid "from <0>{from}</0>"
+msgstr "từ <0>{from}</0>"
+
+msgid "Fixes and small improvements"
+msgstr "Sửa lỗi và cải tiến nhỏ"
+
+msgid "Also since <0>{from}</0>:"
+msgstr "Ngoài ra, kể từ <0>{from}</0>:"
+
+msgid "Release notes"
+msgstr "Ghi chú phát hành"
+
+msgid "All highlights"
+msgstr "Tất cả điểm nổi bật"
+
+msgid "Version <0>{version}</0>: fixes and small improvements."
+msgstr "Phiên bản <0>{version}</0>: sửa lỗi và cải tiến nhỏ."
+
+msgid "Releases before <0>{version}</0> are on <1>the releases page</1>."
+msgstr "Các bản phát hành trước <0>{version}</0> có trên <1>trang các bản phát hành</1>."
+
+#: src/components/display-prefs.tsx
+msgid "How dates, numbers and money are written. The words stay in your language."
+msgstr "Cách viết ngày, số và số tiền. Chữ vẫn theo ngôn ngữ của bạn."
+
+#: src/components/display-prefs.tsx
+msgid "Couldn't change the region"
+msgstr "Không thể đổi vùng"
+
+#: src/components/regions.tsx
+msgid "Automatic ({name})"
+msgstr "Tự động ({name})"
+
+#: src/components/templates/place-template-list.tsx
+msgid "{N} is the number, {ROW} and {COL} where it sits, {PARENT} the furniture’s code and {PARENT_NAME} its name."
+msgstr "{N} là số, {ROW} và {COL} là vị trí, {PARENT} là mã của đồ nội thất và {PARENT_NAME} là tên của nó."
+
+#: src/components/templates/place-template-list.tsx
+msgid "{name} (copy)"
+msgstr "{name} (bản sao)"
+
+#: src/components/templates/place-template-list.tsx
+msgid "A product link is a web page, starting with https://"
+msgstr "Liên kết sản phẩm là một trang web, bắt đầu bằng https://"
+
+#: src/components/templates/place-template-list.tsx
+msgid "A product photo or a drawing. Furniture made from it shows it until it has a photo of its own."
+msgstr "Ảnh sản phẩm hoặc bản vẽ. Đồ nội thất tạo từ mẫu này hiển thị ảnh đó cho đến khi có ảnh riêng."
+
+#: src/components/templates/place-template-list.tsx
+msgid "Add a picture"
+msgstr "Thêm ảnh"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Change the picture"
+msgstr "Đổi ảnh"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Copy {0}"
+msgstr "Sao chép {0}"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Couldn't add the picture"
+msgstr "Không thể thêm ảnh"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Fills the form with a built-in template or one of yours."
+msgstr "Điền biểu mẫu từ một mẫu có sẵn hoặc một mẫu của bạn."
+
+#: src/components/places/template-picture.tsx
+msgid "From the template"
+msgstr "Từ mẫu"
+
+#: src/components/places/furniture.tsx
+msgid "Give the furniture its own code first: these names start with it."
+msgstr "Hãy đặt mã riêng cho đồ nội thất trước: các tên này bắt đầu bằng mã đó."
+
+#: src/components/places/template-picture.tsx
+msgid "How furniture made from this template looks"
+msgstr "Đồ nội thất tạo từ mẫu này trông như thế nào"
+
+#: src/components/places/template-picture.tsx
+msgid "Its first photo of its own replaces this picture."
+msgstr "Ảnh riêng đầu tiên của nó sẽ thay thế ảnh này."
+
+#: src/components/templates/place-template-list.tsx
+msgid "Outer size in cm (optional)"
+msgstr "Kích thước ngoài, tính bằng cm (không bắt buộc)"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Picture (optional)"
+msgstr "Ảnh (không bắt buộc)"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Product link (optional)"
+msgstr "Liên kết sản phẩm (không bắt buộc)"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Remove the picture"
+msgstr "Gỡ ảnh"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Share it with a location first: the picture is kept there."
+msgstr "Hãy chia sẻ nó với một địa điểm trước: ảnh được lưu ở đó."
+
+#: src/components/templates/place-template-list.tsx
+msgid "Start from (optional)"
+msgstr "Bắt đầu từ (không bắt buộc)"
+
+#: src/components/templates/place-template-list.tsx
+msgid "The template, as it looks"
+msgstr "Mẫu, trông như thế nào"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Whole centimetres, 1 to {max}."
+msgstr "Số cm nguyên, từ 1 đến {max}."
+
+#: src/routes/_app/settings.location.$id.general.tsx
+msgid "Location icon"
+msgstr "Biểu tượng địa điểm"
+
+#: src/routes/_app/settings.location.$id.general.tsx
+msgid "Use the kind's icon"
+msgstr "Dùng biểu tượng của loại"
+
+#: src/routes/_app/settings.location.$id.general.tsx
+msgid "Shown in the menu, on Home and wherever this location is listed. Without one, the kind's icon shows."
+msgstr "Hiện trong menu, ở Trang chủ và ở mọi nơi địa điểm này được liệt kê. Nếu không chọn, biểu tượng của loại sẽ hiện."
+
+#: src/routes/_app/admin.backups.tsx
+msgid "Backups can’t run yet"
+msgstr "Chưa thể chạy sao lưu"
+
+#: src/components/ops/backup-target-form.tsx
+msgid "Backups can’t run yet: Kept’s worker has no database owner login."
+msgstr "Chưa thể chạy sao lưu: tiến trình nền của Kept không có thông tin đăng nhập chủ sở hữu cơ sở dữ liệu."
+
+#: src/routes/_app/admin.backups.tsx
+msgid "Kept’s worker has no database owner login, which a backup needs. With Docker Compose, download this version’s <0>{composeFile}</0> and run <1>{command}</1> again. With Helm, turn <2>{helmValue}</2> on."
+msgstr "Tiến trình nền của Kept không có thông tin đăng nhập chủ sở hữu cơ sở dữ liệu, thứ mà bản sao lưu cần. Với Docker Compose, hãy tải <0>{composeFile}</0> của phiên bản này và chạy lại <1>{command}</1>. Với Helm, hãy bật <2>{helmValue}</2>."
+
+#: src/components/places/rack.tsx
+#: src/components/things/move-sheet.tsx
+msgid "It can still go here."
+msgstr "Vẫn có thể để ở đây."
+
+#: src/components/things/overview.tsx
+#: src/assistant/confirm-card.tsx
+msgid "Inside {insideBox}"
+msgstr "Bên trong {insideBox}"
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgctxt "size"
+msgid "Inside"
+msgstr "Bên trong"
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "Outside"
+msgstr "Bên ngoài"
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "Add a size"
+msgstr "Thêm kích thước"
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "Size of {name}"
+msgstr "Kích thước của {name}"
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "As it stands."
+msgstr "Theo cách nó đang đặt."
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "The room inside it, for the things it holds."
+msgstr "Khoảng trống bên trong, cho những thứ nó chứa."
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "Size saved"
+msgstr "Đã lưu kích thước"
+
+#: src/components/things/size.tsx
+msgid "Fits"
+msgstr "Vừa"
+
+#: src/components/things/size.tsx
+msgid "Fits turned"
+msgstr "Vừa nếu xoay ngang"
+
+#: src/components/things/size.tsx
+msgid "Too wide by {by}"
+msgstr "Rộng quá {by}"
+
+#: src/components/things/size.tsx
+msgid "too wide by {by}"
+msgstr "rộng quá {by}"
+
+#: src/components/things/size.tsx
+msgid "Too deep by {by}"
+msgstr "Sâu quá {by}"
+
+#: src/components/things/size.tsx
+msgid "too deep by {by}"
+msgstr "sâu quá {by}"
+
+#: src/components/things/size.tsx
+msgid "Too high by {by}"
+msgstr "Cao quá {by}"
+
+#: src/components/things/size.tsx
+msgid "too high by {by}"
+msgstr "cao quá {by}"
+
+#: src/components/things/size.tsx
+msgid "In inches."
+msgstr "Tính bằng inch."
+
+#: src/components/things/size.tsx
+msgid "In centimetres."
+msgstr "Tính bằng xentimét."
+
+#: src/components/things/size.tsx
+msgid "Give all three, or none."
+msgstr "Nhập cả ba, hoặc để trống cả ba."
+
+#: src/components/things/size.tsx
+msgid "Enter a number above 0, up to {max}."
+msgstr "Nhập một số lớn hơn 0, tối đa {max}."
+
+#: src/components/places/place-size.tsx
+msgid "From the size of <0><1>{0}</1></0>"
+msgstr "Theo kích thước của <0><1>{0}</1></0>"
+
+#: src/components/places/place-size.tsx
+msgid "Give it a size, and Kept says whether a thing fits when you move it here."
+msgstr "Thêm kích thước, Kept sẽ cho biết một món có vừa khi bạn chuyển nó vào đây."
+
+#: src/components/places/place-size.tsx
+msgid "Between the rails and front to back: gear is checked against them."
+msgstr "Giữa hai thanh ray và từ trước ra sau: thiết bị được so với các số đo này."
+
+#: src/components/places/place-size.tsx
+msgid "Leave it empty: each compartment takes its inside from the outside."
+msgstr "Để trống: mỗi ngăn lấy kích thước bên trong từ kích thước bên ngoài."
+
+#: src/components/places/rack.tsx
+msgid "{0} is above U{1}: move it lower first."
+msgstr "{0} nằm trên U{1}: hạ nó xuống trước."
+
+#: src/components/places/rack.tsx
+msgid "{label}, at the front"
+msgstr "{label}, mặt trước"
+
+#: src/components/places/rack.tsx
+msgid "{label}, at the rear"
+msgstr "{label}, mặt sau"
+
+#: src/components/places/rack.tsx
+msgid "{label}, full depth"
+msgstr "{label}, toàn bộ chiều sâu"
+
+#: src/components/places/rack.tsx
+msgid "1 to {0}."
+msgstr "Từ 1 đến {0}."
+
+#: src/components/places/rack.tsx
+msgid "A rack is 1 to {0} units high."
+msgstr "Tủ rack cao từ 1 đến {0} đơn vị."
+
+#: src/components/places/rack.tsx
+msgid "Add it here"
+msgstr "Thêm vào đây"
+
+#: src/components/places/rack.tsx
+msgid "Change {name}"
+msgstr "Sửa {name}"
+
+#: src/components/places/rack.tsx
+msgid "Change rack"
+msgstr "Sửa tủ rack"
+
+#: src/components/places/rack.tsx
+msgid "Changed {name}"
+msgstr "Đã sửa {name}"
+
+#: src/components/places/rack.tsx
+msgid "Drag gear onto free units, or press Move, then the up and down arrows and Enter."
+msgstr "Kéo thiết bị vào các đơn vị trống, hoặc bấm Di chuyển, rồi phím mũi tên lên xuống và Enter."
+
+#: src/components/places/rack.tsx
+msgid "Drawn as a {size} rack on the map"
+msgstr "Được vẽ trên bản đồ là tủ rack {size}"
+
+#: src/components/places/rack.tsx
+msgid "Gear stays where it is; only the numbers on its units change."
+msgstr "Thiết bị vẫn ở nguyên chỗ; chỉ số của các đơn vị thay đổi."
+
+#: src/components/places/rack.tsx
+msgid "It is as high as it goes."
+msgstr "Không lên cao hơn được nữa."
+
+#: src/components/places/rack.tsx
+msgid "It is as low as it goes."
+msgstr "Không xuống thấp hơn được nữa."
+
+#: src/components/places/rack.tsx
+msgid "Or add a new thing"
+msgstr "Hoặc thêm một đồ vật mới"
+
+#: src/components/places/rack.tsx
+msgid "Picked up {0}. Up and down arrows move it, Enter puts it down."
+msgstr "Đã nhấc {0}. Phím mũi tên lên xuống di chuyển nó, Enter đặt xuống."
+
+#: src/components/places/rack.tsx
+msgid "Put {0} down here"
+msgstr "Đặt {0} xuống đây"
+
+#: src/components/places/rack.tsx
+msgid "Put back at {0}."
+msgstr "Đã đặt lại ở {0}."
+
+#: src/components/places/rack.tsx
+msgid "Put down"
+msgstr "Đặt xuống"
+
+#: src/components/places/rack.tsx
+msgid "Put something here"
+msgstr "Đặt thứ gì đó vào đây"
+
+#: src/components/places/rack.tsx
+msgid "Put something in {where}"
+msgstr "Đặt thứ gì đó vào {where}"
+
+#: src/components/places/rack.tsx
+msgid "Set it up as a rack to put gear at its units."
+msgstr "Thiết lập nó thành tủ rack để đặt thiết bị vào các đơn vị."
+
+#: src/components/places/rack.tsx
+msgid "Set up {name} as a rack"
+msgstr "Thiết lập {name} thành tủ rack"
+
+#: src/components/places/rack.tsx
+msgid "Set up as a rack"
+msgstr "Thiết lập thành tủ rack"
+
+#: src/assistant/confirm-card.tsx
+msgid "{width}-inch"
+msgstr "{width} inch"
+
+#: src/components/history/undo.ts
+msgid "Can't undo: gear has been placed in the rack since"
+msgstr "Không thể hoàn tác: đã có thiết bị được đặt vào tủ rack từ đó"
+
+#: src/components/history/undo.ts
+msgid "Can't undo: gear sits above U{top} now"
+msgstr "Không thể hoàn tác: hiện có thiết bị nằm trên U{top}"
+
+#: src/assistant/confirm-card.tsx
+msgid "Mounted"
+msgstr "Lắp đặt"
+
+#: src/assistant/confirm-card.tsx
+msgid "On the floor"
+msgstr "Trên sàn"
+
+#: src/assistant/confirm-card.tsx
+msgid "Rack width"
+msgstr "Chiều rộng tủ rack"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Not saved with it: this picture is kept in a location it isn’t shared with. Add it again, or share it there too."
+msgstr "Không được lưu cùng: ảnh này được lưu ở một địa điểm mà mẫu không được chia sẻ. Hãy thêm lại ảnh, hoặc chia sẻ mẫu với địa điểm đó."
+
+#: src/components/labels/label-setup.tsx
+msgid "{0} (copy)"
+msgstr "{0} (bản sao)"
+
+#: src/components/labels/sheet.tsx
+msgid "{0} mm"
+msgstr "{0} mm"
+
+#: src/components/labels/label-setup.tsx
+msgid "{cols} × {rows} labels, each {cell}"
+msgstr "{cols} × {rows} nhãn, mỗi nhãn {cell}"
+
+#: src/components/labels/stock-picker.tsx
+msgid "{cols} × {rows}, each {cell}"
+msgstr "{cols} × {rows}, mỗi nhãn {cell}"
+
+#: src/components/labels/label-setup.tsx
+msgid "<0>{name}</0> and its calibration go for everyone who prints with it."
+msgstr "<0>{name}</0> và hiệu chỉnh của nó sẽ mất với mọi người in bằng máy này."
+
+#: src/components/labels/label-setup.tsx
+msgid "<0>{name}</0> goes from the stock picker in every location of this account. Batches printed on it reprint on the default sheet."
+msgstr "<0>{name}</0> sẽ biến khỏi danh sách loại nhãn ở mọi địa điểm của tài khoản này. Các lô đã in trên đó sẽ in lại trên tờ mặc định."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "A built-in sheet's figures, to adjust to yours."
+msgstr "Số đo của một tờ có sẵn, để chỉnh cho khớp tờ của bạn."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "A figure is out of range."
+msgstr "Một số đo nằm ngoài phạm vi cho phép."
+
+#: src/components/labels/label-setup.tsx
+msgid "A printer's correction, for when its labels land a little off. Choose it when printing; it moves every sheet printed with it."
+msgstr "Hiệu chỉnh của máy in, khi nhãn in ra hơi lệch. Chọn nó khi in; nó dời mọi tờ in bằng máy đó."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "A sheet holds at most 200 labels."
+msgstr "Một tờ có tối đa 200 nhãn."
+
+#: src/routes/_app/labels.tsx
+msgid "A sheet that was deleted"
+msgstr "Một tờ đã bị xoá"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Across, the margins, labels and gaps come to {sum}; the page is {size} wide."
+msgstr "Theo chiều ngang, lề, nhãn và khoảng cách cộng lại là {sum}; trang rộng {size}."
+
+#: src/components/labels/label-setup.tsx
+msgid "Add one for a sheet the built-in stocks don't cover."
+msgstr "Thêm một mẫu cho tờ mà các loại có sẵn không có."
+
+#: src/components/labels/label-setup.tsx
+msgid "Add your printer, print the test page, then enter how far off it is."
+msgstr "Thêm máy in của bạn, in trang thử, rồi nhập độ lệch."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "An empty A4 sheet"
+msgstr "Một tờ A4 trống"
+
+#: src/routes/_print/label-test.tsx
+msgid "Back to sheets and printers"
+msgstr "Quay lại tờ nhãn và máy in"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Between a label and the one below."
+msgstr "Giữa một nhãn và nhãn bên dưới."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Between two labels side by side."
+msgstr "Giữa hai nhãn cạnh nhau."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Bottom margin"
+msgstr "Lề dưới"
+
+#: src/components/labels/label-setup.tsx
+msgid "Change printer"
+msgstr "Sửa máy in"
+
+#: src/components/labels/label-setup.tsx
+msgid "Change sheet template"
+msgstr "Sửa mẫu tờ nhãn"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Check the figure that is off; Kept won't change one to make them fit."
+msgstr "Kiểm tra số đo bị sai; Kept không tự đổi số nào cho khớp."
+
+#: src/components/labels/label-setup.tsx
+msgid "Delete this printer?"
+msgstr "Xoá máy in này?"
+
+#: src/components/labels/label-setup.tsx
+msgid "Delete this sheet template?"
+msgstr "Xoá mẫu tờ nhãn này?"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Down, the margins, labels and gaps come to {sum}; the page is {size} high."
+msgstr "Theo chiều dọc, lề, nhãn và khoảng cách cộng lại là {sum}; trang cao {size}."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Enter a figure."
+msgstr "Nhập một số."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Fill in every figure to check that they add up to the page."
+msgstr "Điền mọi số đo để kiểm tra chúng có khớp với trang không."
+
+#: src/components/labels/printer-editor.tsx
+msgid "From {low} to {high} %."
+msgstr "Từ {low} đến {high} %."
+
+#: src/components/labels/printer-editor.tsx
+msgid "From −{most} to {most}."
+msgstr "Từ −{most} đến {most}."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Gap across"
+msgstr "Khoảng cách ngang"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Gap down"
+msgstr "Khoảng cách dọc"
+
+#: src/components/labels/label-setup.tsx
+#: src/components/labels/printer-editor.tsx
+#: src/components/labels/sheet-editor.tsx
+msgid "in"
+msgstr "in"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Label height"
+msgstr "Chiều cao nhãn"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Label width"
+msgstr "Chiều rộng nhãn"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Labels this size print the QR code and the short ID."
+msgstr "Nhãn cỡ này in mã QR và ID ngắn."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Labels this size print the QR code, the short ID, the name and the place."
+msgstr "Nhãn cỡ này in mã QR, ID ngắn, tên và vị trí."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Labels this small print the short ID only: a QR code wouldn't scan."
+msgstr "Nhãn nhỏ thế này chỉ in ID ngắn: mã QR sẽ không quét được."
+
+#: src/components/labels/printer-editor.tsx
+msgid "Leave the scale at 100 % unless the test page's 100 mm ruler measures otherwise: if it measures 99 mm, enter 101 %."
+msgstr "Để tỉ lệ 100 % trừ khi thước 100 mm trên trang thử đo ra khác: nếu đo được 99 mm, nhập 101 %."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Left and right are the paper's own sides, whatever the language: hold the sheet as it goes into the printer."
+msgstr "Trái và phải là hai cạnh của chính tờ giấy, dù ngôn ngữ nào: cầm tờ giấy như khi đưa vào máy in."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Left margin"
+msgstr "Lề trái"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Margins"
+msgstr "Lề"
+
+#: src/components/labels/label-setup.tsx
+#: src/components/labels/printer-editor.tsx
+#: src/components/labels/sheet-editor.tsx
+msgid "mm"
+msgstr "mm"
+
+#: src/components/labels/printer-editor.tsx
+msgid "More moves it down."
+msgstr "Số lớn hơn dời xuống dưới."
+
+#: src/components/labels/printer-editor.tsx
+msgid "More moves it right."
+msgstr "Số lớn hơn dời sang phải."
+
+#: src/components/labels/printer-editor.tsx
+msgid "Move across"
+msgstr "Dời ngang"
+
+#: src/components/labels/printer-editor.tsx
+msgid "Move down"
+msgstr "Dời dọc"
+
+#: src/components/labels/label-setup.tsx
+msgid "Moved {x} across, {y} down"
+msgstr "Dời {x} theo ngang, {y} theo dọc"
+
+#: src/components/labels/label-setup.tsx
+msgid "New printer"
+msgstr "Máy in mới"
+
+#: src/components/labels/label-setup.tsx
+msgid "New sheet template"
+msgstr "Mẫu tờ nhãn mới"
+
+#: src/components/labels/label-setup.tsx
+#: src/routes/_print/label-test.tsx
+#: src/routes/_print/labels.$batchId.tsx
+msgid "No correction"
+msgstr "Không hiệu chỉnh"
+
+#: src/components/labels/label-setup.tsx
+msgid "No printers yet"
+msgstr "Chưa có máy in"
+
+#: src/components/labels/label-setup.tsx
+msgid "No sheet templates yet"
+msgstr "Chưa có mẫu tờ nhãn"
+
+#: src/components/labels/label-setup.tsx
+msgid "None matches the search."
+msgstr "Không có gì khớp với tìm kiếm."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Page"
+msgstr "Trang"
+
+#: src/components/labels/label-setup.tsx
+msgid "Page {page}"
+msgstr "Trang {page}"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Page height"
+msgstr "Chiều cao trang"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Page width"
+msgstr "Chiều rộng trang"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Preview"
+msgstr "Xem trước"
+
+#: src/components/labels/label-setup.tsx
+msgid "Print a test page"
+msgstr "In trang thử"
+
+#: src/routes/_print/label-test.tsx
+msgid "Print it on plain paper at scale 100%, hold it against the label sheet in front of a light, and see how far the crosshairs sit from the middle of the labels. Enter that in the printer's correction, then print the test page again."
+msgstr "In nó trên giấy thường ở tỉ lệ 100%, đặt lên tờ nhãn trước nguồn sáng, rồi xem dấu chữ thập lệch bao xa so với tâm nhãn. Nhập độ lệch đó vào hiệu chỉnh của máy in, rồi in lại trang thử."
+
+#: src/components/labels/printer-editor.tsx
+msgid "Print the test page on plain paper, hold it against a label sheet in front of a light, and see how far the crosshairs sit from the middle of the labels. If they print 1 mm too far right, move the print −1 mm across."
+msgstr "In trang thử trên giấy thường, đặt lên một tờ nhãn trước nguồn sáng, rồi xem dấu chữ thập lệch bao xa so với tâm nhãn. Nếu chúng in lệch sang phải 1 mm, dời bản in −1 mm theo ngang."
+
+#: src/components/history/labels.ts
+msgid "Printer added"
+msgstr "Đã thêm máy in"
+
+#: src/components/history/labels.ts
+msgid "Printer calibration changed"
+msgstr "Đã đổi hiệu chỉnh máy in"
+
+#: src/components/history/labels.ts
+msgid "Printer deleted"
+msgstr "Đã xoá máy in"
+
+#: src/components/labels/label-setup.tsx
+msgid "Printer saved"
+msgstr "Đã lưu máy in"
+
+#: src/components/labels/label-setup.tsx
+msgid "Printers"
+msgstr "Máy in"
+
+#: src/components/labels/stock-picker.tsx
+msgid "QR code and short ID"
+msgstr "Mã QR và ID ngắn"
+
+#: src/components/labels/stock-picker.tsx
+msgid "QR code, short ID, name and place"
+msgstr "Mã QR, ID ngắn, tên và vị trí"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Right margin"
+msgstr "Lề phải"
+
+#: src/components/labels/printer-editor.tsx
+msgid "Scale across"
+msgstr "Tỉ lệ ngang"
+
+#: src/components/labels/printer-editor.tsx
+msgid "Scale down"
+msgstr "Tỉ lệ dọc"
+
+#: src/components/labels/label-setup.tsx
+msgid "Scaled {x} % across, {y} % down"
+msgstr "Tỉ lệ {x} % theo ngang, {y} % theo dọc"
+
+#: src/components/labels/label-setup.tsx
+msgid "Search sheets and printers"
+msgstr "Tìm tờ nhãn và máy in"
+
+#: src/components/history/labels.ts
+msgid "Sheet template added"
+msgstr "Đã thêm mẫu tờ nhãn"
+
+#: src/components/history/labels.ts
+msgid "Sheet template changed"
+msgstr "Đã sửa mẫu tờ nhãn"
+
+#: src/components/history/labels.ts
+msgid "Sheet template deleted"
+msgstr "Đã xoá mẫu tờ nhãn"
+
+#: src/components/labels/label-setup.tsx
+msgid "Sheet template saved"
+msgstr "Đã lưu mẫu tờ nhãn"
+
+#: src/components/labels/label-setup.tsx
+msgid "Sheet templates"
+msgstr "Mẫu tờ nhãn"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Start from"
+msgstr "Bắt đầu từ"
+
+#: src/components/labels/label-setup.tsx
+#: src/components/labels/sheet.tsx
+#: src/components/on-demand-route-error.tsx
+#: src/routes/_print/label-test.tsx
+msgid "Test page"
+msgstr "Trang thử"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "The figures add up to the page."
+msgstr "Các số đo khớp với trang."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "The figures come within {half} of the page: a maker's rounding."
+msgstr "Các số đo chênh với trang trong vòng {half}: do nhà sản xuất làm tròn."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "The figures don't add up"
+msgstr "Các số đo không khớp"
+
+#: src/components/labels/label-setup.tsx
+msgid "The figures don't add up to the page. Check the one that is off."
+msgstr "Các số đo không khớp với trang. Kiểm tra số bị sai."
+
+#: src/components/labels/printer-editor.tsx
+msgid "The printer, as the household knows it."
+msgstr "Máy in, theo tên mà cả nhà vẫn gọi."
+
+#: src/routes/_print/labels.$batchId.tsx
+msgid "The sheet this batch was made for was deleted. It prints on {stockTitle} instead."
+msgstr "Tờ nhãn mà lô này được tạo cho đã bị xoá. Lô sẽ in trên {stockTitle} thay thế."
+
+#: src/components/labels/stock-picker.tsx
+msgid "the short ID only"
+msgstr "chỉ ID ngắn"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Top margin"
+msgstr "Lề trên"
+
+#: src/components/labels/label-setup.tsx
+msgid "Viewers see the sheets and printers; members, admins and owners change them."
+msgstr "Người xem thấy tờ nhãn và máy in; thành viên, quản trị viên và chủ sở hữu thay đổi chúng."
+
+#: src/components/labels/label-setup.tsx
+msgid "Your own label sheets, beside the built-in ones when printing in every location of this account. Enter the figures from the sheet's packet or the maker's template."
+msgstr "Các tờ nhãn của riêng bạn, bên cạnh các tờ có sẵn khi in ở mọi địa điểm của tài khoản này. Nhập số đo từ bao bì hoặc mẫu của nhà sản xuất."
+
+#: src/components/labels/stock-picker.tsx
+msgid "Your own sheets and printers"
+msgstr "Tờ nhãn và máy in của bạn"
+
+#: src/components/labels/label-setup.tsx
+msgid "A4"
+msgstr "A4"
+
+#: src/components/labels/label-setup.tsx
+msgid "Corrected"
+msgstr "Đã hiệu chỉnh"
+
+#: src/components/labels/label-setup.tsx
+msgid "Correction"
+msgstr "Hiệu chỉnh"
+
+#: src/components/labels/label-setup.tsx
+msgid "Letter"
+msgstr "Letter"
+
+#: src/components/labels/label-setup.tsx
+msgid "Other size"
+msgstr "Khổ khác"
+
+#: src/components/labels/label-setup.tsx
+msgid "Paper"
+msgstr "Giấy"
+
+#: src/components/labels/label-setup.tsx
+msgid "Prints"
+msgstr "In ra"
+
+#: src/components/labels/label-setup.tsx
+msgid "Search printers"
+msgstr "Tìm máy in"
+
+#: src/components/labels/label-setup.tsx
+msgid "Search sheet templates"
+msgstr "Tìm mẫu tờ nhãn"
+
+#: src/components/labels/label-setup.tsx
+msgid "Short ID only"
+msgstr "Chỉ ID ngắn"
+
+#: src/components/places/cover.tsx
+msgid "The photo was added, but it couldn't be made the cover."
+msgstr "Đã thêm ảnh, nhưng không thể đặt nó làm ảnh bìa."
+
+#: src/lib/labels.ts
+msgctxt "preset"
+msgid "Complete"
+msgstr "Đầy đủ"
+
+#: src/components/things/pickers.tsx
+msgid "Clear the location"
+msgstr "Bỏ chọn địa điểm"
+
+#: src/components/things/pickers.tsx
+msgid "Clear the place"
+msgstr "Bỏ chọn vị trí"
+
+#: src/components/things/move-scan.tsx
+msgid "That's a thing, not a place or a box."
+msgstr "Đó là một đồ vật, không phải vị trí hay hộp."
+
+#: src/components/things/move-scan.tsx
+msgid "A thing can't go inside itself."
+msgstr "Một đồ vật không thể nằm bên trong chính nó."
+
+#: src/components/things/move-scan.tsx
+msgid "That label is in another location. Choose that location first, or clear Location."
+msgstr "Nhãn đó ở một địa điểm khác. Hãy chọn địa điểm đó trước, hoặc xóa “Địa điểm”."
+
+#: src/components/things/move-scan.tsx
+msgid "You can't move things into that location."
+msgstr "Bạn không thể chuyển đồ vật vào địa điểm đó."
+
+#: src/components/things/move-scan.tsx
+msgid "That label isn't a place or a box in your Kept."
+msgstr "Nhãn đó không phải vị trí hay hộp trong Kept của bạn."
+
+#: src/components/things/move-scan.tsx
+msgid "Stop scanning"
+msgstr "Dừng quét"
+
+#: src/components/things/move-scan.tsx
+msgid "It's already there."
+msgstr "Nó đã ở đó rồi."
+
+#: src/components/things/move-scan.tsx
+msgid "That label is on more than one thing or place."
+msgstr "Nhãn đó có trên nhiều đồ vật hoặc vị trí."
+
+#: src/components/things/stepper.tsx
+msgid "Things in the same place"
+msgstr "Đồ vật ở cùng vị trí"
+
+#: src/components/things/stepper.tsx
+msgid "Previous thing"
+msgstr "Đồ vật trước"
+
+#: src/components/things/stepper.tsx
+msgid "Next thing"
+msgstr "Đồ vật tiếp theo"
+
+#: src/components/things/stepper.tsx
+msgid "{position} of {total}"
+msgstr "{position} trên {total}"
+
+#: src/components/things/edit-form.tsx
+msgid "Save and next"
+msgstr "Lưu và tiếp theo"

@@ -25,6 +25,24 @@ Trên máy tính (cửa sổ rộng 1024 pixel trở lên), **Bảng** của m�
 Chi tiết đầy đủ: [đồ vật](/vi/users/things/).
 
 Trang của một đồ vật có ảnh của nó, tên và **ID** của nó, đường dẫn đầy đủ của nó, và các phần cho những gì nó theo dõi: **Chi tiết**, **Giấy tờ và bảo hành**, **Giá trị**, **Đồng hồ đo**, **Lượt mượn**, **Yêu cầu bảo hành**, **Liên kết**, **Lịch trình** và **Lịch sử**. Những phần mà mô-đun bị tắt ở địa điểm thì không hiển thị.
+
+## Chụp và Hộp thư đến
+
+**Chụp**, thẻ ở giữa trên điện thoại, lưu một đồ vật từ ảnh của nó vào vị trí mà nhãn ở trên cùng ghi. Được lưu khi chưa có tên, nó bắt đầu là bản nháp và đợi trong Hộp thư đến; với nhà cung cấp AI, Kept đặt tên cho nó từ ảnh. Một lần chụp bạn đã đặt tên được lưu nguyên như vậy, và các giá trị AI đọc được cho nó sẽ đợi trong Hộp thư đến dưới dạng gợi ý.
+
+### Bản nháp nghĩa là gì
+
+Một đồ vật được chụp khi chưa có tên mang nhãn **Bản nháp**: đã được lưu, ở đúng vị trí, với ảnh và ID ngắn, nhưng chưa được chấp nhận. Cho đến khi được chấp nhận, nó đợi trong **Hộp thư đến**, các tổng số ở **Trang chủ** và **Thống kê** không tính nó, và Tìm kiếm liệt kê nó với bộ lọc **Bản nháp**. Sửa nó trên trang riêng của nó không hoàn tất nó; Hộp thư đến mới làm việc đó.
+
+### Hoàn tất một lần chụp trong Hộp thư đến
+
+1. **Mở Hộp thư đến**: thẻ sau **Chụp** trên điện thoại, hoặc **Hộp thư đến** ở thanh bên. Lọc **Bản nháp** chỉ hiện các lần chụp đang đợi ở đó.
+2. **Chọn nó.** Trên máy tính, chọn nó trong danh sách và nó mở ra bên cạnh. Trên điện thoại, mỗi lần chụp là một thẻ trong danh sách.
+3. **Kiểm tra các trường.** Bản nháp chưa có tên hiện là **Đồ vật không tên**: **Sửa**, gõ tên, rồi **Lưu**. Các giá trị AI đọc được nhưng không tự điền sẽ chờ dưới dạng gợi ý: **Xác nhận** hoặc **Từ chối** từng cái. **Di chuyển** và **Đặt loại** sửa vị trí và loại của nó; trên điện thoại, chúng và **Hủy bỏ** nằm trong **Thêm**.
+4. **Chấp nhận** hoặc **Hủy bỏ**. **Chấp nhận** hoàn tất nó, khi nó đã có tên và mọi gợi ý đã được xác nhận hoặc từ chối; **Lưu** sau **Sửa** cũng hoàn tất nó. **Hủy bỏ** chuyển nó vào thùng rác cùng các ảnh, nơi có thể khôi phục trong 30 ngày.
+
+Để hoàn tất nhiều cái cùng lúc, đánh dấu chúng, rồi **Chấp nhận tên**. Bản nháp chưa có tên, hoặc còn giá trị cần xác nhận, vẫn đợi bạn xem lại.
+
 ## ID ngắn và nhãn
 
 Chi tiết đầy đủ: [ID ngắn và nhãn](/vi/users/short-ids/).
@@ -43,6 +61,7 @@ Chi tiết đầy đủ: [tìm kiếm](/vi/users/search/).
 ## Di chuyển đồ vật
 
 - **Di chuyển** trên một đồ vật chọn chỗ hoặc hộp mới. Di chuyển vào địa điểm khác mà bạn thuộc về sẽ cảnh báo ai sẽ mất quyền nhìn thấy nó.
+- Trong **Di chuyển**, dấu × ở **Địa điểm** hoặc **Phòng, vị trí hoặc hộp** xóa trường và mở danh sách, nên các chữ bạn gõ tiếp sẽ tìm cái mới; xóa **Địa điểm** cũng xóa vị trí. **Quét một nhãn** cạnh vị trí đọc nhãn của một vị trí hoặc hộp vào đó, và **Di chuyển đến đây** sẵn sàng: quét hộp, **Di chuyển**, quét kệ, **Di chuyển đến đây**. Nhãn ở địa điểm khác bị từ chối cho đến khi bạn chọn địa điểm đó, hoặc xóa **Địa điểm** trước.
 - **Khay**: **Cầm theo** vài đồ vật (từ menu của chúng, hoặc bằng cách quét), sau đó mở đích đến và **Di chuyển đến đây**, hoặc **Quét đích đến**. Khay ở cùng bạn khi ngoại tuyến.
 - **Kiểm tra hộp** trên một hộp: tích những gì có mặt (với số đếm "tìm thấy 4 của 6"), thêm **Tìm thấy thứ khác**, và bất cứ thứ gì còn chưa tích trở thành *không ở đây*.
 - **Đánh dấu đã xem** và **Không ở đây** giữ "lần cuối thấy" chính xác, nên đồ vật không ai thấy lâu ngày sẽ hiện lên Trang chủ.

@@ -80,8 +80,8 @@ msgid "…this one"
 msgstr "…الشيء الآخر"
 
 #: src/components/registries/type-editor.tsx
-msgid "· inherited"
-msgstr "· موروث"
+msgid ", inherited"
+msgstr "، موروث"
 
 #: src/components/registries/field-sheet.tsx
 msgid "“{clash}” is already a field of this type, one it inherits from, or one below it. Pick another key."
@@ -207,8 +207,8 @@ msgstr "{0, plural, zero {لا يؤثر في مواقع لا تراها.} one {�
 
 #. placeholder {0}: line.inside
 #: src/components/boxcheck/checklist.tsx
-msgid "{0, plural, one {Box inside · # thing, not opened} other {Box inside · # things, not opened}}"
-msgstr "{0, plural, zero {صندوق داخله · فارغ، لم يُفتح} one {صندوق داخله · شيء واحد، لم يُفتح} two {صندوق داخله · شيئان، لم يُفتح} few {صندوق داخله · # أشياء، لم يُفتح} many {صندوق داخله · # شيئًا، لم يُفتح} other {صندوق داخله · # شيء، لم يُفتح}}"
+msgid "{0, plural, one {Box inside, # thing, not opened} other {Box inside, # things, not opened}}"
+msgstr "{0, plural, zero {صندوق داخله، فارغ، لم يُفتح} one {صندوق داخله، شيء واحد، لم يُفتح} two {صندوق داخله، شيئان، لم يُفتح} few {صندوق داخله، # أشياء، لم يُفتح} many {صندوق داخله، # شيئًا، لم يُفتح} other {صندوق داخله، # شيء، لم يُفتح}}"
 
 #. placeholder {0}: carried.length
 #: src/components/scan/scan-screen.tsx
@@ -417,8 +417,8 @@ msgid "{group} group"
 msgstr "مجموعة «{group}»"
 
 #: src/components/registries/field-list.tsx
-msgid "{group} group · shared by {shared}"
-msgstr "مجموعة «{group}» · يشاركها {shared}"
+msgid "{group} group, shared by {shared}"
+msgstr "مجموعة «{group}»، يشاركها {shared}"
 
 #: src/routes/invite.tsx
 msgid "{inviter} invites you to"
@@ -513,8 +513,8 @@ msgid "{n} rows in audit_events_default. Move them into their month's partition 
 msgstr "{n} صفًا في audit_events_default. انقلها إلى قسم شهرها بصلاحية kept_owner، وعندها يُحل التنبيه."
 
 #: src/components/location-settings.tsx
-msgid "{name} · Location settings"
-msgstr "{name} · إعدادات الموقع"
+msgid "{name}, Location settings"
+msgstr "{name}، إعدادات الموقع"
 
 #: src/routes/invite.tsx
 msgid "{name} asks for two-factor. You can join now; it stays hidden until you add a passkey or an authenticator app."
@@ -582,12 +582,12 @@ msgstr "{places, plural, zero {لا أماكن} one {مكان واحد} two {م�
 
 #. placeholder {0}: clock(wait.until)
 #: src/components/inbox/item-card.tsx
-msgid "{provider} isn't answering · retrying at {0}"
-msgstr "{provider} لا يستجيب · إعادة المحاولة في {0}"
+msgid "{provider} isn't answering, retrying at {0}"
+msgstr "{provider} لا يستجيب، إعادة المحاولة في {0}"
 
 #: src/components/inbox/item-card.tsx
-msgid "{provider} rejected the key · Replace it in AI settings"
-msgstr "رفض {provider} المفتاح · استبدله من إعدادات الذكاء الاصطناعي"
+msgid "{provider} rejected the key. Replace it in AI settings"
+msgstr "رفض {provider} المفتاح. استبدله من إعدادات الذكاء الاصطناعي"
 
 #: src/components/registries/type-editor.tsx
 msgid "{repointed, plural, one {# thing changed type.} other {# things changed type.}}"
@@ -618,8 +618,8 @@ msgid "{target} belongs to someone else's account: its type, tags and purchase a
 msgstr "«{target}» يتبع حساب شخص آخر: يُنسخ نوعه ووسومه وبيانات شرائه إلى هناك."
 
 #: src/components/inbox/reading-review.tsx
-msgid "{thingName} · {meterName}"
-msgstr "{thingName} · {meterName}"
+msgid "{thingName}, {meterName}"
+msgstr "{thingName}، {meterName}"
 
 #: src/components/places/rows.tsx
 msgid "{things, plural, one {# thing} other {# things}}"
@@ -655,8 +655,8 @@ msgid "{waiting, plural, one {Open to finish syncing (#).} other {Open to finish
 msgstr "{waiting, plural, zero {افتح التطبيق لإكمال المزامنة.} one {افتح التطبيق لإكمال المزامنة (#).} two {افتح التطبيق لإكمال المزامنة (#).} few {افتح التطبيق لإكمال المزامنة (#).} many {افتح التطبيق لإكمال المزامنة (#).} other {افتح التطبيق لإكمال المزامنة (#).}}"
 
 #: src/components/inbox/inbox-list.tsx
-msgid "{when} · {count} captured · <0>{where}</0>"
-msgstr "{when} · {count} لقطة · <0>{where}</0>"
+msgid "{when}, {count} captured, <0>{where}</0>"
+msgstr "{when}، {count} لقطة، <0>{where}</0>"
 
 #: src/routes/_app/admin.admins.tsx
 #: src/routes/_app/admin.users.tsx
@@ -747,8 +747,8 @@ msgstr "× {0}"
 
 #. placeholder {0}: item.createdBy.displayName
 #: src/components/inbox/shell.tsx
-msgid "<0>{0}</0> · {when}"
-msgstr "<0>{0}</0> · {when}"
+msgid "<0>{0}</0>, {when}"
+msgstr "<0>{0}</0>، {when}"
 
 #. placeholder {0}: place.name
 #: src/components/places/trash-contents-dialog.tsx
@@ -779,12 +779,12 @@ msgid "<0>{seen}</0> receipt"
 msgstr "إيصال <0>{seen}</0>"
 
 #: src/components/inbox/reading-review.tsx
-msgid "<0>{thingName}</0> · {meterName}"
-msgstr "<0>{thingName}</0> · {meterName}"
+msgid "<0>{thingName}</0>, {meterName}"
+msgstr "<0>{thingName}</0>، {meterName}"
 
 #: src/routes/_app/locations.new.tsx
-msgid "<0>{timezone} · {currency}</0> from this device. Change these and single modules in Location settings."
-msgstr "<0>{timezone} · {currency}</0> من هذا الجهاز. غيّرها، وغيّر الوحدات واحدة واحدة، من إعدادات الموقع."
+msgid "<0>{timezone}, {currency}</0> from this device. Change these and single modules in Location settings."
+msgstr "<0>{timezone}، {currency}</0> من هذا الجهاز. غيّرها، وغيّر الوحدات واحدة واحدة، من إعدادات الموقع."
 
 #: src/components/inbox/currency-item.tsx
 msgid "<0>{vendor}</0> receipt"
@@ -1049,8 +1049,8 @@ msgid "Account"
 msgstr "الحساب"
 
 #: src/routes/_app/types.$id.tsx
-msgid "Account settings · Types"
-msgstr "إعدادات الحساب · الأنواع"
+msgid "Account settings, Types"
+msgstr "إعدادات الحساب، الأنواع"
 
 #: src/components/registries/impact-preview.tsx
 msgid "Account-wide"
@@ -1070,8 +1070,8 @@ msgid "Actions for {name}"
 msgstr "إجراءات «{name}»"
 
 #: src/routes/_app/settings.index.tsx
-msgid "Active {active} · signed in {since}"
-msgstr "نشِط {active} · سجّل الدخول {since}"
+msgid "Active {active}, signed in {since}"
+msgstr "نشِط {active}، سجّل الدخول {since}"
 
 #: src/routes/_app/settings.location.$id.members.tsx
 msgid "Active {when}"
@@ -1307,12 +1307,12 @@ msgstr "الذكاء الاصطناعي متوقف مؤقتًا"
 
 #. placeholder {0}: ai.manager.displayName
 #: src/components/inbox/item-card.tsx
-msgid "AI isn't working here · ask {0}"
-msgstr "الذكاء الاصطناعي لا يعمل هنا · اسأل {0}"
+msgid "AI isn't working here, ask {0}"
+msgstr "الذكاء الاصطناعي لا يعمل هنا، اسأل {0}"
 
 #: src/components/inbox/item-card.tsx
-msgid "AI isn't working here · ask an admin"
-msgstr "الذكاء الاصطناعي لا يعمل هنا · اسأل مشرفًا"
+msgid "AI isn't working here, ask an admin"
+msgstr "الذكاء الاصطناعي لا يعمل هنا، اسأل مشرفًا"
 
 #: src/components/capture/capture-screen.tsx
 msgid "AI paused"
@@ -1445,12 +1445,12 @@ msgstr "الحقول المؤرشفة"
 
 #. placeholder {0}: fmt.num(entries.length)
 #: src/components/things/overview.tsx
-msgid "Archived fields · {0}"
-msgstr "الحقول المؤرشفة · {0}"
+msgid "Archived fields, {0}"
+msgstr "الحقول المؤرشفة، {0}"
 
 #: src/components/registries/field-list.tsx
-msgid "Archived fields · values are kept"
-msgstr "الحقول المؤرشفة · تُحفظ القيم"
+msgid "Archived fields, values are kept"
+msgstr "الحقول المؤرشفة، تُحفظ القيم"
 
 #: src/components/things/action-menu.tsx
 msgid "As a room or spot it can't keep its {lost}. They are removed; its history stays."
@@ -1613,6 +1613,7 @@ msgid "Between 1 and {0}."
 msgstr "بين ١ و{0}."
 
 #: src/components/capture/recognised.tsx
+#: src/components/things/move-scan.tsx
 msgid "Blank label"
 msgstr "ملصق فارغ"
 
@@ -1642,16 +1643,16 @@ msgid "Box check"
 msgstr "فحص الصندوق"
 
 #: src/components/boxcheck/box-check-screen.tsx
-msgid "Box check · in progress"
-msgstr "فحص الصندوق · جارٍ"
+msgid "Box check, in progress"
+msgstr "فحص الصندوق، جارٍ"
 
 #: src/components/boxcheck/box-check-screen.tsx
 msgid "Box check done"
 msgstr "انتهى فحص الصندوق"
 
 #: src/components/boxcheck/checklist.tsx
-msgid "Box inside · not opened"
-msgstr "صندوق داخله · لم يُفتح"
+msgid "Box inside, not opened"
+msgstr "صندوق داخله، لم يُفتح"
 
 #: src/routes/gallery.tsx
 msgid "Boxes"
@@ -1727,20 +1728,20 @@ msgid "Built in"
 msgstr "مدمج"
 
 #: src/components/registries/place-kinds.tsx
-msgid "Built in · Customise it to rename it or give it fields"
-msgstr "مدمج · خصّصه لتغيير اسمه أو إضافة حقول له"
+msgid "Built in. Customise it to rename it or give it fields"
+msgstr "مدمج. خصّصه لتغيير اسمه أو إضافة حقول له"
 
 #: src/components/registries/type-editor.tsx
-msgid "Built in · read-only · its fields are listed above"
-msgstr "مدمج · للقراءة فقط · حقوله مذكورة أعلاه"
+msgid "Built in, read-only. Its fields are listed above"
+msgstr "مدمج، للقراءة فقط. حقوله مذكورة أعلاه"
 
 #: src/components/registries/type-editor.tsx
-msgid "Built in · read-only until you customise it"
-msgstr "مدمج · للقراءة فقط حتى تخصّصه"
+msgid "Built in, read-only until you customise it"
+msgstr "مدمج، للقراءة فقط حتى تخصّصه"
 
 #: src/components/registries/type-editor.tsx
-msgid "Built-in field group · read-only"
-msgstr "مجموعة حقول مدمجة · للقراءة فقط"
+msgid "Built-in field group, read-only"
+msgstr "مجموعة حقول مدمجة، للقراءة فقط"
 
 #: src/components/registries/field-sheet.tsx
 #: src/components/registries/type-editor.tsx
@@ -1760,8 +1761,8 @@ msgid "Buttons"
 msgstr "الأزرار"
 
 #: src/routes/_app/settings.location.$id.members.tsx
-msgid "By {by} · link expires {expires}"
-msgstr "من {by} · ينتهي الرابط {expires}"
+msgid "By {by}, link expires {expires}"
+msgstr "من {by}، ينتهي الرابط {expires}"
 
 #: src/components/filters/display.tsx
 msgid "by {groupName}"
@@ -1982,8 +1983,8 @@ msgid "Changed"
 msgstr "آخر تعديل"
 
 #: src/components/history/timeline.tsx
-msgid "changed · value not recorded"
-msgstr "تغيّر · القيمة غير مسجّلة"
+msgid "changed, value not recorded"
+msgstr "تغيّر، القيمة غير مسجّلة"
 
 #: src/components/history/labels.ts
 msgid "Changed a file on {name}"
@@ -2328,8 +2329,8 @@ msgid "Copied"
 msgstr "نُسخ"
 
 #: src/components/things/secrets.tsx
-msgid "Copied · logged"
-msgstr "نُسخ · سُجّل"
+msgid "Copied, logged"
+msgstr "نُسخ، سُجّل"
 
 #: src/components/things/secrets.tsx
 msgid "Copy"
@@ -2687,8 +2688,8 @@ msgid "Deleted {0}"
 msgstr "حُذف «{0}»"
 
 #: src/routes/_app/settings.locations.tsx
-msgid "Deleted {deletedOn} · gone for good on {purgeOn}"
-msgstr "حُذف في {deletedOn} · يُمحى نهائيًا في {purgeOn}"
+msgid "Deleted {deletedOn}, gone for good on {purgeOn}"
+msgstr "حُذف في {deletedOn}، يُمحى نهائيًا في {purgeOn}"
 
 #: src/components/filters/views.tsx
 #: src/components/registries/registry-list.tsx
@@ -3161,8 +3162,8 @@ msgstr "الجميع"
 
 #. placeholder {0}: fmt.num(counts.everyone)
 #: src/components/inbox/inbox-list.tsx
-msgid "Everyone's · {0}"
-msgstr "الجميع · {0}"
+msgid "Everyone's, {0}"
+msgstr "الجميع، {0}"
 
 #: src/routes/_app/more.tsx
 msgid "Everything else"
@@ -3361,8 +3362,8 @@ msgid "Finish setup"
 msgstr "إنهاء الإعداد"
 
 #: src/routes/_app/admin.alerts.tsx
-msgid "First {first} · last {last}"
-msgstr "أول مرة {first} · آخر مرة {last}"
+msgid "First {first}, last {last}"
+msgstr "أول مرة {first}، آخر مرة {last}"
 
 #: src/routes/setup.tsx
 msgid "First account"
@@ -3414,8 +3415,8 @@ msgid "Found"
 msgstr "وُجد"
 
 #: src/components/boxcheck/checklist.tsx
-msgid "Found here · moves into this box"
-msgstr "وُجد هنا · يُنقل إلى هذا الصندوق"
+msgid "Found here, moves into this box"
+msgstr "وُجد هنا، يُنقل إلى هذا الصندوق"
 
 #: src/components/boxcheck/checklist.tsx
 msgid "Found here, from elsewhere"
@@ -3444,16 +3445,16 @@ msgid "From {from}"
 msgstr "من {from}"
 
 #: src/components/registries/field-list.tsx
-msgid "From {from} · inherited"
-msgstr "من «{from}» · موروث"
+msgid "From {from}, inherited"
+msgstr "من «{from}»، موروث"
 
 #: src/routes/_app/locations.new.tsx
 msgid "From the {kindLabel} template. Rename, remove or add; change them any time."
 msgstr "من قالب «{kindLabel}». أعد التسمية أو احذف أو أضف، ويمكنك التغيير في أي وقت."
 
 #: src/components/capture/place-chip.tsx
-msgid "From the label · tap to change"
-msgstr "من الملصق · المس للتغيير"
+msgid "From the label, tap to change"
+msgstr "من الملصق، المس للتغيير"
 
 #. placeholder {0}: fmt.dateTime(data.asOf)
 #: src/components/boxcheck/box-check-screen.tsx
@@ -3716,8 +3717,8 @@ msgid "History rows landed outside a monthly partition"
 msgstr "صفوف من السجل وقعت خارج الأقسام الشهرية"
 
 #: src/components/capture/capture-screen.tsx
-msgid "Hold steady · fill the frame · original kept"
-msgstr "ثبّت الهاتف · املأ الإطار · يُحفظ الأصل"
+msgid "Hold steady, fill the frame, original kept"
+msgstr "ثبّت الهاتف، املأ الإطار، يُحفظ الأصل"
 
 #: src/components/app-shell.tsx
 #: src/routes/_app/index.tsx
@@ -4319,8 +4320,8 @@ msgstr "المفتاح"
 #. placeholder {0}: editing.key
 #. placeholder {1}: kindLabels[editing.kind]
 #: src/components/registries/field-sheet.tsx
-msgid "Key <0>{0}</0> · {1}"
-msgstr "المفتاح <0>{0}</0> · {1}"
+msgid "Key <0>{0}</0>, {1}"
+msgstr "المفتاح <0>{0}</0>، {1}"
 
 #: src/components/inbox/inbox-list.tsx
 msgid "Keyboard shortcuts"
@@ -4453,12 +4454,12 @@ msgid "Last day"
 msgstr "آخر يوم"
 
 #: src/components/capture/place-chip.tsx
-msgid "Last place · tap to change"
-msgstr "آخر مكان · المس للتغيير"
+msgid "Last place, tap to change"
+msgstr "آخر مكان، المس للتغيير"
 
 #: src/components/capture/capture-screen.tsx
-msgid "Last saved: {lastName} · ID pending"
-msgstr "آخر ما حُفظ: {lastName} · المعرّف قيد الانتظار"
+msgid "Last saved: {lastName}, ID pending"
+msgstr "آخر ما حُفظ: {lastName}، المعرّف قيد الانتظار"
 
 #: src/components/history/labels.ts
 #: src/components/places/contents-list.tsx
@@ -4719,8 +4720,8 @@ msgstr "سجّل قراءة"
 
 #. placeholder {0}: name(meter)
 #: src/components/things/meters-section.tsx
-msgid "Log a reading · {0}"
-msgstr "سجّل قراءة · {0}"
+msgid "Log a reading, {0}"
+msgstr "سجّل قراءة، {0}"
 
 #: src/components/things/meters-section.tsx
 msgid "Log the first one to start its history."
@@ -4828,8 +4829,8 @@ msgid "Managed account"
 msgstr "حساب مُدار"
 
 #: src/routes/_app/settings.location.$id.members.tsx
-msgid "Managed account · by {by}"
-msgstr "حساب مُدار · أنشأه {by}"
+msgid "Managed account, by {by}"
+msgstr "حساب مُدار، أنشأه {by}"
 
 #: src/components/history/labels.ts
 msgid "Managed account created"
@@ -5036,8 +5037,8 @@ msgstr "لي"
 
 #. placeholder {0}: fmt.num(counts.mine)
 #: src/components/inbox/inbox-list.tsx
-msgid "Mine · {0}"
-msgstr "لي · {0}"
+msgid "Mine, {0}"
+msgstr "لي، {0}"
 
 #: src/components/inbox/labels.ts
 msgid "model"
@@ -5232,8 +5233,8 @@ msgid "Name (optional)"
 msgstr "الاسم (اختياري)"
 
 #: src/components/inbox/inbox-list.tsx
-msgid "Name accepted by AI · ready"
-msgstr "قبل الذكاء الاصطناعي الاسم · جاهز"
+msgid "Name accepted by AI, ready"
+msgstr "قبل الذكاء الاصطناعي الاسم، جاهز"
 
 #: src/components/inbox/receipt-review.tsx
 msgid "name matches"
@@ -5259,16 +5260,16 @@ msgid "Naming…"
 msgstr "جارٍ التسمية…"
 
 #: src/components/capture/place-chip.tsx
-msgid "Nearby · tap to change"
-msgstr "قريب · المس للتغيير"
+msgid "Nearby, tap to change"
+msgstr "قريب، المس للتغيير"
 
 #: src/routes/_app/settings.location.$id.track.tsx
 msgid "Needs {needs}"
 msgstr "يتطلب {needs}"
 
 #: src/routes/_app/settings.location.$id.track.tsx
-msgid "Needs {needs} · off in this location"
-msgstr "يتطلب {needs} · متوقف في هذا الموقع"
+msgid "Needs {needs}, off in this location"
+msgstr "يتطلب {needs}، متوقف في هذا الموقع"
 
 #: src/components/inbox/inbox-list.tsx
 #: src/components/reports/print-sheet.tsx
@@ -5530,10 +5531,11 @@ msgid "None open"
 msgstr "لا شيء مفتوح"
 
 #: src/components/inbox/duplicate-review.tsx
-msgid "Not a duplicate · keep both"
-msgstr "ليس مكررًا · إبقاء الاثنين"
+msgid "Not a duplicate, keep both"
+msgstr "ليس مكررًا، إبقاء الاثنين"
 
 #: src/components/scan/outcome-sheet.tsx
+#: src/components/things/move-scan.tsx
 msgid "Not a Kept label"
 msgstr "ليس ملصق Kept"
 
@@ -5562,6 +5564,7 @@ msgid "Not here"
 msgstr "ليس هنا"
 
 #: src/components/scan/outcome-sheet.tsx
+#: src/components/things/move-scan.tsx
 msgid "Not in your Kept"
 msgstr "ليس في Kept الخاص بك"
 
@@ -5577,6 +5580,7 @@ msgstr "ليس الآن"
 #: src/components/boxcheck/box-check-screen.tsx
 #: src/components/scan/outcome-sheet.tsx
 #: src/components/tray/tray.tsx
+#: src/components/things/move-scan.tsx
 msgid "Not on this phone"
 msgstr "ليس على هذا الهاتف"
 
@@ -5765,12 +5769,12 @@ msgid "Offline"
 msgstr "دون اتصال"
 
 #: src/components/capture/counter.tsx
-msgid "Offline · {queue}"
-msgstr "دون اتصال · {queue}"
+msgid "Offline, {queue}"
+msgstr "دون اتصال، {queue}"
 
 #: src/components/sync-status.tsx
-msgid "Offline · as of last sync, {time}"
-msgstr "دون اتصال · حسب آخر مزامنة، {time}"
+msgid "Offline, as of last sync, {time}"
+msgstr "دون اتصال، حسب آخر مزامنة، {time}"
 
 #: src/pwa/diagnostics.tsx
 msgid "Offline support (service worker)"
@@ -5822,12 +5826,12 @@ msgid "On this phone"
 msgstr "على هذا الهاتف"
 
 #: src/components/search/offline-results.tsx
-msgid "On this phone · as of last sync, {time}"
-msgstr "على هذا الهاتف · حسب آخر مزامنة، {time}"
+msgid "On this phone, as of last sync, {time}"
+msgstr "على هذا الهاتف، حسب آخر مزامنة، {time}"
 
 #: src/components/inbox/inbox-list.tsx
-msgid "On this phone · waiting to sync"
-msgstr "على هذا الهاتف · بانتظار المزامنة"
+msgid "On this phone, waiting to sync"
+msgstr "على هذا الهاتف، بانتظار المزامنة"
 
 #: src/components/tray/tray.tsx
 msgid "On this phone; it syncs when you're online."
@@ -5956,8 +5960,8 @@ msgid "Only you"
 msgstr "أنت فقط"
 
 #: src/components/home/location-card.tsx
-msgid "Only you · nothing yet · captures with no location land here"
-msgstr "أنت فقط · لا شيء بعد · ما تلتقطه دون موقع يصل إلى هنا"
+msgid "Only you, nothing yet. Captures with no location land here"
+msgstr "أنت فقط، لا شيء بعد. ما تلتقطه دون موقع يصل إلى هنا"
 
 #: src/routes/_app/settings.locations.tsx
 msgid "Only you see these. Restore one to bring it back with everything in it and everyone who had access."
@@ -6321,8 +6325,8 @@ msgid "Places"
 msgstr "الأماكن"
 
 #: src/components/places/contents-list.tsx
-msgid "Places · <0>{placeCount}</0>"
-msgstr "الأماكن · <0>{placeCount}</0>"
+msgid "Places, <0>{placeCount}</0>"
+msgstr "الأماكن، <0>{placeCount}</0>"
 
 #: src/components/hints/hint-copy.ts
 msgid "Point at a Kept label"
@@ -6884,12 +6888,12 @@ msgid "Reveal"
 msgstr "إظهار"
 
 #: src/components/registries/field-list.tsx
-msgid "Reveal: owner and admins by default · AI: not allowed"
-msgstr "الإظهار: المالك والمشرفون افتراضيًا · الذكاء الاصطناعي: غير مسموح"
+msgid "Reveal: owner and admins by default. AI: not allowed"
+msgstr "الإظهار: المالك والمشرفون افتراضيًا. الذكاء الاصطناعي: غير مسموح"
 
 #: src/components/things/secrets.tsx
-msgid "Revealed · logged"
-msgstr "أُظهر · سُجّل"
+msgid "Revealed, logged"
+msgstr "أُظهر، سُجّل"
 
 #: src/components/history/labels.ts
 #: src/components/registries/type-editor.tsx
@@ -7287,8 +7291,8 @@ msgid "Secret"
 msgstr "سري"
 
 #: src/components/things/secrets.tsx
-msgid "Secret · you can't reveal this one"
-msgstr "سري · لا يمكنك إظهار هذا الحقل"
+msgid "Secret, you can't reveal this one"
+msgstr "سري، لا يمكنك إظهار هذا الحقل"
 
 #: src/components/history/labels.ts
 msgid "Secret changed"
@@ -7503,8 +7507,8 @@ msgstr "مُشارك مع {name}"
 
 #: src/components/filters/views.tsx
 #: src/components/search/saved-views.tsx
-msgid "Shared with {name} · by {by}"
-msgstr "مُشارَك مع «{name}» · من {by}"
+msgid "Shared with {name}, by {by}"
+msgstr "مُشارَك مع «{name}»، من {by}"
 
 #: src/routes/gallery.tsx
 msgid "She will lose access straight away. Things she added stay."
@@ -7751,8 +7755,8 @@ msgid "Sort Unplaced"
 msgstr "ترتيب «بلا مكان»"
 
 #: src/components/places/unplaced-sort.tsx
-msgid "Sort Unplaced · {n} of {total}"
-msgstr "ترتيب «بلا مكان» · {n} من {total}"
+msgid "Sort Unplaced, {n} of {total}"
+msgstr "ترتيب «بلا مكان»، {n} من {total}"
 
 #: src/components/history/labels.ts
 msgid "Source"
@@ -7858,12 +7862,12 @@ msgid "Suggested"
 msgstr "مقترح"
 
 #: src/components/inbox/suggested-field.tsx
-msgid "Suggested · {fieldName}"
-msgstr "مقترح · {fieldName}"
+msgid "Suggested, {fieldName}"
+msgstr "مقترح، {fieldName}"
 
 #: src/components/inbox/receipt-review.tsx
-msgid "Suggested · read from the receipt. Check it before you accept."
-msgstr "مقترح · قُرئ من الإيصال. راجعه قبل القبول."
+msgid "Suggested, read from the receipt. Check it before you accept."
+msgstr "مقترح، قُرئ من الإيصال. راجعه قبل القبول."
 
 #: src/components/inbox/suggested-field.tsx
 msgid "Suggested {fieldName}"
@@ -8571,8 +8575,8 @@ msgid "Today"
 msgstr "اليوم"
 
 #: src/components/history/timeline.tsx
-msgid "Today · {long}"
-msgstr "اليوم · {long}"
+msgid "Today, {long}"
+msgstr "اليوم، {long}"
 
 #: src/components/ai/paused-banner.tsx
 msgid "Today's AI budget is used up"
@@ -9131,28 +9135,28 @@ msgid "Views"
 msgstr "العروض"
 
 #: src/components/capture/summary.tsx
-msgid "Waiting · ID pending"
-msgstr "قيد الانتظار · المعرّف قيد الانتظار"
+msgid "Waiting, ID pending"
+msgstr "قيد الانتظار، المعرّف قيد الانتظار"
 
 #: src/components/inbox/item-card.tsx
-msgid "Waiting for {provider} · about {seconds} s"
-msgstr "بانتظار {provider} · نحو {seconds} ث"
+msgid "Waiting for {provider}, about {seconds} s"
+msgstr "بانتظار {provider}، نحو {seconds} ث"
 
 #: src/components/inbox/item-card.tsx
-msgid "Waiting for {provider} · next in line"
-msgstr "بانتظار {provider} · التالي في الدور"
+msgid "Waiting for {provider}, next in line"
+msgstr "بانتظار {provider}، التالي في الدور"
 
 #: src/components/filters/registry.tsx
 msgid "Waiting for a place"
 msgstr "ينتظر مكانًا"
 
 #: src/components/ai/status-line.tsx
-msgid "Waiting for an AI provider · <0>Connect one in Settings → AI</0>"
-msgstr "بانتظار مزوّد ذكاء اصطناعي · <0>اربط واحدًا من الإعدادات ← الذكاء الاصطناعي</0>"
+msgid "Waiting for an AI provider. <0>Connect one in Settings → AI</0>"
+msgstr "بانتظار مزوّد ذكاء اصطناعي. <0>اربط واحدًا من الإعدادات ← الذكاء الاصطناعي</0>"
 
 #: src/components/ai/status-line.tsx
-msgid "Waiting for an AI provider · ask an admin to connect one"
-msgstr "بانتظار مزوّد ذكاء اصطناعي · اطلب من مشرف ربط واحد"
+msgid "Waiting for an AI provider, ask an admin to connect one"
+msgstr "بانتظار مزوّد ذكاء اصطناعي، اطلب من مشرف ربط واحد"
 
 #: src/components/inbox/inbox-list.tsx
 msgid "Waiting for the AI provider"
@@ -9405,8 +9409,8 @@ msgid "Yesterday"
 msgstr "أمس"
 
 #: src/components/history/timeline.tsx
-msgid "Yesterday · {long}"
-msgstr "أمس · {long}"
+msgid "Yesterday, {long}"
+msgstr "أمس، {long}"
 
 #: src/components/filters/registry.tsx
 msgid "You"
@@ -9586,25 +9590,25 @@ msgstr "من ي إلى أ"
 #. placeholder {0}: fmt.num(call.attempt)
 #. placeholder {1}: call.requestId
 #: src/components/ai/call-detail.tsx
-msgid "· attempt {0} of request <0>{1}</0>"
-msgstr "· المحاولة {0} من الطلب <0>{1}</0>"
+msgid ", attempt {0} of request <0>{1}</0>"
+msgstr "، المحاولة {0} من الطلب <0>{1}</0>"
 
 #: src/components/ai/call-detail.tsx
-msgid "· from the price table"
-msgstr "· من جدول الأسعار"
+msgid ", from the price table"
+msgstr "، من جدول الأسعار"
 
 #. placeholder {0}: fmt.num(call.cost.priceVersion)
 #: src/components/ai/call-detail.tsx
-msgid "· from the price table (version {0})"
-msgstr "· من جدول الأسعار (الإصدار {0})"
+msgid ", from the price table (version {0})"
+msgstr "، من جدول الأسعار (الإصدار {0})"
 
 #: src/components/ai/call-detail.tsx
-msgid "· from the price table, added later"
-msgstr "· من جدول الأسعار، أُضيفت لاحقًا"
+msgid ", from the price table, added later"
+msgstr "، من جدول الأسعار، أُضيفت لاحقًا"
 
 #: src/components/ai/call-detail.tsx
-msgid "· reported by the provider"
-msgstr "· كما أبلغ عنها المزوّد"
+msgid ", reported by the provider"
+msgstr "، كما أبلغ عنها المزوّد"
 
 #: src/components/ai/labels.ts
 msgid "\"Test connection\""
@@ -9691,22 +9695,22 @@ msgstr "{0} مخزّنة مؤقتًا"
 #. placeholder {1}: tokens(totals.tokens.output)
 #: src/components/ai/call-detail.tsx
 #: src/components/ai/usage-totals.tsx
-msgid "{0} in · {1} out"
-msgstr "{0} داخلة · {1} خارجة"
+msgid "{0} in, {1} out"
+msgstr "{0} داخلة، {1} خارجة"
 
 #. placeholder {0}: money(used, cap.monthlyCap.currency)
 #. placeholder {1}: money(cap.monthlyCap.amount, cap.monthlyCap.currency)
 #. placeholder {2}: fmt.num(percent)
 #: src/components/ai/cap-bars.tsx
-msgid "{0} of {1} · {2}% so far"
-msgstr "{0} من {1} · {2}٪ حتى الآن"
+msgid "{0} of {1}, {2}% so far"
+msgstr "{0} من {1}، {2}٪ حتى الآن"
 
 #. placeholder {0}: tokens(cap.used.tokens)
 #. placeholder {1}: tokens(cap.tokensPerMonth)
 #. placeholder {2}: fmt.num(percent)
 #: src/components/ai/cap-bars.tsx
-msgid "{0} of {1} tokens · {2}% so far"
-msgstr "{0} من {1} رمز · {2}٪ حتى الآن"
+msgid "{0} of {1} tokens, {2}% so far"
+msgstr "{0} من {1} رمز، {2}٪ حتى الآن"
 
 #. placeholder {0}: bytes(call.images.bytes)
 #: src/components/ai/call-detail.tsx
@@ -9754,12 +9758,12 @@ msgid "{name}'s terms, checked {0}"
 msgstr "شروط {name}، رُوجعت في {0}"
 
 #: src/components/ai/status-line.tsx
-msgid "{provider} isn't answering · retrying at {at}"
-msgstr "{provider} لا يستجيب · إعادة المحاولة عند {at}"
+msgid "{provider} isn't answering, retrying at {at}"
+msgstr "{provider} لا يستجيب، إعادة المحاولة عند {at}"
 
 #: src/components/ai/status-line.tsx
-msgid "{provider} rejected the key · Replace key"
-msgstr "رفض {provider} المفتاح · استبدل المفتاح"
+msgid "{provider} rejected the key. Replace key"
+msgstr "رفض {provider} المفتاح. استبدل المفتاح"
 
 #: src/components/ai/cap-bars.tsx
 msgid "{who} in the account"
@@ -9775,8 +9779,8 @@ msgstr "حساب «{who}»"
 
 #. placeholder {0}: call.location.name
 #: src/components/ai/call-detail.tsx
-msgid "<0>{0}</0> · {person}"
-msgstr "<0>{0}</0> · {person}"
+msgid "<0>{0}</0>, {person}"
+msgstr "<0>{0}</0>، {person}"
 
 #: src/components/ai/model-picker.tsx
 msgid "<0>{model}</0> is no longer offered by {provName}. Pick another."
@@ -9841,8 +9845,8 @@ msgstr "لم يعد {0} يقدّم نموذجًا اخترته"
 #. placeholder {0}: tokens(f.extract_label)
 #. placeholder {1}: approx(f.extract_label.cost, REFERENCE_FIGURES.currency)
 #: src/components/ai/recommended.tsx
-msgid "A nameplate: {0} tokens · {1}"
-msgstr "لوحة بيانات: {0} رمز · {1}"
+msgid "A nameplate: {0} tokens, {1}"
+msgstr "لوحة بيانات: {0} رمز، {1}"
 
 #: src/components/ai/labels.ts
 msgid "a personal key"
@@ -9855,8 +9859,8 @@ msgstr "مفتاح شخصي"
 #. placeholder {0}: tokens(f.extract_receipt)
 #. placeholder {1}: approx(f.extract_receipt.cost, REFERENCE_FIGURES.currency)
 #: src/components/ai/recommended.tsx
-msgid "A receipt: {0} tokens · {1}"
-msgstr "إيصال: {0} رمز · {1}"
+msgid "A receipt: {0} tokens, {1}"
+msgstr "إيصال: {0} رمز، {1}"
 
 #: src/components/ai/advanced.tsx
 msgid "A server on your own network (an address like 192.168.x.x) needs private addresses allowed on this server."
@@ -9892,8 +9896,8 @@ msgid "AI"
 msgstr "ذكاء اصطناعي"
 
 #: src/components/ai/ai-line.tsx
-msgid "AI · {provider} · {tokens} tokens"
-msgstr "ذكاء اصطناعي · {provider} · {tokens} رمزًا"
+msgid "AI, {provider}, {tokens} tokens"
+msgstr "ذكاء اصطناعي، {provider}، {tokens} رمزًا"
 
 #: src/components/ai/call-detail.tsx
 msgid "AI call"
@@ -9937,8 +9941,8 @@ msgid "AI isn't working here"
 msgstr "الذكاء الاصطناعي لا يعمل هنا"
 
 #: src/components/ai/status-line.tsx
-msgid "AI isn't working here · ask {who}"
-msgstr "الذكاء الاصطناعي لا يعمل هنا · اسأل {who}"
+msgid "AI isn't working here, ask {who}"
+msgstr "الذكاء الاصطناعي لا يعمل هنا، اسأل {who}"
 
 #: src/components/ai/resume-sheet.tsx
 msgid "AI resumed"
@@ -9967,8 +9971,8 @@ msgstr "مفتاح حساب"
 #. placeholder {0}: tokens(f.extract_reading)
 #. placeholder {1}: approx(f.extract_reading.cost, REFERENCE_FIGURES.currency)
 #: src/components/ai/recommended.tsx
-msgid "An odometer: {0} tokens · {1}"
-msgstr "عدّاد مسافات: {0} رمز · {1}"
+msgid "An odometer: {0} tokens, {1}"
+msgstr "عدّاد مسافات: {0} رمز، {1}"
 
 #. placeholder {0}: tokens(cap.used.tokens)
 #. placeholder {1}: tokens(cap.tokensPerMonth)
@@ -10018,8 +10022,8 @@ msgstr "المحاولة {0}"
 #. placeholder {1}: fmt.dateTime(a.at)
 #. placeholder {2}: outcome(a.outcome)
 #: src/components/ai/call-detail.tsx
-msgid "Attempt {0} · {1} · {2}"
-msgstr "المحاولة {0} · {1} · {2}"
+msgid "Attempt {0}, {1}, {2}"
+msgstr "المحاولة {0}، {1}، {2}"
 
 #: src/components/ai/advanced.tsx
 msgid "Base URL"
@@ -10027,8 +10031,8 @@ msgstr "العنوان الأساسي (URL)"
 
 #. placeholder {0}: taskName(task)
 #: src/components/ai/caps.tsx
-msgid "Budget · {0}"
-msgstr "الميزانية · {0}"
+msgid "Budget, {0}"
+msgstr "الميزانية، {0}"
 
 #: src/components/ai/caps.tsx
 msgid "Budgets per task"
@@ -10100,8 +10104,8 @@ msgstr "حُسبت تكلفة {0} استدعاء بهذا السعر"
 #. placeholder {0}: why(call.outcome, call.errorCode)
 #: src/components/ai/ai-line.tsx
 #: src/components/ai/extraction-status.tsx
-msgid "Couldn't read this photo · {0}"
-msgstr "تعذّرت قراءة هذه الصورة · {0}"
+msgid "Couldn't read this photo, {0}"
+msgstr "تعذّرت قراءة هذه الصورة، {0}"
 
 #: src/components/ai/usage-page.tsx
 msgid "Custom"
@@ -10266,8 +10270,8 @@ msgstr "في اختبار Kept بتاريخ {date}، قرأ الإيصالات �
 #. placeholder {0}: money(r.inputPerMtok, price.currency)
 #. placeholder {1}: money(r.outputPerMtok, price.currency)
 #: src/components/ai/prices.tsx
-msgid "Input {0} · output {1} per million tokens"
-msgstr "المدخلات {0} · المخرجات {1} لكل مليون رمز"
+msgid "Input {0}, output {1} per million tokens"
+msgstr "المدخلات {0}، المخرجات {1} لكل مليون رمز"
 
 #: src/components/ai/prices.tsx
 msgid "Input, per million tokens"
@@ -10318,8 +10322,8 @@ msgstr "حُفظ المفتاح"
 
 #. placeholder {0}: provider.keyHint ?? ''
 #: src/components/ai/paste-key.tsx
-msgid "Key saved · <0>••••{0}</0> · never shown again"
-msgstr "حُفظ المفتاح · <0>••••{0}</0> · لن يُعرض مجددًا"
+msgid "Key saved, <0>••••{0}</0>, never shown again"
+msgstr "حُفظ المفتاح، <0>••••{0}</0>، لن يُعرض مجددًا"
 
 #: src/components/ai/key-scope.tsx
 msgid "Keyword only (no embeddings model)"
@@ -10371,8 +10375,8 @@ msgstr "منخفض (الافتراضي)"
 #. placeholder {0}: fmt.day(`${refDate}T12:00:00Z`)
 #. placeholder {1}: REFERENCE_FIGURES.model
 #: src/components/ai/what-uses-ai.tsx
-msgid "Measured by Kept on {0} with Groq · <0>{1}</0>"
-msgstr "قاسه Kept في {0} مع Groq · <0>{1}</0>"
+msgid "Measured by Kept on {0} with Groq, <0>{1}</0>"
+msgstr "قاسه Kept في {0} مع Groq، <0>{1}</0>"
 
 #: src/components/ai/advanced.tsx
 msgid "Medium"
@@ -10460,8 +10464,8 @@ msgid "No location"
 msgstr "بلا موقع"
 
 #: src/components/ai/call-detail.tsx
-msgid "No location · {person}"
-msgstr "بلا موقع · {person}"
+msgid "No location, {person}"
+msgstr "بلا موقع، {person}"
 
 #: src/components/ai/settings-page.tsx
 msgid "No monthly limit. Set one under Advanced."
@@ -11079,8 +11083,8 @@ msgid "Version {0}"
 msgstr "الإصدار {0}"
 
 #: src/components/ai/status-line.tsx
-msgid "Waiting for {provider} · about {secs} s"
-msgstr "بانتظار {provider} · نحو {secs} ث"
+msgid "Waiting for {provider}, about {secs} s"
+msgstr "بانتظار {provider}، نحو {secs} ث"
 
 #: src/components/ai/call-detail.tsx
 msgid "What for"
@@ -11916,8 +11920,8 @@ msgid "Recent batches"
 msgstr "الدفعات الأخيرة"
 
 #: src/routes/_app/labels.tsx
-msgid "<0>{where}</0> · {stock} · {when}"
-msgstr "<0>{where}</0> · {stock} · {when}"
+msgid "<0>{where}</0>, {stock}, {when}"
+msgstr "<0>{where}</0>، {stock}، {when}"
 
 #: src/routes/_app/labels.tsx
 msgid "Printed"
@@ -12081,32 +12085,32 @@ msgid "{cell} roll"
 msgstr "لفة {cell}"
 
 #: src/components/labels/stock-picker.tsx
-msgid "Label printer · one label per thing"
-msgstr "طابعة ملصقات · ملصق لكل شيء"
+msgid "Label printer, one label per thing"
+msgstr "طابعة ملصقات، ملصق لكل شيء"
 
 #: src/components/labels/stock-picker.tsx
 msgid "{width} mm tape"
 msgstr "شريط {width} مم"
 
 #: src/components/labels/stock-picker.tsx
-msgid "Label maker · QR code, short ID and name"
-msgstr "طابعة شريط · رمز QR والمعرّف القصير والاسم"
+msgid "Label maker{separator}QR code, short ID and name"
+msgstr "طابعة شريط{separator}رمز QR والمعرّف القصير والاسم"
 
 #: src/components/labels/stock-picker.tsx
-msgid "Label maker · short ID large, and the name"
-msgstr "طابعة شريط · المعرّف القصير بخط كبير، والاسم"
+msgid "Label maker{separator}short ID large, and the name"
+msgstr "طابعة شريط{separator}المعرّف القصير بخط كبير، والاسم"
 
 #: src/components/labels/stock-picker.tsx
-msgid "{paper} sheet · {count}"
-msgstr "ورقة {paper} · {count}"
+msgid "{paper} sheet, {count}"
+msgstr "ورقة {paper}، {count}"
 
 #: src/components/labels/stock-picker.tsx
-msgid "{cols} × {rows}, each {cell} · QR and code only"
-msgstr "{cols} × {rows}، كل منها {cell} · QR والرمز فقط"
+msgid "{cols} × {rows}, each {cell}, QR and code only"
+msgstr "{cols} × {rows}، كل منها {cell}، QR والرمز فقط"
 
 #: src/components/labels/stock-picker.tsx
-msgid "{cols} × {rows}, each {cell} · any office printer"
-msgstr "{cols} × {rows}، كل منها {cell} · أي طابعة مكتبية"
+msgid "{cols} × {rows}, each {cell}, any office printer"
+msgstr "{cols} × {rows}، كل منها {cell}، أي طابعة مكتبية"
 
 #: src/components/labels/stock-picker.tsx
 msgid "Label stock"
@@ -12278,12 +12282,12 @@ msgid "Couldn't pick them up on this phone."
 msgstr "تعذّر حملها على هذا الهاتف."
 
 #: src/components/capture/reading-target.tsx
-msgid "<0>{name}</0> · <1>{meter}</1>"
-msgstr "<0>{name}</0> · <1>{meter}</1>"
+msgid "<0>{name}</0>, <1>{meter}</1>"
+msgstr "<0>{name}</0>، <1>{meter}</1>"
 
 #: src/components/capture/reading-target.tsx
-msgid "<0>{name}</0> · <1>{meterLabel}</1> (<2>{unit}</2>)"
-msgstr "<0>{name}</0> · <1>{meterLabel}</1> (<2>{unit}</2>)"
+msgid "<0>{name}</0>, <1>{meterLabel}</1> (<2>{unit}</2>)"
+msgstr "<0>{name}</0>، <1>{meterLabel}</1> (<2>{unit}</2>)"
 
 #: src/components/capture/reading-target.tsx
 msgid "A reading goes on the thing whose meter it is, with the photo as proof. Only things with a meter are listed."
@@ -12310,8 +12314,8 @@ msgid "Nothing here has a meter yet"
 msgstr "لا شيء هنا له عدّاد بعد"
 
 #: src/components/capture/reading-target.tsx
-msgid "Only things with a meter · tap to change"
-msgstr "الأغراض التي لها عدّاد فقط · المس للتغيير"
+msgid "Only things with a meter, tap to change"
+msgstr "الأغراض التي لها عدّاد فقط، المس للتغيير"
 
 #: src/components/capture/reading-target.tsx
 msgid "Reading {meter} of {name}. Change"
@@ -12679,14 +12683,14 @@ msgstr "{0, plural, zero {كل شهر} one {كل شهر} two {كل شهرين} f
 #. placeholder {1}: counts.in
 #. placeholder {2}: counts.overdue
 #: src/routes/_app/lending.tsx
-msgid "{0} lent out · {1} borrowed · {2} overdue"
-msgstr "معار للغير: {0} · مستعار: {1} · متأخر: {2}"
+msgid "{0} lent out, {1} borrowed, {2} overdue"
+msgstr "معار للغير: {0}، مستعار: {1}، متأخر: {2}"
 
 #. placeholder {0}: counts.overdue
 #. placeholder {1}: counts.due
 #: src/routes/_app/schedules.tsx
-msgid "{0} overdue · {1} due"
-msgstr "متأخر: {0} · مستحق: {1}"
+msgid "{0} overdue, {1} due"
+msgstr "متأخر: {0}، مستحق: {1}"
 
 #. placeholder {0}: meter.label
 #. placeholder {0}: meter.label ?? meter.kind
@@ -12713,8 +12717,8 @@ msgid "{n, plural, one {In # day} other {In # days}}"
 msgstr "{n, plural, zero {اليوم} one {بعد يوم واحد} two {بعد يومين} few {بعد # أيام} many {بعد # يومًا} other {بعد # يوم}}"
 
 #: src/components/lending/loan-row.tsx
-msgid "{since} to {back} · returned"
-msgstr "من {since} إلى {back} · أُعيد"
+msgid "{since} to {back}, returned"
+msgstr "من {since} إلى {back}، أُعيد"
 
 #: src/components/schedules/snooze-sheet.tsx
 msgid "10% of the interval past the due reading, unless you change it."
@@ -13202,12 +13206,12 @@ msgid "Since"
 msgstr "منذ"
 
 #: src/components/lending/loan-row.tsx
-msgid "Since {since} · due {due}"
-msgstr "منذ {since} · موعد الإعادة {due}"
+msgid "Since {since}, due {due}"
+msgstr "منذ {since}، موعد الإعادة {due}"
 
 #: src/components/lending/loan-row.tsx
-msgid "Since {since} · no due date"
-msgstr "منذ {since} · دون موعد إعادة"
+msgid "Since {since}, no due date"
+msgstr "منذ {since}، دون موعد إعادة"
 
 #: src/components/schedules/schedule-row.tsx
 msgid "Skip once"
@@ -13610,10 +13614,9 @@ msgstr "{0, plural, zero {لا مستندات} one {مستند واحد} two {م
 msgid "{0, plural, one {# year} other {# years}}"
 msgstr "{0, plural, zero {# سنة} one {سنة واحدة} two {سنتان} few {# سنوات} many {# سنة} other {# سنة}}"
 
-#. placeholder {0}: loanText.line(thing.loanLine)
 #: src/components/things/header.tsx
-msgid "{0} · overdue"
-msgstr "{0} · متأخر"
+msgid "{line}{separator}overdue"
+msgstr "{line}{separator}متأخر"
 
 #. placeholder {0}: term(w.termMonths)
 #: src/components/warranties/warranties-section.tsx
@@ -13650,8 +13653,8 @@ msgid "{n, plural, one {Due in # day} other {Due in # days}}"
 msgstr "{n, plural, zero {مستحق اليوم} one {مستحق خلال يوم واحد} two {مستحق خلال يومين} few {مستحق خلال # أيام} many {مستحق خلال # يومًا} other {مستحق خلال # يوم}}"
 
 #: src/components/money/value-section.tsx
-msgid "{source} by <0>{by}</0> · {on} · {latestOf}"
-msgstr "{source} بواسطة <0>{by}</0> · {on} · {latestOf}"
+msgid "{source} by <0>{by}</0>, {on}, {latestOf}"
+msgstr "{source} بواسطة <0>{by}</0>، {on}، {latestOf}"
 
 #: src/components/lending/person-picker.tsx
 msgid "+ New person: {typed}"
@@ -13824,8 +13827,8 @@ msgstr "المطالبات"
 
 #. placeholder {0}: fmt.num(openClaims)
 #: src/components/things/thing-screen.tsx
-msgid "Claims · {0}"
-msgstr "المطالبات · {0}"
+msgid "Claims, {0}"
+msgstr "المطالبات، {0}"
 
 #: src/components/warranties/warranties-section.tsx
 msgid "claims:"
@@ -13943,8 +13946,8 @@ msgid "From {who} since {since}"
 msgstr "من {who} منذ {since}"
 
 #: src/components/lending/loan-text.ts
-msgid "From {who} since {since} · due back {due}"
-msgstr "من {who} منذ {since} · يُعاد في {due}"
+msgid "From {who} since {since}, due back {due}"
+msgstr "من {who} منذ {since}، يُعاد في {due}"
 
 #: src/components/warranties/warranty-sheet.tsx
 msgid "From the purchase date; change it if it started later."
@@ -14079,8 +14082,8 @@ msgstr "أُزيلت الإعارة"
 
 #. placeholder {0}: fmt.num(1)
 #: src/components/things/thing-screen.tsx
-msgid "Loans · {0} open"
-msgstr "الإعارات · {0} مفتوحة"
+msgid "Loans, {0} open"
+msgstr "الإعارات، {0} مفتوحة"
 
 #: src/components/warranties/warranties-section.tsx
 msgid "Longest cover"
@@ -14132,8 +14135,8 @@ msgid "Not lent out"
 msgstr "غير مُعار"
 
 #: src/components/warranties/warranties-section.tsx
-msgid "Not registered yet · register by {deadline}"
-msgstr "لم يُسجَّل بعد · سجّله قبل {deadline}"
+msgid "Not registered yet, register by {deadline}"
+msgstr "لم يُسجَّل بعد، سجّله قبل {deadline}"
 
 #. placeholder {0}: fmt.num(thing.quantity)
 #: src/components/lending/lend-sheet.tsx
@@ -14344,8 +14347,8 @@ msgstr "تاريخ التقييم"
 
 #. placeholder {0}: fmt.num(count)
 #: src/components/warranties/warranties-section.tsx
-msgid "Warranties · {0}"
-msgstr "الضمانات · {0}"
+msgid "Warranties, {0}"
+msgstr "الضمانات، {0}"
 
 #: src/components/warranties/warranty-sheet.tsx
 msgid "Warranty added"
@@ -14420,8 +14423,8 @@ msgid "With {who} since {since}"
 msgstr "مع {who} منذ {since}"
 
 #: src/components/lending/loan-text.ts
-msgid "With {who} since {since} · due {due}"
-msgstr "مع {who} منذ {since} · يُعاد في {due}"
+msgid "With {who} since {since}, due {due}"
+msgstr "مع {who} منذ {since}، يُعاد في {due}"
 
 #: src/components/inbox/labels.ts
 msgid "search word ({language})"
@@ -14436,8 +14439,8 @@ msgid "From {who}"
 msgstr "من {who}"
 
 #: src/components/places/offline-pages.tsx
-msgid "From {who} · due back {due}"
-msgstr "من {who} · يُعاد في {due}"
+msgid "From {who}, due back {due}"
+msgstr "من {who}، يُعاد في {due}"
 
 #. placeholder {0}: thing.name ?? ''
 #: src/components/places/offline-pages.tsx
@@ -14466,8 +14469,8 @@ msgid "With {who}"
 msgstr "مع {who}"
 
 #: src/components/places/offline-pages.tsx
-msgid "With {who} · due {due}"
-msgstr "مع {who} · يُعاد في {due}"
+msgid "With {who}, due {due}"
+msgstr "مع {who}، يُعاد في {due}"
 
 #: src/components/notifications/settings/channels.tsx
 msgid "{browser} on {os}"
@@ -14542,8 +14545,8 @@ msgid "Calendars subscribed to it stop updating. A new link can be made any time
 msgstr "تتوقف التقاويم المشتركة فيه عن التحديث. يمكن إنشاء رابط جديد في أي وقت."
 
 #: src/routes/_app/admin.status.tsx
-msgid "Checked {at} · {n} new"
-msgstr "فُحص {at} · {n} جديد"
+msgid "Checked {at}, {n} new"
+msgstr "فُحص {at}، {n} جديد"
 
 #: src/components/notifications/notification-row.tsx
 #: src/components/schedules/complete-sheet.tsx
@@ -14822,8 +14825,8 @@ msgid "Push on since {added}"
 msgstr "الإشعارات الفورية مفعّلة منذ {added}"
 
 #: src/components/notifications/settings/channels.tsx
-msgid "Push on since {added} · last delivered {last}"
-msgstr "الإشعارات الفورية مفعّلة منذ {added} · آخر توصيل {last}"
+msgid "Push on since {added}, last delivered {last}"
+msgstr "الإشعارات الفورية مفعّلة منذ {added}، آخر توصيل {last}"
 
 #: src/components/notifications/settings/notification-settings.tsx
 msgid "Quiet hours"
@@ -14943,12 +14946,12 @@ msgid "Warranties running out"
 msgstr "ضمانات قاربت على الانتهاء"
 
 #: src/components/notifications/notification-row.tsx
-msgid "Warranty · {on}"
-msgstr "الضمان · {on}"
+msgid "Warranty, {on}"
+msgstr "الضمان، {on}"
 
 #: src/components/notifications/notification-row.tsx
-msgid "Warranty registration · {on}"
-msgstr "تسجيل الضمان · {on}"
+msgid "Warranty registration, {on}"
+msgstr "تسجيل الضمان، {on}"
 
 #: src/components/notifications/settings/kinds.tsx
 msgid "Warranty registration deadlines"
@@ -15242,8 +15245,8 @@ msgid "From {0} to {1}. To change the pair or the day, add a new rate."
 msgstr "من {0} إلى {1}. لتغيير الزوج أو اليوم، أضف سعرًا جديدًا."
 
 #: src/components/money/exchange-rates.tsx
-msgid "From {day} · by <0>{who}</0>"
-msgstr "من {day} · بواسطة <0>{who}</0>"
+msgid "From {day}, by <0>{who}</0>"
+msgstr "من {day}، بواسطة <0>{who}</0>"
 
 #: src/components/reports/claim-pack.tsx
 msgid "Gathering the files…"
@@ -15877,12 +15880,12 @@ msgid "Why it needs a look"
 msgstr "سبب المراجعة"
 
 #: src/components/claims/claims-section.tsx
-msgid "Claim · open"
-msgstr "مطالبة · مفتوحة"
+msgid "Claim, open"
+msgstr "مطالبة، مفتوحة"
 
 #: src/components/claims/claims-section.tsx
-msgid "Claim · closed"
-msgstr "مطالبة · مغلقة"
+msgid "Claim, closed"
+msgstr "مطالبة، مغلقة"
 
 #: src/components/agenda/agenda-row.tsx
 msgid "{provider} warranty"
@@ -15910,7 +15913,7 @@ msgid "Reading due {day}"
 msgstr "القراءة مستحقة في {day}"
 
 #: src/components/notifications/notification-row.tsx
-msgid "Reading needed · {on}"
+msgid "Reading needed, {on}"
 msgstr "قراءة مطلوبة، {on}"
 
 #. placeholder {0}: d.history.length
@@ -17857,24 +17860,24 @@ msgid "{n, plural, one {Added # schedule} other {Added # schedules}}"
 msgstr "{n, plural, zero {لم يُضف أي موعد} one {أُضيف موعد واحد} two {أُضيف موعدان} few {أُضيفت # مواعيد} many {أُضيف # موعدًا} other {أُضيف # موعد}}"
 
 #: src/components/vehicles/words.tsx
-msgid "{name} · at {at}"
-msgstr "{name} · عند {at}"
+msgid "{name}, at {at}"
+msgstr "{name}، عند {at}"
 
 #: src/components/vehicles/words.tsx
-msgid "{name} · at {at} · reading needed"
-msgstr "{name} · عند {at} · يلزم تسجيل قراءة"
+msgid "{name}, at {at}, reading needed"
+msgstr "{name}، عند {at}، يلزم تسجيل قراءة"
 
 #: src/components/vehicles/words.tsx
-msgid "{name} · due {day}"
-msgstr "{name} · يحين في {day}"
+msgid "{name}, due {day}"
+msgstr "{name}، يحين في {day}"
 
 #: src/components/vehicles/words.tsx
-msgid "{name} · estimated ~{day}"
-msgstr "{name} · تقديريًا ~{day}"
+msgid "{name}, estimated ~{day}"
+msgstr "{name}، تقديريًا ~{day}"
 
 #: src/components/vehicles/words.tsx
-msgid "{name} · reading needed"
-msgstr "{name} · يلزم تسجيل قراءة"
+msgid "{name}, reading needed"
+msgstr "{name}، يلزم تسجيل قراءة"
 
 #: src/components/vehicles/overview.tsx
 msgid "{name} ran out on {day}"
@@ -18231,12 +18234,12 @@ msgid "Whichever comes first. These are common defaults, not your maker's advice
 msgstr "أيّهما أسبق. هذه قيم شائعة وليست توصيات الصانع: راجع دليل المركبة وعدّلها لتطابقه."
 
 #: src/components/webhooks/deliveries.tsx
-msgid "{at} · HTTP <0>{0}</0> · {1, plural, one {# attempt} other {# attempts}}"
-msgstr "{at} · HTTP <0>{0}</0> · {1, plural, zero {لا محاولات} one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}"
+msgid "{at}, HTTP <0>{0}</0>, {1, plural, one {# attempt} other {# attempts}}"
+msgstr "{at}، HTTP <0>{0}</0>، {1, plural, zero {لا محاولات} one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}"
 
 #: src/components/webhooks/deliveries.tsx
-msgid "{at} · no answer · {0, plural, one {# attempt} other {# attempts}}"
-msgstr "{at} · بلا رد · {0, plural, zero {لا محاولات} one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}"
+msgid "{at}, no answer, {0, plural, one {# attempt} other {# attempts}}"
+msgstr "{at}، بلا رد، {0, plural, zero {لا محاولات} one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}"
 
 #: src/components/admin/embeddings-source.tsx
 msgid "{got} of {size}"
@@ -18251,28 +18254,28 @@ msgid "{name} can't reach your Kept any more"
 msgstr "لم يعد {name} يصل إلى Kept الخاص بك"
 
 #: src/components/connections/oauth-apps.tsx
-msgid "{scope} · <0>{where}</0> · allowed {granted} · not used yet"
-msgstr "{scope} · <0>{where}</0> · سُمح له {granted} · لم يُستخدم بعد"
+msgid "{scope}, <0>{where}</0>, allowed {granted}, not used yet"
+msgstr "{scope}، <0>{where}</0>، سُمح له {granted}، لم يُستخدم بعد"
 
 #: src/components/connections/oauth-apps.tsx
-msgid "{scope} · <0>{where}</0> · allowed {granted} · used {used}"
-msgstr "{scope} · <0>{where}</0> · سُمح له {granted} · استُخدم {used}"
+msgid "{scope}, <0>{where}</0>, allowed {granted}, used {used}"
+msgstr "{scope}، <0>{where}</0>، سُمح له {granted}، استُخدم {used}"
 
 #: src/components/connections/token-create.tsx
-msgid "{scope} · <0>{where}</0> · expires {expires}"
-msgstr "{scope} · <0>{where}</0> · ينتهي {expires}"
+msgid "{scope}, <0>{where}</0>, expires {expires}"
+msgstr "{scope}، <0>{where}</0>، ينتهي {expires}"
 
 #: src/components/connections/token-create.tsx
-msgid "{scope} · <0>{where}</0> · no expiry"
-msgstr "{scope} · <0>{where}</0> · بلا انتهاء"
+msgid "{scope}, <0>{where}</0>, no expiry"
+msgstr "{scope}، <0>{where}</0>، بلا انتهاء"
 
 #: src/components/connections/tokens.tsx
-msgid "{scope} · <0>{where}</0> · not used yet"
-msgstr "{scope} · <0>{where}</0> · لم يُستخدم بعد"
+msgid "{scope}, <0>{where}</0>, not used yet"
+msgstr "{scope}، <0>{where}</0>، لم يُستخدم بعد"
 
 #: src/components/connections/tokens.tsx
-msgid "{scope} · <0>{where}</0> · used {used}"
-msgstr "{scope} · <0>{where}</0> · استُخدم {used}"
+msgid "{scope}, <0>{where}</0>, used {used}"
+msgstr "{scope}، <0>{where}</0>، استُخدم {used}"
 
 #: src/routes/oauth/consent.tsx
 msgid "<0>{name}</0> wants to use your Kept"
@@ -18602,8 +18605,8 @@ msgid "Last: {lastWords} {lastAt}"
 msgstr "الأخيرة: {lastWords} {lastAt}"
 
 #: src/components/webhooks/list.tsx
-msgid "Last: {lastWords} {lastAt} · HTTP <0>{0}</0>"
-msgstr "الأخيرة: {lastWords} {lastAt} · HTTP <0>{0}</0>"
+msgid "Last: {lastWords} {lastAt}, HTTP <0>{0}</0>"
+msgstr "الأخيرة: {lastWords} {lastAt}، HTTP <0>{0}</0>"
 
 #: src/components/connections/token-create.tsx
 msgid "Leave empty to keep it until you revoke it."
@@ -18809,20 +18812,20 @@ msgid "Search webhooks"
 msgstr "ابحث في خطافات الويب"
 
 #: src/components/search/semantic-note.tsx
-msgid "Semantic search is off on this server · keyword results"
-msgstr "البحث الدلالي متوقف على هذا الخادم · نتائج بالكلمات"
+msgid "Semantic search is off on this server, keyword results"
+msgstr "البحث الدلالي متوقف على هذا الخادم، نتائج بالكلمات"
 
 #: src/components/search/semantic-note.tsx
-msgid "Semantic search is waiting for the AI provider · keyword results"
-msgstr "البحث الدلالي ينتظر مزوّد الذكاء الاصطناعي · نتائج بالكلمات"
+msgid "Semantic search is waiting for the AI provider, keyword results"
+msgstr "البحث الدلالي ينتظر مزوّد الذكاء الاصطناعي، نتائج بالكلمات"
 
 #: src/components/search/semantic-note.tsx
-msgid "Semantic search paused · keyword results"
-msgstr "البحث الدلالي متوقف مؤقتًا · نتائج بالكلمات"
+msgid "Semantic search paused, keyword results"
+msgstr "البحث الدلالي متوقف مؤقتًا، نتائج بالكلمات"
 
 #: src/components/search/semantic-note.tsx
-msgid "Semantic search paused until {until} · keyword results"
-msgstr "البحث الدلالي متوقف مؤقتًا حتى {until} · نتائج بالكلمات"
+msgid "Semantic search paused until {until}, keyword results"
+msgstr "البحث الدلالي متوقف مؤقتًا حتى {until}، نتائج بالكلمات"
 
 #: src/components/webhooks/list.tsx
 msgid "Send a test"
@@ -19329,8 +19332,8 @@ msgid "Some changes couldn't be saved. Ask again."
 msgstr "تعذّر حفظ بعض التغييرات. اسأل مرة أخرى."
 
 #: src/assistant/confirm-card.tsx
-msgid "Expired · ask again"
-msgstr "انتهت المهلة · اسأل مرة أخرى"
+msgid "Expired, ask again"
+msgstr "انتهت المهلة، اسأل مرة أخرى"
 
 #: src/assistant/confirm-card.tsx
 msgid "Nothing was changed"
@@ -19417,8 +19420,8 @@ msgid "The assistant is still answering here. Wait for it, or cancel it."
 msgstr "ما زال المساعد يجيب هنا. انتظره أو ألغِ الإجابة."
 
 #: src/assistant/conversation.tsx
-msgid "Enter to send · this thread is private to you"
-msgstr "Enter للإرسال · هذه المحادثة خاصة بك"
+msgid "Enter to send, this thread is private to you"
+msgstr "Enter للإرسال، هذه المحادثة خاصة بك"
 
 #: src/assistant/conversation.tsx
 msgid "This thread is private to you"
@@ -19467,8 +19470,8 @@ msgstr "يفكّر…"
 #. placeholder {provider}: provider
 #. placeholder {secs}: secs
 #: src/assistant/thread.tsx
-msgid "Waiting for <0>{provider}</0> · about {secs} s"
-msgstr "بانتظار <0>{provider}</0> · نحو {secs} ث"
+msgid "Waiting for <0>{provider}</0>, about {secs} s"
+msgstr "بانتظار <0>{provider}</0>، نحو {secs} ث"
 
 #. placeholder {provider}: provider
 #: src/assistant/thread.tsx
@@ -21326,8 +21329,8 @@ msgid "The last check failed"
 msgstr "فشل آخر فحص"
 
 #: src/components/mailin/mailbox-settings.tsx
-msgid "<0>{0}</0> · folder <1>{1}</1>"
-msgstr "<0>{0}</0> · المجلد <1>{1}</1>"
+msgid "<0>{0}</0>, folder <1>{1}</1>"
+msgstr "<0>{0}</0>، المجلد <1>{1}</1>"
 
 #: src/components/mailin/mailbox-settings.tsx
 msgid "Checked {0}"
@@ -21622,8 +21625,8 @@ msgid "Day of the walk-through"
 msgstr "يوم الجولة"
 
 #: src/routes/s.$token.tsx
-msgid "Shared from Kept · read-only"
-msgstr "مشاركة من Kept · للقراءة فقط"
+msgid "Shared from Kept, read-only"
+msgstr "مشاركة من Kept، للقراءة فقط"
 
 #: src/routes/s.$token.tsx
 msgid "Shared with you"
@@ -22083,8 +22086,8 @@ msgid "{w} × {d} m"
 msgstr "{w} × {d} م"
 
 #: src/map/card.tsx
-msgid "What’s here · {0}"
-msgstr "ما هنا · {0}"
+msgid "What’s here, {0}"
+msgstr "ما هنا، {0}"
 
 #: src/map/card.tsx
 msgid "Put on the map"
@@ -22123,8 +22126,8 @@ msgid "Down to {0}"
 msgstr "نزولًا إلى {0}"
 
 #: src/map/card.tsx
-msgid "Inside · {n}"
-msgstr "بداخله · {n}"
+msgid "Inside, {n}"
+msgstr "بداخله، {n}"
 
 #: src/map/card.tsx
 msgid "Turn"
@@ -23892,12 +23895,12 @@ msgid "Large"
 msgstr "كبير"
 
 #: src/components/places/contents-list.tsx
-msgid "Things · <0>{thingCount}</0>"
-msgstr "الأشياء · <0>{thingCount}</0>"
+msgid "Things, <0>{thingCount}</0>"
+msgstr "الأشياء، <0>{thingCount}</0>"
 
 #: src/components/places/contents-list.tsx
-msgid "Things here · <0>{thingCount}</0>"
-msgstr "الأشياء هنا · <0>{thingCount}</0>"
+msgid "Things here, <0>{thingCount}</0>"
+msgstr "الأشياء هنا، <0>{thingCount}</0>"
 
 #: src/map/card.tsx
 msgid "Put on…"
@@ -23932,8 +23935,8 @@ msgid "Earbuds"
 msgstr "سماعات أذن"
 
 #: src/map/put-on.tsx
-msgid "{shape} · on {on}"
-msgstr "{shape} · على {on}"
+msgid "{shape}, on {on}"
+msgstr "{shape}، على {on}"
 
 #: src/map/put-on.tsx
 msgid "Put {0} on…"
@@ -26443,8 +26446,8 @@ msgid "Incomplete kits"
 msgstr "أطقم ناقصة"
 
 #: src/components/lending/loan-text.tsx
-msgid "With {who} (in {box}) since {since} · due {due}"
-msgstr "مع {who} (في {box}) منذ {since} · يُعاد في {due}"
+msgid "With {who} (in {box}) since {since}, due {due}"
+msgstr "مع {who} (في {box}) منذ {since}، يُعاد في {due}"
 
 #: src/components/lending/loan-text.tsx
 msgid "With {who} (in {box}) since {since}"
@@ -26620,9 +26623,9 @@ msgstr "مفتاح المرور هذا ليس من مفاتيح الدخول إ�
 msgid "They add one in Sign-in and security"
 msgstr "يضيفونه من «تسجيل الدخول والأمان»"
 
-#: src/routes/_app/settings.two-factor.tsx
-msgid "Kept emails you a sign-in link; opening it confirms the address. Opening it also removes this account's password, passkeys and other sessions, so nobody who set them up before you keeps a way in. Then come back here within ten minutes."
-msgstr "يرسل لك Kept رابط دخول بالبريد، وفتحه يؤكد العنوان. ويزيل فتحه أيضًا كلمة مرور هذا الحساب ومفاتيح المرور والجلسات الأخرى، فلا يبقى لمن أعدّها قبلك طريق للدخول. ثم عد إلى هنا خلال عشر دقائق."
+#: src/components/confirm-address-first.tsx
+msgid "Kept emails you a sign-in link. Open it in this same browser, while you're signed in here: that confirms the address and keeps your password. Opened anywhere else, it also removes this account's password, passkeys and other sessions, so nobody who set them up before you keeps a way in. Then come back here."
+msgstr "يرسل لك Kept رابط دخول بالبريد. افتحه في هذا المتصفح نفسه وأنت مسجّل الدخول هنا: فيؤكد العنوان وتبقى كلمة مرورك. وإن فُتح في أي مكان آخر أزال أيضًا كلمة مرور هذا الحساب ومفاتيح المرور والجلسات الأخرى، فلا يبقى لمن أعدّها قبلك طريق للدخول. ثم عد إلى هنا."
 
 #: src/routes/_app/settings.two-factor.tsx
 msgid "After this, signing in with a sign-in link or Google also asks for a 6-digit code from an authenticator app (1Password, Google Authenticator, Aegis…)."
@@ -26688,10 +26691,6 @@ msgstr "لتميّز مفاتيح المرور بعضها من بعض."
 #: src/components/sign-in-security.household.tsx
 msgid "Adding a passkey needs a sign-in in the last ten minutes."
 msgstr "تتطلب إضافة مفتاح مرور تسجيل دخول خلال الدقائق العشر الأخيرة."
-
-#: src/components/sign-in-security.household.tsx
-msgid "Sign in once with a link sent to your email address, then add the passkey."
-msgstr "سجّل الدخول مرة برابط يُرسل إلى بريدك الإلكتروني، ثم أضِف مفتاح المرور."
 
 #: src/components/sign-in-security.household.tsx
 msgid "This device already has a passkey for your account."
@@ -27946,6 +27945,7 @@ msgid "Shelf {n}"
 msgstr "رف {n}"
 
 #: src/components/places/furniture.tsx
+#: src/map/labels.ts
 msgid "Shelving unit"
 msgstr "وحدة رفوف"
 
@@ -28934,7 +28934,7 @@ msgstr "{units, plural, zero {خزانة ١٩ بوصة بلا وحدات} one {�
 #: src/components/places/furniture.tsx
 msgctxt "rack"
 msgid "Units"
-msgstr "الوحدات"
+msgstr "وحدات الخزانة"
 
 #: src/components/places/furniture.tsx
 msgid "How many rack units (U) high."
@@ -29178,8 +29178,9 @@ msgid "Couldn't change the units"
 msgstr "تعذّر تغيير الوحدات"
 
 #: src/components/display-prefs.tsx
+msgctxt "measurement"
 msgid "Units"
-msgstr "الوحدات"
+msgstr "وحدات القياس"
 
 #: src/components/display-prefs.tsx
 msgid "Sizes on the map, label sizes, fuel use and a new vehicle’s odometer. What you’ve saved stays as it is."
@@ -29296,3 +29297,1150 @@ msgstr "القراءات المحوّلة"
 #: src/components/history/labels.ts
 msgid "Meter unit changed"
 msgstr "تغيّرت وحدة العدّاد"
+
+#: src/map/labels.ts
+msgid "Water purifier"
+msgstr "جهاز تنقية مياه"
+
+#: src/map/size.tsx
+msgctxt "how many shelves"
+msgid "Shelves"
+msgstr "عدد الرفوف"
+
+#: src/components/counts/counts-list.tsx
+#: src/components/scan/session/session-screen.tsx
+msgid "Counts are off"
+msgstr "العدّ متوقف"
+
+#: src/components/counts/counts-list.tsx
+#: src/components/scan/session/session-screen.tsx
+msgid "An owner or admin turns them on in a location's What to track."
+msgstr "يفعّله المالك أو المشرف من «ما الذي تتابعه» في الموقع."
+
+#: src/components/counts/counts-list.tsx
+msgid "Counts are off here: this lists the box checks."
+msgstr "العدّ متوقف هنا: تعرض هذه القائمة فحوص الصناديق."
+
+#: src/components/labels/stock-picker.tsx
+msgid "The QR code holds"
+msgstr "يحمل رمز QR"
+
+#: src/components/labels/stock-picker.tsx
+msgid "The link"
+msgstr "الرابط"
+
+#: src/components/labels/stock-picker.tsx
+msgid "Any phone camera opens it."
+msgstr "تفتحه كاميرا أي هاتف."
+
+#: src/components/labels/stock-picker.tsx
+msgid "The code only"
+msgstr "الرمز فقط"
+
+#: src/components/labels/stock-picker.tsx
+msgid "A smaller QR code. Scan it with Kept's scanner."
+msgstr "رمز QR أصغر. امسحه بماسح Kept."
+
+#: src/components/scan/session/session-screen.tsx
+msgid "Counts are off there"
+msgstr "العدّ متوقف هناك"
+
+#: src/map/labels.ts
+msgid "Corner sofa"
+msgstr "أريكة زاوية"
+
+#: src/map/labels.ts
+msgid "Kitchen island"
+msgstr "جزيرة مطبخ"
+
+#: src/map/labels.ts
+msgid "Oven"
+msgstr "فرن"
+
+#: src/map/labels.ts
+msgid "Stick vacuum"
+msgstr "مكنسة كهربائية عمودية"
+
+#: src/map/labels.ts
+msgid "Guitar"
+msgstr "جيتار"
+
+#: src/map/labels.ts
+msgid "Aquarium"
+msgstr "حوض سمك"
+
+#: src/map/labels.ts
+msgid "Wall guitar"
+msgstr "جيتار على الحائط"
+
+#: src/components/display-prefs.tsx
+msgid "Place tree"
+msgstr "شجرة الأماكن"
+
+#: src/components/display-prefs.tsx
+msgid "Beside the page from 1280 px, inside it on a narrower window. Phones always show it inside the page."
+msgstr "بجانب الصفحة من ١٢٨٠ بكسل، وداخلها في نافذة أضيق. الهواتف تعرضها داخل الصفحة دائمًا."
+
+#: src/components/display-prefs.tsx
+msgid "On wide screens"
+msgstr "على الشاشات العريضة"
+
+#: src/components/display-prefs.tsx
+msgid "Always beside"
+msgstr "بجانب الصفحة دائمًا"
+
+#: src/components/places/tree.tsx
+msgid "Back to top"
+msgstr "العودة إلى الأعلى"
+
+#: src/components/things/photos.tsx
+msgid "Edit photos"
+msgstr "عدّل الصور"
+
+#: src/components/things/photo-edit.tsx
+msgid "Photos of {0}"
+msgstr "صور «{0}»"
+
+#: src/components/things/photo-edit.tsx
+msgid "The first photo is the cover, shown in lists and at the top of the page. Drag a photo, or use its buttons, to change the order."
+msgstr "الصورة الأولى هي الغلاف، تظهر في القوائم وأعلى الصفحة. اسحب صورة، أو استعمل أزرارها، لتغيير الترتيب."
+
+#: src/components/things/photo-edit.tsx
+msgid "The first photo is the cover, shown in lists and at the top of the page."
+msgstr "الصورة الأولى هي الغلاف، تظهر في القوائم وأعلى الصفحة."
+
+#: src/components/things/photo-edit.tsx
+msgid "Photo {n}"
+msgstr "الصورة {n}"
+
+#: src/components/things/photo-edit.tsx
+msgid "Cover"
+msgstr "الغلاف"
+
+#: src/components/things/photo-edit.tsx
+msgid "Make photo {n} the cover"
+msgstr "اجعل الصورة {n} الغلاف"
+
+#: src/components/things/photo-edit.tsx
+msgid "Make cover"
+msgstr "اجعلها الغلاف"
+
+#: src/components/things/photo-edit.tsx
+msgid "Move photo {n} earlier"
+msgstr "قدّم الصورة {n}"
+
+#: src/components/things/photo-edit.tsx
+msgid "Move photo {n} later"
+msgstr "أخّر الصورة {n}"
+
+#: src/components/things/photo-edit.tsx
+msgid "That photo is now the cover."
+msgstr "صارت تلك الصورة الغلاف."
+
+#: src/components/things/photo-edit.tsx
+msgid "Photo moved to {0} of {1}"
+msgstr "نُقلت الصورة إلى الموضع {0} من {1}"
+
+#: src/components/things/photo-edit.tsx
+msgid "Photo removed"
+msgstr "أُزيلت الصورة"
+
+#: src/components/history/labels.ts
+msgid "Put the photos of {name} in a new order"
+msgstr "أُعيد ترتيب صور «{name}»"
+
+#: src/components/things/drop-files.tsx
+msgid "{addedFiles, plural, one {# file added to Paperwork} other {# files added to Paperwork}}"
+msgstr "{addedFiles, plural, zero {لم يُضف أي ملف إلى الأوراق} one {أُضيف ملف واحد إلى الأوراق} two {أُضيف ملفان إلى الأوراق} few {أُضيفت # ملفات إلى الأوراق} many {أُضيف # ملفًا إلى الأوراق} other {أُضيف # ملف إلى الأوراق}}"
+
+#: src/components/things/drop-files.tsx
+msgid "{addedPhotos, plural, one {# photo added} other {# photos added}}"
+msgstr "{addedPhotos, plural, zero {لم تُضف أي صورة} one {أُضيفت صورة واحدة} two {أُضيفت صورتان} few {أُضيفت # صور} many {أُضيفت # صورة} other {أُضيفت # صورة}}"
+
+#: src/components/things/drop-files.tsx
+msgid "Drop to add to <0>{name}</0>"
+msgstr "أفلِت لإضافتها إلى <0>{name}</0>"
+
+#: src/components/things/drop-files.tsx
+msgid "Photos go to its photos, other files to Paperwork."
+msgstr "تذهب الصور إلى صوره، والملفات الأخرى إلى الأوراق."
+
+#: src/components/scan/scanner-view.tsx
+msgid "Switch camera"
+msgstr "تبديل الكاميرا"
+
+#: src/components/codes/code-settings.tsx
+msgid "{codes, plural, one {Remove # Homebox code?} other {Remove # Homebox codes?}}"
+msgstr "{codes, plural, zero {إزالة رموز Homebox؟} one {إزالة رمز Homebox واحد؟} two {إزالة رمزَي Homebox؟} few {إزالة # رموز Homebox؟} many {إزالة # رمزًا من Homebox؟} other {إزالة # رمز Homebox؟}}"
+
+#: src/components/codes/code-settings.tsx
+msgid "{places, plural, one {# place still has its Homebox asset ID.} other {# places still have their Homebox asset IDs.}}"
+msgstr "{places, plural, zero {لا مكان يحمل معرّف أصل Homebox.} one {مكان واحد ما زال يحمل معرّف أصل Homebox.} two {مكانان ما زالا يحملان معرّف أصل Homebox.} few {# أماكن ما زالت تحمل معرّف أصل Homebox.} many {# مكانًا ما زالت تحمل معرّف أصل Homebox.} other {# مكان ما زالت تحمل معرّف أصل Homebox.}}"
+
+#: src/components/codes/code-settings.tsx
+msgid "{removed, plural, one {Removed # Homebox code} other {Removed # Homebox codes}}"
+msgstr "{removed, plural, zero {لم يُزَل أي رمز Homebox} one {أُزيل رمز Homebox واحد} two {أُزيل رمزا Homebox} few {أُزيلت # رموز Homebox} many {أُزيل # رمزًا من Homebox} other {أُزيل # رمز Homebox}}"
+
+#: src/components/codes/code-settings.tsx
+msgid "{things, plural, one {# thing still has its Homebox asset ID.} other {# things still have their Homebox asset IDs.}}"
+msgstr "{things, plural, zero {لا شيء يحمل معرّف أصل Homebox.} one {شيء واحد ما زال يحمل معرّف أصل Homebox.} two {شيئان ما زالا يحملان معرّف أصل Homebox.} few {# أشياء ما زالت تحمل معرّف أصل Homebox.} many {# شيئًا ما زالت تحمل معرّف أصل Homebox.} other {# شيء ما زالت تحمل معرّف أصل Homebox.}}"
+
+#: src/components/codes/code-settings.tsx
+msgid "A Homebox import kept them so old Homebox labels still scan. If you don't use those labels, remove them."
+msgstr "احتفظ بها استيراد من Homebox كي تبقى ملصقات Homebox القديمة قابلة للمسح. إن كنت لا تستخدم تلك الملصقات، فأزِلها."
+
+#: src/components/codes/code-settings.tsx
+msgid "Homebox codes"
+msgstr "رموز Homebox"
+
+#: src/components/codes/code-settings.tsx
+msgid "No Homebox codes left here."
+msgstr "لم يبقَ هنا أي رمز من Homebox."
+
+#: src/components/codes/code-settings.tsx
+msgid "Old Homebox labels with these codes won't open their things any more. Codes you added stay."
+msgstr "ملصقات Homebox القديمة التي تحمل هذه الرموز لن تفتح أشياءها بعد الآن. الرموز التي أضفتها تبقى."
+
+#: src/components/codes/code-settings.tsx
+msgid "Remove Homebox codes"
+msgstr "إزالة رموز Homebox"
+
+#: src/components/history/labels.ts
+msgid "Removed the Homebox codes in {name}"
+msgstr "أُزيلت رموز Homebox من «{name}»"
+
+#: src/components/history/labels.ts
+msgid "Removed the Homebox code {code} from {name}"
+msgstr "أُزيل رمز Homebox {code} من «{name}»"
+
+#: src/components/codes/code-settings.tsx
+msgid "The number changed since you looked."
+msgstr "تغيّر العدد منذ نظرت."
+
+#: src/components/things/photo-edit.tsx
+msgid "Make cover, photo {n}"
+msgstr "اجعلها الغلاف، الصورة {n}"
+
+#: src/components/scan/scanner-view.tsx
+msgid "Camera switched"
+msgstr "تم تبديل الكاميرا"
+
+#: src/components/places/cover.tsx
+msgid "Add a cover photo"
+msgstr "أضف صورة غلاف"
+
+#: src/components/places/cover.tsx
+msgid "Change the cover"
+msgstr "غيّر الغلاف"
+
+#: src/components/places/cover.tsx
+msgid "Choose a photo"
+msgstr "اختر صورة"
+
+#: src/components/places/cover.tsx
+msgid "Cover photo"
+msgstr "صورة الغلاف"
+
+#: src/components/places/cover.tsx
+msgid "The cover of {0}"
+msgstr "غلاف «{0}»"
+
+#: src/components/places/cover.tsx
+msgid "From its photos"
+msgstr "من صوره"
+
+#: src/components/inbox/room-review.tsx
+msgid "Keep as cover"
+msgstr "احتفظ بها غلافًا"
+
+#: src/components/inbox/room-review.tsx
+msgid "Keep photo {0} as the cover"
+msgstr "احتفظ بالصورة {0} غلافًا"
+
+#: src/components/inbox/room-review.tsx
+msgid "Photo {n} stays on {where} as its cover; the other full photos are deleted. The drafts and their own pictures stay in the inbox."
+msgstr "تبقى الصورة {n} في «{where}» غلافًا له، وتُحذف الصور الكاملة الأخرى. وتبقى المسودات وصورها الخاصة في صندوق الوارد."
+
+#: src/components/places/cover.tsx
+msgid "Photo {n}, the cover"
+msgstr "الصورة {n}، الغلاف"
+
+#: src/components/places/cover.tsx
+msgid "The cover shows at the top of <0>{name}</0>, on its tile, in search and on the map."
+msgstr "يظهر الغلاف في أعلى صفحة <0>{name}</0>، وعلى مربّعه، وفي البحث وعلى الخريطة."
+
+#: src/components/inbox/room-review.tsx
+msgid "The photos stay on {where}, photo {n} as its cover. The drafts and their pictures stay in the inbox."
+msgstr "تبقى الصور في «{where}»، والصورة {n} غلافًا له. وتبقى المسودات وصورها في صندوق الوارد."
+
+#: src/components/whats-new.tsx
+msgid "Updated to <0>{version}</0>"
+msgstr "تم التحديث إلى <0>{version}</0>"
+
+#: src/components/whats-new.tsx
+msgid "from <0>{from}</0>"
+msgstr "من <0>{from}</0>"
+
+#: src/components/whats-new.tsx
+msgid "Fixes and small improvements"
+msgstr "إصلاحات وتحسينات صغيرة"
+
+#: src/components/whats-new.tsx
+msgid "Also since <0>{from}</0>:"
+msgstr "وأيضًا منذ <0>{from}</0>:"
+
+#: src/components/whats-new.tsx
+msgid "Release notes"
+msgstr "ملاحظات الإصدار"
+
+#: src/components/whats-new.tsx
+msgid "All highlights"
+msgstr "كل أبرز الجديد"
+
+#: src/routes/_app/help.tsx
+msgid "Version <0>{version}</0>: fixes and small improvements."
+msgstr "الإصدار <0>{version}</0>: إصلاحات وتحسينات صغيرة."
+
+#: src/components/whats-new-card.tsx
+msgid "Releases before <0>{version}</0> are on <1>the releases page</1>."
+msgstr "الإصدارات قبل <0>{version}</0> في <1>صفحة الإصدارات</1>."
+
+#: src/components/display-prefs.tsx
+msgid "How dates, numbers and money are written. The words stay in your language."
+msgstr "طريقة كتابة التواريخ والأرقام والمبالغ. تبقى الكلمات بلغتك."
+
+#: src/components/display-prefs.tsx
+msgid "Couldn't change the region"
+msgstr "تعذّر تغيير المنطقة"
+
+#: src/components/regions.tsx
+msgid "Automatic ({name})"
+msgstr "تلقائي ({name})"
+
+#: src/components/templates/place-template-list.tsx
+msgid "{N} is the number, {ROW} and {COL} where it sits, {PARENT} the furniture’s code and {PARENT_NAME} its name."
+msgstr "{N} هو الرقم، و{ROW} و{COL} مكانه، و{PARENT} رمز قطعة الأثاث، و{PARENT_NAME} اسمها."
+
+#: src/components/templates/place-template-list.tsx
+msgid "{name} (copy)"
+msgstr "{name} (نسخة)"
+
+#: src/components/templates/place-template-list.tsx
+msgid "A product link is a web page, starting with https://"
+msgstr "رابط المنتج صفحة ويب تبدأ بـ https://"
+
+#: src/components/templates/place-template-list.tsx
+msgid "A product photo or a drawing. Furniture made from it shows it until it has a photo of its own."
+msgstr "صورة المنتج أو رسم له. يظهر على الأثاث المصنوع من هذا القالب إلى أن تكون له صورة خاصة به."
+
+#: src/components/templates/place-template-list.tsx
+msgid "Add a picture"
+msgstr "إضافة صورة"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Change the picture"
+msgstr "تغيير الصورة"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Copy {0}"
+msgstr "نسخ «{0}»"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Couldn't add the picture"
+msgstr "تعذّرت إضافة الصورة"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Fills the form with a built-in template or one of yours."
+msgstr "يملأ النموذج من قالب مدمج أو من أحد قوالبك."
+
+#: src/components/places/template-picture.tsx
+msgid "From the template"
+msgstr "من القالب"
+
+#: src/components/places/furniture.tsx
+msgid "Give the furniture its own code first: these names start with it."
+msgstr "أعطِ قطعة الأثاث رمزها أولًا: هذه الأسماء تبدأ به."
+
+#: src/components/places/template-picture.tsx
+msgid "How furniture made from this template looks"
+msgstr "شكل الأثاث المصنوع من هذا القالب"
+
+#: src/components/places/template-picture.tsx
+msgid "Its first photo of its own replaces this picture."
+msgstr "تحلّ أول صورة خاصة به محل هذه الصورة."
+
+#: src/components/templates/place-template-list.tsx
+msgid "Outer size in cm (optional)"
+msgstr "المقاس الخارجي بالسنتيمتر (اختياري)"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Picture (optional)"
+msgstr "الصورة (اختياري)"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Product link (optional)"
+msgstr "رابط المنتج (اختياري)"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Remove the picture"
+msgstr "إزالة الصورة"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Share it with a location first: the picture is kept there."
+msgstr "شاركه مع موقع أولًا: تُحفظ الصورة فيه."
+
+#: src/components/templates/place-template-list.tsx
+msgid "Start from (optional)"
+msgstr "البدء من (اختياري)"
+
+#: src/components/templates/place-template-list.tsx
+msgid "The template, as it looks"
+msgstr "القالب كما يبدو"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Whole centimetres, 1 to {max}."
+msgstr "سنتيمترات كاملة، من ١ إلى {max}."
+
+#: src/routes/_app/settings.location.$id.general.tsx
+msgid "Location icon"
+msgstr "أيقونة الموقع"
+
+#: src/routes/_app/settings.location.$id.general.tsx
+msgid "Use the kind's icon"
+msgstr "استخدام أيقونة النوع"
+
+#: src/routes/_app/settings.location.$id.general.tsx
+msgid "Shown in the menu, on Home and wherever this location is listed. Without one, the kind's icon shows."
+msgstr "تظهر في القائمة وفي الرئيسية وحيثما يُدرج هذا الموقع. ومن دونها تظهر أيقونة النوع."
+
+#: src/routes/_app/admin.backups.tsx
+msgid "Backups can’t run yet"
+msgstr "لا يمكن تشغيل النسخ الاحتياطية بعد"
+
+#: src/components/ops/backup-target-form.tsx
+msgid "Backups can’t run yet: Kept’s worker has no database owner login."
+msgstr "لا يمكن تشغيل النسخ الاحتياطية بعد: لا يملك عامل Kept تسجيل دخول مالك قاعدة البيانات."
+
+#: src/routes/_app/admin.backups.tsx
+msgid "Kept’s worker has no database owner login, which a backup needs. With Docker Compose, download this version’s <0>{composeFile}</0> and run <1>{command}</1> again. With Helm, turn <2>{helmValue}</2> on."
+msgstr "لا يملك عامل Kept تسجيل دخول مالك قاعدة البيانات، وهو ما تحتاجه النسخة الاحتياطية. مع Docker Compose، نزّل ملف <0>{composeFile}</0> الخاص بهذا الإصدار وشغّل <1>{command}</1> مرة أخرى. مع Helm، فعّل <2>{helmValue}</2>."
+
+#: src/components/places/rack.tsx
+#: src/components/things/move-sheet.tsx
+msgid "It can still go here."
+msgstr "يمكن وضعه هنا مع ذلك."
+
+#: src/components/things/overview.tsx
+#: src/assistant/confirm-card.tsx
+msgid "Inside {insideBox}"
+msgstr "من الداخل {insideBox}"
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgctxt "size"
+msgid "Inside"
+msgstr "من الداخل"
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "Outside"
+msgstr "من الخارج"
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "Add a size"
+msgstr "أضف مقاسًا"
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "Size of {name}"
+msgstr "مقاس {name}"
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "As it stands."
+msgstr "كما هو قائم."
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "The room inside it, for the things it holds."
+msgstr "المساحة داخله، للأشياء التي يحملها."
+
+#: src/components/places/place-size.tsx
+#: src/components/things/overview.tsx
+msgid "Size saved"
+msgstr "حُفظ المقاس"
+
+#: src/components/things/size.tsx
+msgid "Fits"
+msgstr "يتّسع"
+
+#: src/components/things/size.tsx
+msgid "Fits turned"
+msgstr "يتّسع بعد تدويره"
+
+#: src/components/things/size.tsx
+msgid "Too wide by {by}"
+msgstr "أعرض بمقدار {by}"
+
+#: src/components/things/size.tsx
+msgid "too wide by {by}"
+msgstr "أعرض بمقدار {by}"
+
+#: src/components/things/size.tsx
+msgid "Too deep by {by}"
+msgstr "أعمق بمقدار {by}"
+
+#: src/components/things/size.tsx
+msgid "too deep by {by}"
+msgstr "أعمق بمقدار {by}"
+
+#: src/components/things/size.tsx
+msgid "Too high by {by}"
+msgstr "أعلى بمقدار {by}"
+
+#: src/components/things/size.tsx
+msgid "too high by {by}"
+msgstr "أعلى بمقدار {by}"
+
+#: src/components/things/size.tsx
+msgid "In inches."
+msgstr "بالبوصة."
+
+#: src/components/things/size.tsx
+msgid "In centimetres."
+msgstr "بالسنتيمتر."
+
+#: src/components/things/size.tsx
+msgid "Give all three, or none."
+msgstr "أدخل الثلاثة كلها، أو لا شيء."
+
+#: src/components/things/size.tsx
+msgid "Enter a number above 0, up to {max}."
+msgstr "أدخل رقمًا أكبر من الصفر، حتى {max}."
+
+#: src/components/places/place-size.tsx
+msgid "From the size of <0><1>{0}</1></0>"
+msgstr "من مقاس <0><1>{0}</1></0>"
+
+#: src/components/places/place-size.tsx
+msgid "Give it a size, and Kept says whether a thing fits when you move it here."
+msgstr "أعطه مقاسًا، وسيخبرك Kept إن كان الشيء يتّسع حين تنقله إلى هنا."
+
+#: src/components/places/place-size.tsx
+msgid "Between the rails and front to back: gear is checked against them."
+msgstr "بين القضبان ومن الأمام إلى الخلف: تُقارَن المعدات بهما."
+
+#: src/components/places/place-size.tsx
+msgid "Leave it empty: each compartment takes its inside from the outside."
+msgstr "اتركه فارغًا: تأخذ كل خانة مقاسها الداخلي من المقاس الخارجي."
+
+#: src/components/places/rack.tsx
+msgid "{0} is above U{1}: move it lower first."
+msgstr "{0} فوق U{1}: أنزله أولًا."
+
+#: src/components/places/rack.tsx
+msgid "{label}, at the front"
+msgstr "{label}، من الأمام"
+
+#: src/components/places/rack.tsx
+msgid "{label}, at the rear"
+msgstr "{label}، من الخلف"
+
+#: src/components/places/rack.tsx
+msgid "{label}, full depth"
+msgstr "{label}، بكامل العمق"
+
+#: src/components/places/rack.tsx
+msgid "1 to {0}."
+msgstr "من ١ إلى {0}."
+
+#: src/components/places/rack.tsx
+msgid "A rack is 1 to {0} units high."
+msgstr "ارتفاع الخزانة من ١ إلى {0} وحدة."
+
+#: src/components/places/rack.tsx
+msgid "Add it here"
+msgstr "أضفه هنا"
+
+#: src/components/places/rack.tsx
+msgid "Change {name}"
+msgstr "غيّر {name}"
+
+#: src/components/places/rack.tsx
+msgid "Change rack"
+msgstr "غيّر الخزانة"
+
+#: src/components/places/rack.tsx
+msgid "Changed {name}"
+msgstr "تغيّر {name}"
+
+#: src/components/places/rack.tsx
+msgid "Drag gear onto free units, or press Move, then the up and down arrows and Enter."
+msgstr "اسحب المعدّات إلى وحدات فارغة، أو اضغط «نقل» ثم سهمَي الأعلى والأسفل ثم Enter."
+
+#: src/components/places/rack.tsx
+msgid "Drawn as a {size} rack on the map"
+msgstr "مرسومة على الخريطة كخزانة {size}"
+
+#: src/components/places/rack.tsx
+msgid "Gear stays where it is; only the numbers on its units change."
+msgstr "تبقى المعدّات في مكانها؛ تتغيّر أرقام وحداتها فقط."
+
+#: src/components/places/rack.tsx
+msgid "It is as high as it goes."
+msgstr "وصل إلى أعلى ما يمكن."
+
+#: src/components/places/rack.tsx
+msgid "It is as low as it goes."
+msgstr "وصل إلى أدنى ما يمكن."
+
+#: src/components/places/rack.tsx
+msgid "Or add a new thing"
+msgstr "أو أضف شيئًا جديدًا"
+
+#: src/components/places/rack.tsx
+msgid "Picked up {0}. Up and down arrows move it, Enter puts it down."
+msgstr "رُفع {0}. سهما الأعلى والأسفل يحرّكانه، وEnter يضعه."
+
+#: src/components/places/rack.tsx
+msgid "Put {0} down here"
+msgstr "ضع {0} هنا"
+
+#: src/components/places/rack.tsx
+msgid "Put back at {0}."
+msgstr "أُعيد إلى {0}."
+
+#: src/components/places/rack.tsx
+msgid "Put down"
+msgstr "ضعه"
+
+#: src/components/places/rack.tsx
+msgid "Put something here"
+msgstr "ضع شيئًا هنا"
+
+#: src/components/places/rack.tsx
+msgid "Put something in {where}"
+msgstr "ضع شيئًا في {where}"
+
+#: src/components/places/rack.tsx
+msgid "Set it up as a rack to put gear at its units."
+msgstr "اجعله خزانة لتضع المعدّات في وحداتها."
+
+#: src/components/places/rack.tsx
+msgid "Set up {name} as a rack"
+msgstr "اجعل {name} خزانة"
+
+#: src/components/places/rack.tsx
+msgid "Set up as a rack"
+msgstr "اجعله خزانة"
+
+#: src/assistant/confirm-card.tsx
+msgid "{width}-inch"
+msgstr "{width} بوصة"
+
+#: src/components/history/undo.ts
+msgid "Can't undo: gear has been placed in the rack since"
+msgstr "لا يمكن التراجع: ثُبّتت معدّات في الخزانة منذ ذلك"
+
+#: src/components/history/undo.ts
+msgid "Can't undo: gear sits above U{top} now"
+msgstr "لا يمكن التراجع: هناك معدّات فوق U{top} الآن"
+
+#: src/assistant/confirm-card.tsx
+msgid "Mounted"
+msgstr "مثبّتة"
+
+#: src/assistant/confirm-card.tsx
+msgid "On the floor"
+msgstr "على الأرض"
+
+#: src/assistant/confirm-card.tsx
+msgid "Rack width"
+msgstr "عرض الخزانة"
+
+#: src/components/templates/place-template-list.tsx
+msgid "Not saved with it: this picture is kept in a location it isn’t shared with. Add it again, or share it there too."
+msgstr "لن تُحفظ معه: هذه الصورة محفوظة في موقع لا يُشارَك معه. أضفها من جديد، أو شاركه مع ذلك الموقع أيضًا."
+
+#: src/components/labels/label-setup.tsx
+msgid "{0} (copy)"
+msgstr "{0} (نسخة)"
+
+#: src/components/labels/sheet.tsx
+msgid "{0} mm"
+msgstr "{0} مم"
+
+#: src/components/labels/label-setup.tsx
+msgid "{cols} × {rows} labels, each {cell}"
+msgstr "{cols} × {rows} ملصقًا، كلٌّ منها {cell}"
+
+#: src/components/labels/stock-picker.tsx
+msgid "{cols} × {rows}, each {cell}"
+msgstr "{cols} × {rows}، كلٌّ منها {cell}"
+
+#: src/components/labels/label-setup.tsx
+msgid "<0>{name}</0> and its calibration go for everyone who prints with it."
+msgstr "تُحذف <0>{name}</0> وضبطها لكل من يطبع بها."
+
+#: src/components/labels/label-setup.tsx
+msgid "<0>{name}</0> goes from the stock picker in every location of this account. Batches printed on it reprint on the default sheet."
+msgstr "تختفي <0>{name}</0> من قائمة أنواع الملصقات في كل مواقع هذا الحساب. والدفعات التي طُبعت عليها يُعاد طبعها على الورقة الافتراضية."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "A built-in sheet's figures, to adjust to yours."
+msgstr "أرقام ورقة جاهزة، لتعدّلها على ورقتك."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "A figure is out of range."
+msgstr "أحد الأرقام خارج الحدود المسموح بها."
+
+#: src/components/labels/label-setup.tsx
+msgid "A printer's correction, for when its labels land a little off. Choose it when printing; it moves every sheet printed with it."
+msgstr "تصحيح الطابعة، حين تقع ملصقاتها منحرفة قليلًا. اخترها عند الطباعة، فتُزاح بها كل ورقة تُطبع عليها."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "A sheet holds at most 200 labels."
+msgstr "تتسع الورقة لـ 200 ملصق على الأكثر."
+
+#: src/routes/_app/labels.tsx
+msgid "A sheet that was deleted"
+msgstr "ورقة حُذفت"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Across, the margins, labels and gaps come to {sum}; the page is {size} wide."
+msgstr "بالعرض، مجموع الهوامش والملصقات والفواصل {sum}، وعرض الصفحة {size}."
+
+#: src/components/labels/label-setup.tsx
+msgid "Add one for a sheet the built-in stocks don't cover."
+msgstr "أضف واحدة لورقة لا تغطيها الأنواع الجاهزة."
+
+#: src/components/labels/label-setup.tsx
+msgid "Add your printer, print the test page, then enter how far off it is."
+msgstr "أضف طابعتك، واطبع صفحة الاختبار، ثم أدخل مقدار الانحراف."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "An empty A4 sheet"
+msgstr "ورقة A4 فارغة"
+
+#: src/routes/_print/label-test.tsx
+msgid "Back to sheets and printers"
+msgstr "العودة إلى الأوراق والطابعات"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Between a label and the one below."
+msgstr "بين ملصق والذي تحته."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Between two labels side by side."
+msgstr "بين ملصقين متجاورين."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Bottom margin"
+msgstr "الهامش السفلي"
+
+#: src/components/labels/label-setup.tsx
+msgid "Change printer"
+msgstr "تعديل الطابعة"
+
+#: src/components/labels/label-setup.tsx
+msgid "Change sheet template"
+msgstr "تعديل قالب الورقة"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Check the figure that is off; Kept won't change one to make them fit."
+msgstr "راجع الرقم الخاطئ، فـ Kept لا يغيّر أي رقم ليجعلها تتطابق."
+
+#: src/components/labels/label-setup.tsx
+msgid "Delete this printer?"
+msgstr "أتحذف هذه الطابعة؟"
+
+#: src/components/labels/label-setup.tsx
+msgid "Delete this sheet template?"
+msgstr "أتحذف قالب الورقة هذا؟"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Down, the margins, labels and gaps come to {sum}; the page is {size} high."
+msgstr "بالطول، مجموع الهوامش والملصقات والفواصل {sum}، وطول الصفحة {size}."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Enter a figure."
+msgstr "أدخل رقمًا."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Fill in every figure to check that they add up to the page."
+msgstr "املأ كل الأرقام للتحقق من أنها تطابق الصفحة."
+
+#: src/components/labels/printer-editor.tsx
+msgid "From {low} to {high} %."
+msgstr "من {low} إلى {high} %."
+
+#: src/components/labels/printer-editor.tsx
+msgid "From −{most} to {most}."
+msgstr "من −{most} إلى {most}."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Gap across"
+msgstr "الفاصل بالعرض"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Gap down"
+msgstr "الفاصل بالطول"
+
+#: src/components/labels/label-setup.tsx
+#: src/components/labels/printer-editor.tsx
+#: src/components/labels/sheet-editor.tsx
+msgid "in"
+msgstr "بوصة"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Label height"
+msgstr "طول الملصق"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Label width"
+msgstr "عرض الملصق"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Labels this size print the QR code and the short ID."
+msgstr "الملصقات بهذا الحجم تُطبع برمز QR والمعرّف القصير."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Labels this size print the QR code, the short ID, the name and the place."
+msgstr "الملصقات بهذا الحجم تُطبع برمز QR والمعرّف القصير والاسم والمكان."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Labels this small print the short ID only: a QR code wouldn't scan."
+msgstr "الملصقات بهذا الصغر تُطبع بالمعرّف القصير وحده، فرمز QR بهذا الحجم لن يُقرأ."
+
+#: src/components/labels/printer-editor.tsx
+msgid "Leave the scale at 100 % unless the test page's 100 mm ruler measures otherwise: if it measures 99 mm, enter 101 %."
+msgstr "اترك المقياس عند 100 % ما لم تقِس مسطرة صفحة الاختبار ذات 100 مم غير ذلك: إن قاست 99 مم فأدخل 101 %."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Left and right are the paper's own sides, whatever the language: hold the sheet as it goes into the printer."
+msgstr "اليسار واليمين هما جانبا الورقة نفسها أيًّا كانت اللغة: أمسك الورقة كما تدخل الطابعة."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Left margin"
+msgstr "الهامش الأيسر"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Margins"
+msgstr "الهوامش"
+
+#: src/components/labels/label-setup.tsx
+#: src/components/labels/printer-editor.tsx
+#: src/components/labels/sheet-editor.tsx
+msgid "mm"
+msgstr "مم"
+
+#: src/components/labels/printer-editor.tsx
+msgid "More moves it down."
+msgstr "القيمة الأكبر تُنزله."
+
+#: src/components/labels/printer-editor.tsx
+msgid "More moves it right."
+msgstr "القيمة الأكبر تُزيحه يمينًا."
+
+#: src/components/labels/printer-editor.tsx
+msgid "Move across"
+msgstr "إزاحة بالعرض"
+
+#: src/components/labels/printer-editor.tsx
+msgid "Move down"
+msgstr "إزاحة بالطول"
+
+#: src/components/labels/label-setup.tsx
+msgid "Moved {x} across, {y} down"
+msgstr "مُزاح {x} بالعرض، و{y} بالطول"
+
+#: src/components/labels/label-setup.tsx
+msgid "New printer"
+msgstr "طابعة جديدة"
+
+#: src/components/labels/label-setup.tsx
+msgid "New sheet template"
+msgstr "قالب ورقة جديد"
+
+#: src/components/labels/label-setup.tsx
+#: src/routes/_print/label-test.tsx
+#: src/routes/_print/labels.$batchId.tsx
+msgid "No correction"
+msgstr "بلا تصحيح"
+
+#: src/components/labels/label-setup.tsx
+msgid "No printers yet"
+msgstr "لا طابعات بعد"
+
+#: src/components/labels/label-setup.tsx
+msgid "No sheet templates yet"
+msgstr "لا قوالب أوراق بعد"
+
+#: src/components/labels/label-setup.tsx
+msgid "None matches the search."
+msgstr "لا شيء يطابق البحث."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Page"
+msgstr "الصفحة"
+
+#: src/components/labels/label-setup.tsx
+msgid "Page {page}"
+msgstr "الصفحة {page}"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Page height"
+msgstr "طول الصفحة"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Page width"
+msgstr "عرض الصفحة"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Preview"
+msgstr "معاينة"
+
+#: src/components/labels/label-setup.tsx
+msgid "Print a test page"
+msgstr "اطبع صفحة اختبار"
+
+#: src/routes/_print/label-test.tsx
+msgid "Print it on plain paper at scale 100%, hold it against the label sheet in front of a light, and see how far the crosshairs sit from the middle of the labels. Enter that in the printer's correction, then print the test page again."
+msgstr "اطبعها على ورق عادي بمقياس 100%، وضعها على ورقة الملصقات أمام ضوء، وانظر كم تبعد علامات التقاطع عن منتصف الملصقات. أدخل ذلك في تصحيح الطابعة، ثم اطبع صفحة الاختبار مرة أخرى."
+
+#: src/components/labels/printer-editor.tsx
+msgid "Print the test page on plain paper, hold it against a label sheet in front of a light, and see how far the crosshairs sit from the middle of the labels. If they print 1 mm too far right, move the print −1 mm across."
+msgstr "اطبع صفحة الاختبار على ورق عادي، وضعها على ورقة ملصقات أمام ضوء، وانظر كم تبعد علامات التقاطع عن منتصف الملصقات. إن طُبعت أبعد يمينًا بـ 1 مم، فأزِح الطباعة −1 مم بالعرض."
+
+#: src/components/history/labels.ts
+msgid "Printer added"
+msgstr "أُضيفت طابعة"
+
+#: src/components/history/labels.ts
+msgid "Printer calibration changed"
+msgstr "تغيّر ضبط الطابعة"
+
+#: src/components/history/labels.ts
+msgid "Printer deleted"
+msgstr "حُذفت طابعة"
+
+#: src/components/labels/label-setup.tsx
+msgid "Printer saved"
+msgstr "حُفظت الطابعة"
+
+#: src/components/labels/label-setup.tsx
+msgid "Printers"
+msgstr "الطابعات"
+
+#: src/components/labels/stock-picker.tsx
+msgid "QR code and short ID"
+msgstr "رمز QR والمعرّف القصير"
+
+#: src/components/labels/stock-picker.tsx
+msgid "QR code, short ID, name and place"
+msgstr "رمز QR والمعرّف القصير والاسم والمكان"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Right margin"
+msgstr "الهامش الأيمن"
+
+#: src/components/labels/printer-editor.tsx
+msgid "Scale across"
+msgstr "المقياس بالعرض"
+
+#: src/components/labels/printer-editor.tsx
+msgid "Scale down"
+msgstr "المقياس بالطول"
+
+#: src/components/labels/label-setup.tsx
+msgid "Scaled {x} % across, {y} % down"
+msgstr "بمقياس {x} % بالعرض، و{y} % بالطول"
+
+#: src/components/labels/label-setup.tsx
+msgid "Search sheets and printers"
+msgstr "ابحث في الأوراق والطابعات"
+
+#: src/components/history/labels.ts
+msgid "Sheet template added"
+msgstr "أُضيف قالب ورقة"
+
+#: src/components/history/labels.ts
+msgid "Sheet template changed"
+msgstr "تغيّر قالب ورقة"
+
+#: src/components/history/labels.ts
+msgid "Sheet template deleted"
+msgstr "حُذف قالب ورقة"
+
+#: src/components/labels/label-setup.tsx
+msgid "Sheet template saved"
+msgstr "حُفظ قالب الورقة"
+
+#: src/components/labels/label-setup.tsx
+msgid "Sheet templates"
+msgstr "قوالب الأوراق"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Start from"
+msgstr "ابدأ من"
+
+#: src/components/labels/label-setup.tsx
+#: src/components/labels/sheet.tsx
+#: src/components/on-demand-route-error.tsx
+#: src/routes/_print/label-test.tsx
+msgid "Test page"
+msgstr "صفحة الاختبار"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "The figures add up to the page."
+msgstr "الأرقام تطابق الصفحة."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "The figures come within {half} of the page: a maker's rounding."
+msgstr "الأرقام تقترب من الصفحة بأقل من {half}: تقريب من الصانع."
+
+#: src/components/labels/sheet-editor.tsx
+msgid "The figures don't add up"
+msgstr "الأرقام لا تتطابق"
+
+#: src/components/labels/label-setup.tsx
+msgid "The figures don't add up to the page. Check the one that is off."
+msgstr "الأرقام لا تطابق الصفحة. راجع الرقم الخاطئ."
+
+#: src/components/labels/printer-editor.tsx
+msgid "The printer, as the household knows it."
+msgstr "الطابعة، بالاسم الذي يعرفها به أهل البيت."
+
+#: src/routes/_print/labels.$batchId.tsx
+msgid "The sheet this batch was made for was deleted. It prints on {stockTitle} instead."
+msgstr "حُذفت الورقة التي صُنعت لها هذه الدفعة. ستُطبع على {stockTitle} بدلًا منها."
+
+#: src/components/labels/stock-picker.tsx
+msgid "the short ID only"
+msgstr "المعرّف القصير وحده"
+
+#: src/components/labels/sheet-editor.tsx
+msgid "Top margin"
+msgstr "الهامش العلوي"
+
+#: src/components/labels/label-setup.tsx
+msgid "Viewers see the sheets and printers; members, admins and owners change them."
+msgstr "يرى المشاهدون الأوراق والطابعات، ويعدّلها الأعضاء والمشرفون والمالكون."
+
+#: src/components/labels/label-setup.tsx
+msgid "Your own label sheets, beside the built-in ones when printing in every location of this account. Enter the figures from the sheet's packet or the maker's template."
+msgstr "أوراق ملصقاتك الخاصة، بجانب الأوراق الجاهزة عند الطباعة في كل مواقع هذا الحساب. أدخل الأرقام من علبة الأوراق أو من قالب الصانع."
+
+#: src/components/labels/stock-picker.tsx
+msgid "Your own sheets and printers"
+msgstr "أوراقك وطابعاتك"
+
+#: src/components/labels/label-setup.tsx
+msgid "A4"
+msgstr "A4"
+
+#: src/components/labels/label-setup.tsx
+msgid "Corrected"
+msgstr "مُصحَّحة"
+
+#: src/components/labels/label-setup.tsx
+msgid "Correction"
+msgstr "التصحيح"
+
+#: src/components/labels/label-setup.tsx
+msgid "Letter"
+msgstr "Letter"
+
+#: src/components/labels/label-setup.tsx
+msgid "Other size"
+msgstr "مقاس آخر"
+
+#: src/components/labels/label-setup.tsx
+msgid "Paper"
+msgstr "الورق"
+
+#: src/components/labels/label-setup.tsx
+msgid "Prints"
+msgstr "ما يُطبع"
+
+#: src/components/labels/label-setup.tsx
+msgid "Search printers"
+msgstr "ابحث في الطابعات"
+
+#: src/components/labels/label-setup.tsx
+msgid "Search sheet templates"
+msgstr "ابحث في قوالب الأوراق"
+
+#: src/components/labels/label-setup.tsx
+msgid "Short ID only"
+msgstr "المعرّف القصير وحده"
+
+#: src/components/places/cover.tsx
+msgid "The photo was added, but it couldn't be made the cover."
+msgstr "أُضيفت الصورة، لكن تعذّر جعلها الغلاف."
+
+#: src/lib/labels.ts
+msgctxt "preset"
+msgid "Complete"
+msgstr "كاملة"
+
+#: src/components/things/pickers.tsx
+msgid "Clear the location"
+msgstr "أفرغ الموقع"
+
+#: src/components/things/pickers.tsx
+msgid "Clear the place"
+msgstr "أفرغ المكان"
+
+#: src/components/things/move-scan.tsx
+msgid "That's a thing, not a place or a box."
+msgstr "هذا شيء، وليس مكانًا ولا صندوقًا."
+
+#: src/components/things/move-scan.tsx
+msgid "A thing can't go inside itself."
+msgstr "لا يمكن وضع الشيء داخل نفسه."
+
+#: src/components/things/move-scan.tsx
+msgid "That label is in another location. Choose that location first, or clear Location."
+msgstr "هذا الملصق في موقع آخر. اختر ذلك الموقع أولًا، أو أفرغ «الموقع»."
+
+#: src/components/things/move-scan.tsx
+msgid "You can't move things into that location."
+msgstr "لا يمكنك نقل أشياء إلى ذلك الموقع."
+
+#: src/components/things/move-scan.tsx
+msgid "That label isn't a place or a box in your Kept."
+msgstr "هذا الملصق ليس مكانًا ولا صندوقًا في Kept الخاص بك."
+
+#: src/components/things/move-scan.tsx
+msgid "Stop scanning"
+msgstr "أوقف المسح"
+
+#: src/components/things/move-scan.tsx
+msgid "It's already there."
+msgstr "إنه هناك بالفعل."
+
+#: src/components/things/move-scan.tsx
+msgid "That label is on more than one thing or place."
+msgstr "هذا الملصق موجود على أكثر من شيء أو مكان."
+
+#: src/components/things/stepper.tsx
+msgid "Things in the same place"
+msgstr "الأشياء في المكان نفسه"
+
+#: src/components/things/stepper.tsx
+msgid "Previous thing"
+msgstr "الشيء السابق"
+
+#: src/components/things/stepper.tsx
+msgid "Next thing"
+msgstr "الشيء التالي"
+
+#: src/components/things/stepper.tsx
+msgid "{position} of {total}"
+msgstr "{position} من {total}"
+
+#: src/components/things/edit-form.tsx
+msgid "Save and next"
+msgstr "حفظ والانتقال إلى التالي"
