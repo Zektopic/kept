@@ -17,6 +17,14 @@ docker compose up -d
 La tua build da un checkout, invece: `git pull`, `docker build -t kept:local .`, poi
 `docker compose up -d` con `KEPT_IMAGE=kept:local`.
 
+Una risposta dell'assistente, una foto in lettura o un gruppo di alias in attesa dell'IA quando Kept
+si ferma viene restituito, non perso: la nuova versione lo riprende appena è in esecuzione, e la
+risposta continua dal suo ultimo passo. Solo un crash (il container terminato, l'host senza corrente)
+lascia quel lavoro in sospeso finché il suo job non scade, fino a circa 15 minuti per una risposta. Il
+servizio `kept` in `compose.yaml` dà a Kept 40 secondi per fermarsi (`stop_grace_period`), non i 10
+abituali di Docker: altro lavoro, come un backup, può richiedere fino a 30 secondi per finire. Se usi
+un tuo file compose, aggiungi la stessa riga.
+
 Anche un rilascio può cambiare `compose.yaml`; le sue note lo indicano. Scarica il file del rilascio sopra il tuo
 (`curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v<version>/compose.yaml`, oppure
 `compose.full.yaml` se usi quello); `.env` resta com'è.
@@ -105,7 +113,7 @@ aggiornamento, l'ultima release del repository da cui è stata compilata la sua 
 versione, nessun identificatore dell'istanza). Non viene scaricato o installato nulla. `KEPT_UPDATE_CHECK=true`
 lo attiva e lo blocca; `false` lo blocca disattivato.
 
-Lo switch è in Admin → Sign-up, sotto "New versions". Admin → Status dice "Kept X is available"
+Lo switch è in Admin → Impostazioni, sotto "Nuove versioni". Admin → Stato dice "Kept X è disponibile"
 quando esiste un rilascio più recente, e il suo **Controlla ora** chiede subito. Dopo un aggiornamento l'avviso sparisce subito, e Kept
 chiede di nuovo entro un'ora.
 
@@ -116,7 +124,7 @@ Quando `kept migrate` trova migrazioni in sospeso su un database che ha già dat
 snapshot fallisce, non viene migrato nulla** e il comando si ferma con il motivo. Gli ultimi 3
 snapshot pre-aggiornamento vengono conservati.
 
-- Nessun target di backup: Kept migra comunque, lo registra ad alta voce, e Admin → Status dice che è stato "aggiornato senza backup" fino al prossimo backup buono.
+- Nessun target di backup: Kept migra comunque, lo registra ad alta voce, e Admin → Stato dice che è stato "aggiornato senza backup" fino al prossimo backup buono.
 - `KEPT_UPGRADE_SNAPSHOT=off` (o `kept migrate --skip-snapshot`) lo salta apposta.
 - L'[app Home Assistant](/it/install/home-assistant/) non ne fa mai uno: il backup di Home Assistant
   prima dell'aggiornamento è il modo per tornare indietro.
@@ -133,7 +141,7 @@ Per fare rollback, avvia di nuovo l'immagine del rilascio precedente: `KEPT_IMAG
 
 Kept registra le migrazioni di ogni rilascio nel database e controlla all'avvio:
 
-- il database è **un rilascio avanti** rispetto all'immagine: Kept si avvia, e Admin → Status dice che è stato
+- il database è **un rilascio avanti** rispetto all'immagine: Kept si avvia, e Admin → Stato dice che è stato
   fatto rollback da X;
 - **più di un** rilascio avanti, o avanti per migrazioni che nessun rilascio registrato ha fatto: Kept si rifiuta di
   avviarsi (`downgrade_refused`) e nomina entrambe le versioni. È il momento di
@@ -143,6 +151,11 @@ Kept registra le migrazioni di ogni rilascio nel database e controlla all'avvio:
 Dal 1.14.4 al 1.14.3: la mappa del 1.14.3 ha un minimo di 1 m. Una stanza di meno di 1 m per lato mantiene la sua dimensione
 finché qualcuno non tocca **Fatto** in **Sistema**, che la salva a 1 m (o rifiuta, se questo la fa
 sovrapporre alla stanza successiva). Per conservare quelle dimensioni, non sistemare la mappa finché non sei tornato al 1.14.4.
+
+Dal 1.14.15 al 1.14.14: il 1.14.14 conosce sei tipi di canale, senza Discord e Slack. La sua pagina
+**Impostazioni → Profilo → Notifiche** non può mostrare un canale Discord o Slack, quindi non si
+carica per chi ne ha uno, e quei canali non inviano nulla. Prima di tornare indietro, fai rimuovere
+a ogni persona lì i suoi canali Discord e Slack; potrà aggiungerli di nuovo sul 1.14.15.
 
 ## Major upgrade di Postgres
 

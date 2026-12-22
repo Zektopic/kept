@@ -50,7 +50,9 @@ logement et les manuels d'une pièce se nomment de la même façon.
 - **Modes de capture** (Objet, Reçu, Étiquette, Relevé) : avec l'IA connectée, un reçu remplit l'achat, une
   étiquette remplit la marque, le modèle et le numéro de série, et les valeurs suggérées attendent dans la
   **Réception** pour que vous les acceptiez. Les prix, les dates et les numéros de série ne sont jamais
-  acceptés pour vous.
+  acceptés pour vous. Un reçu dans la **Réception** peut aussi être rejeté : ses photos et ce qui en a
+  été lu sont supprimés, et cela ne peut pas être annulé. Un achat déjà confirmé reste tel quel, avec
+  ses photos.
 - **Courriel entrant** (Paramètres du lieu → Courriel entrant, propriétaires et administrateurs) : Kept
   vérifie un dossier d'une boîte mail que vous possédez déjà, via IMAP, toutes les 10 minutes. Les photos et les
   PDF de chaque message, ou son texte lorsqu'il n'en contient pas, deviennent un brouillon de reçu dans la
@@ -59,7 +61,7 @@ logement et les manuels d'une pièce se nomment de la même façon.
   **Seulement de ces expéditeurs** écarte le bruit, mais une adresse De peut être falsifiée, ce qui n'en fait pas
   un contrôle de sécurité. Un mot de passe erroné, ou la personne qui l'a connecté n'administrant plus
   le lieu, le désactive jusqu'à ce qu'il soit enregistré à nouveau.
-- **Garanties** (Foyer et Complète) affichent une barre de couverture de l'achat à la date de fin. Une
+- **Garanties** (Foyer et Complet) affichent une barre de couverture de l'achat à la date de fin. Une
   **réclamation** enregistre une réparation ou un remplacement, et une réclamation qui n'a rien coûté affiche
   "La garantie vous a fait économiser". Un [jeton personnel](/fr/users/mcp-clients/#créer-un-jeton-personnel) lit les garanties
   d'un objet (`GET /api/v1/things/{id}/warranties`), y compris celles à vie et celles terminées, avec les détails de

@@ -10,11 +10,13 @@ Tutto sta in un albero: un **luogo** (Home, Garage, un deposito) contiene **stan
 - **Seleziona** (accanto alla casella di ricerca, per chi può modificare gli oggetti) segna gli oggetti nell'elenco di un luogo, posto o scatola, in Elenco o Griglia. Fai **Shift-click** sulla casella di una riga (o premi **Shift+Space** su di essa) per segnare ogni riga a partire dall'ultima che hai segnato. Poi: **Sposta**, **Aggiungi tag…** o **Rimuovi tag…**, **Imposta un campo…**, **Preleva** (nel vassoio), **Stampa etichette**, **Aggiungi a un incidente** e **Pacchetto per il risarcimento** (proprietari e amministratori, se Ricevute e garanzie è attivo), oppure **Sposta nel Cestino**. La barra è quella della [Tabella](/it/users/spreadsheet/).
 - **Imposta un campo…** dà a ogni oggetto segnato un valore: tipo, marca, modello, condizioni e il resto. Le modifiche aspettano, segnate **Non ancora salvato**, finché non premi **Salva N modifiche**; un solo **Annulla** ripristina l'intero salvataggio. Serve una connessione. Se nel frattempo qualcuno ne ha modificato uno, quello aspetta: **Mantieni la mia** o **Mantieni la loro**.
 - **Sposta nel Cestino** ne sposta fino a 200 alla volta e serve una connessione. Chiede prima cosa succede a ciò che c'è dentro una scatola (spostarlo fuori, o cestinarlo anche quello) e di ciò che è stato prestato, poi un solo **Annulla** li riporta tutti indietro.
-- **Ordine:** posti e oggetti si leggono Dalla A alla Z con i numeri in ordine (Scatola 2 prima di Scatola 10), uguale nell'app, offline, nelle esportazioni e per le app AI. I piani mantengono l'ordine in cui sono stati creati: il primo è il piano terra sulla mappa. Su un posto, **Aspetto → Oggetti: ordina per** ordina i suoi oggetti; i suoi posti restano Dalla A alla Z.
-- **Il tuo ordine:** su un posto, **Gestisci → Ordine dei posti qui → Ordine personalizzato** mette i posti al suo interno nell'ordine che scegli, con **Sposta su** e **Sposta giù** su ciascuno (anche da tastiera). **Dalla A alla Z** torna in qualsiasi momento, e passando di nuovo a **Ordine personalizzato** ripristina il tuo ordine. L'albero, la mappa, le esportazioni e le app AI lo seguono. Il livello superiore di un luogo resta Dalla A alla Z.
+- **Ordine:** posti e oggetti si leggono Dalla A alla Z con i numeri in ordine (Scatola 2 prima di Scatola 10), uguale nell'app, offline, nelle esportazioni e per le app AI. I piani vengono prima, nel loro ordine. Su un posto, **Aspetto → Oggetti: ordina per** ordina i suoi oggetti; i suoi posti restano Dalla A alla Z.
+- **Il tuo ordine:** su un posto, **Gestisci → Ordine dei posti qui → Ordine personalizzato** mette i posti al suo interno nell'ordine che scegli: trascinane uno dalla maniglia, oppure usa le frecce su e giù accanto a ciascuno (anche da tastiera e lettori di schermo). **Dalla A alla Z** torna in qualsiasi momento, e passando di nuovo a **Ordine personalizzato** ripristina il tuo ordine. L'albero, la mappa, le esportazioni e le app AI lo seguono.
+- **Ordine dei piani:** sulla pagina di un luogo, **Ordine dei piani** imposta l'ordine dei piani al suo livello superiore allo stesso modo: trascinane uno, oppure usa le frecce su e giù accanto. La mappa li impila in quell'ordine, il primo è il piano terra. Gli altri posti al livello superiore di un luogo restano Dalla A alla Z. Compare quando ci sono due piani, per chi può modificare lì.
 - **Trasforma posti in scatole…** nel **Gestisci** di un posto elenca i posti al suo interno: segnane alcuni, oppure **Seleziona tutto**, e diventano scatole in un solo passaggio, ciascuna che conserva il suo ID, etichetta e contenuto. Un posto che contiene posti non si può segnare: una scatola contiene solo oggetti. L'**Annulla** della notifica li riporta tutti posti, come erano; resta nella cronologia per 7 giorni.
-- L'assistente e le app AI possono fare lo stesso: rinominare un posto, cambiarne il tipo, spostarlo, impostare i suoi campi e l'ordine dei posti al suo interno, e trasformare posti in scatole (`update_place` e `turn_into_boxes`, [client MCP](/it/users/mcp-clients/)). L'assistente mostra una scheda per confermare prima; Annulla funziona come nell'app.
+- L'assistente e le app AI possono fare lo stesso: rinominare un posto, cambiarne il tipo, spostarlo, impostare i suoi campi, l'ordine dei posti al suo interno o dei piani al livello superiore, e trasformare posti in scatole (`update_place` e `turn_into_boxes`, [client MCP](/it/users/mcp-clients/)). L'assistente mostra una scheda per confermare prima; Annulla funziona come nell'app.
 - L'albero dei posti (accanto alla pagina su computer, **Tutti i posti** su un telefono) mostra le scatole sotto il loro posto con quanti oggetti ci sono in ciascuna, fino a 50 per posto, poi **+N scatole**. La freccia accanto a un posto comprime ciò che sta sotto; **Comprimi tutto** e **Espandi tutto** lo fanno per ogni posto in una volta. Kept ricorda le tue compressioni per il tuo account, su ogni dispositivo. I posti sopra la pagina in cui sei restano aperti, anche dopo **Comprimi tutto**.
+- **Trascinaci gli oggetti:** trascina un oggetto da un elenco (quello di un luogo, di un posto o di una scatola) su un posto o una scatola dell'albero, o su un posto dell'elenco, e ci viene spostato. Con **Seleziona** attivo, trascina uno degli oggetti spuntati per spostarli tutti. Un posto che non può accoglierli non si illumina: dove sono già, una scatola su sé stessa, o un luogo che puoi solo vedere. Un solo oggetto lasciato su un armadio rack apre la sua posizione per dargli un'unità; fino ad allora l'armadio rack lo mostra come non posizionato. **Annulla** nell'avviso li rimette a posto. Senza trascinare (tastiera, lettore di schermo, telefono o tablet): **Seleziona**, spunta, poi **Sposta**.
 - **Dove sta:** accanto alla pagina da 1280 px di larghezza, dentro la pagina (**Tutti i posti**) in una finestra più stretta. **Impostazioni → Profilo → Aspetto → Albero dei posti → Sempre accanto** lo tiene accanto alla pagina anche in una finestra più stretta: da 768 px con la barra laterale compressa, da 1024 px con la barra aperta. Un telefono lo mostra sempre dentro la pagina: accanto, la pagina sarebbe troppo stretta da leggere. Questo dispositivo ricorda la scelta.
 - **La sua larghezza** (ovunque sia accanto alla pagina): trascina la linea lungo il bordo dell'albero, o focalizzala e usa i tasti freccia, Home e End. **Comprimi posti**, il pulsante in cima all'albero, lo comprime per lasciare tutto lo spazio alla pagina; **Espandi posti** lo riporta. Questo dispositivo ricorda entrambi.
 - **Tiene il suo posto:** apri un posto o una scatola dall'albero, e nella pagina successiva l'albero è scorso dov'era, così passi le scatole di una stanza una dopo l'altra. Arrivando dalla ricerca, da un link o da un'etichetta scansionata, scorre fino a mostrare la riga della pagina stessa. Con la tastiera il focus resta su quella riga. **Torna su**, dopo l'ultima riga di un albero lungo, risale al luogo.
@@ -33,16 +35,29 @@ I link usano gli ID, mai il percorso, quindi spostare un oggetto non rompe mai u
 
 ## Mobili con vani
 
-Uno scaffale a cubi, una libreria o una cassettiera è un posto, e ogni cubo, ripiano o cassetto è un posto al suo interno, con il suo nome, la sua etichetta e, se vuoi, il suo codice.
+Uno scaffale a cubi, una libreria o una cassettiera è un posto, e ogni cubo, ripiano o cassetto è un posto al suo interno, con il suo nome, la sua etichetta e, se vuoi, il suo codice. Anche un armadio rack è un mobile, misurato in unità rack ([Armadi rack](#armadi-rack)).
 
 - **Aggiungi qui → Stanza o punto → Mobile con vani…** crea il mobile e tutti i suoi vani in un solo passo. Scegli un modello: scaffale a cubi 1 × 4, 2 × 2, 2 × 4, 4 × 4 o 2 × 8, libreria (6 ripiani), cassettiera (9) o scaffalatura (4). Cambia il numero di ripiani o cassetti prima di aggiungerlo. Il tipo del mobile è **Mobili**; i suoi vani sono **Vano**, **Ripiano** o **Cassetto**.
 - **Come sta:** uno scaffale a cubi non quadrato può stare **In piedi** o giacere **Sdraiato**. Un 2 × 4 in piedi è 4 file di 2; sdraiato, 2 file di 4. I vani sono costruiti come sta.
 - **Conteggio:** dall'alto a sinistra, riga dopo riga, come lo vedi davanti a te. Un 4 × 4 è Vano 1 fino a Vano 16; un 2 × 4 sdraiato ha da 1 a 4 sulla prima riga e da 5 a 8 sotto. Il foglio mostra i numeri prima di aggiungerlo. **Nomi dei vani** usano `{n}` per il numero, `{row}` e `{col}` per dove si trova. `{parent}` è il codice proprio del mobile e `{parent_name}` il suo nome: `{parent}-F{row:02}{col:02}` chiama i vani `KX06-F0101` e così via.
 - **Codici:** **Il suo codice** dà al mobile un codice (`KX01`), e **Codici dei vani** un modello per i vani, ad esempio `{parent}-F{col:02}{row:02}`: `{parent}` è il codice del mobile, `{col:02}` la colonna con due cifre. Un 4 × 4 ottiene quindi `KX01-F0101` fino a `KX01-F0404`. Ogni codice viene controllato rispetto alla regola di formato del luogo (**Impostazioni → il luogo → Generali → I tuoi codici personali**) e rispetto ai codici già presenti; se uno non va bene, non viene creato nulla e Kept segnala il codice. Scansionare o cercare un codice trova il suo vano.
-- **Annulla:** l'**Annulla** della notifica mette il mobile e i suoi vani nel Cestino e libera i loro codici, a patto che non ci sia stato messo nulla dentro o modificato da allora.
+- **Annulla:** l'**Annulla** della notifica mette il mobile e i suoi vani nel Cestino e libera i loro codici, a patto che non ci sia stato messo nulla dentro o modificato da allora. **Ripristina** dal Cestino riprende i codici, a meno che nel frattempo uno non sia su qualcos'altro.
 - **Etichette:** sul nuovo mobile, **Etichetta tutto qui** stampa un'etichetta per esso e per ogni vano, in ordine di conteggio.
 - **La sua pagina** mostra i vani come sta, numerati come le loro etichette. Tocca uno per aprirlo. **Stampa le loro etichette** li stampa tutti di nuovo, in ordine di conteggio, con i nomi che hanno ora.
-- **Sposta nel cestino:** i suoi vani vanno nel Cestino con esso e tornano con esso con **Ripristina**. Se c'è qualcosa nel mobile o in un vano, Kept chiede solo di quello: **Spostali in** la stanza in cui si trova (oppure **Scegli un altro posto**), oppure **Cestina anche quelli**. Una scatola si sposta così com'è, con ciò che contiene. Un posto che hai aggiunto tu al mobile conta come qualcosa al suo interno. L'**Annulla** della notifica rimette ogni cosa nel suo vano.
+- **Sposta nel cestino:** i suoi vani vanno nel Cestino con esso e tornano con esso con **Ripristina**. Se c'è qualcosa nel mobile o in un vano, Kept chiede solo di quello: **Spostali in** la stanza in cui si trova (oppure **Scegli un altro posto**), oppure **Cestina anche quelli**. Una scatola si sposta così com'è, con ciò che contiene. Un posto che hai aggiunto tu al mobile conta come qualcosa al suo interno. L'**Annulla** della notifica rimette ogni cosa nel suo vano. I suoi codici e quelli dei suoi vani sono subito liberi; **Ripristina** o **Annulla** riprende ciascuno, a meno che nel frattempo non sia su qualcos'altro.
+
+### Aggiungere vani a un posto
+
+Uno scaffale, un armadio o un baule creato come posto semplice può avere dei vani in seguito, senza crearlo di nuovo.
+
+- **Aggiungi vani…** è sotto **Gestisci**, nella pagina di un posto che non ne ha. Compilalo come **Mobile con vani…**: un modello, come sta, il numero di ripiani o cassetti, i nomi e i codici dei vani. Non si chiedono un nome né un posto che lo contiene: è questo posto.
+- Il posto mantiene il suo nome, il suo tipo, i suoi codici, la sua etichetta, la sua foto e ciò che contiene, e non si sposta nulla. I suoi vani vengono creati al suo interno.
+- `{parent}` in un nome o in un modello di codice è il primo codice proprio del posto. Un posto senza codice non può usare `{parent}` in **Nomi dei vani** né in **Codici dei vani (facoltativo)**: Kept lo dice e non crea nulla. Usa un modello senza, e lascia vuoti i codici se non ne vuoi.
+- In **Ordine personalizzato** i vani nuovi vanno dopo i posti che ci sono già. Dalla A alla Z, si ordinano insieme a loro.
+- **Annulla** toglie di nuovo i vani, purché da allora non ci sia stato messo o cambiato nulla: nessun oggetto o posto in un vano, nessun cambio di nome, nessun codice, nessun nuovo ordine tra loro. Viene rifiutato se il mobile è stato ruotato, se i vani sono stati uniti o divisi o se la disposizione è cambiata, e dopo **Etichetta tutto qui**, perché dà ai vani degli ID brevi. Rinominare o spostare il posto stesso non lo impedisce. Dopo torna un posto semplice e offre di nuovo **Aggiungi vani…**; **Ripristina** dal Cestino li riporta come posti normali al suo interno, con i loro codici, a meno che nel frattempo uno non sia su qualcos'altro.
+- **Dove non viene offerto:** l'app non mostra **Aggiungi vani…** su un mobile che ha già dei vani (cambiane invece la disposizione), un armadio rack, un vano, l'area **Senza posto**, un piano o un posto che contiene ancora vani di un altro mobile, lasciati lì da una versione precedente quando sono stati spostati o uniti (spostali fuori prima). Se lo si chiede direttamente, tramite l'API o un'app AI, Kept rifiuta ogni caso con una frase propria.
+- **Un mobile salvato come stanza:** un posto aggiunto in cima a un luogo o su un piano è una **Stanza** se non hai scelto un altro tipo. Lì **Aggiungi vani…** è in grigio: cambia prima il suo tipo in **Rinomina**, scegliendo **Armadio** o **Punto**.
+- Le app AI possono farlo con `update_place` e un `template` ([client MCP](/it/users/mcp-clients/#gli-strumenti)).
 
 ### Ruotare il mobile
 
@@ -61,10 +76,25 @@ Un inserto a cubi o un ripiano rimosso rende un unico vano da due o più vani.
 
 - **Unisci o dividi…**, poi tocca vani affiancati che formano un rettangolo e **Unisci**. Quello in alto a sinistra resta, con il suo numero, nome e codice. Gli altri vanno nel Cestino; i loro codici e le etichette stampate aprono il vano unito, e ciò che conteneva si sposta dentro.
 - Per dividere un vano unito, toccalo e **Dividi**. Ogni cella torna con il suo codice e la sua etichetta; gli oggetti restano in quello in alto a sinistra.
-- **Annulla** inverte entrambe le operazioni.
+- **Annulla** inverte entrambe le operazioni. I vani che **Annulla** toglie vanno nel Cestino, e **Ripristina** dal Cestino li riporta, con i loro codici, a meno che nel frattempo uno non sia su qualcos'altro.
 - **I tuoi modelli:** **Impostazioni → Account → Modelli → Mobili** ha i modelli di posto dell'account: cubi in orizzontale e in verticale (in piedi), ripiani o cassetti, i tipi, i nomi e il modello di codice, condivisi con i luoghi che scegli. Proprietari e amministratori li creano; chiunque possa aggiungere posti li usa.
 - **Immagine, link e misure di un modello:** un modello può avere un'immagine (una foto del prodotto o un disegno), un link al prodotto e le sue misure esterne in centimetri. I mobili creati dal modello mostrano l'immagine, segnata **Dal modello**, finché non hanno una foto propria. **Copia** su un modello apre il modulo con i suoi valori e la sua immagine, con il nome «… (copia)»; un modello nuovo può **Partire da** uno integrato o da uno dei tuoi.
-- Le app AI possono fare lo stesso: `create_place` prende un `template`, e `update_place` un `turn` ([client MCP](/it/users/mcp-clients/#gli-strumenti)). Unire e dividere restano nell'app. `list_place_templates` elenca i modelli integrati e i tuoi, `create_place_template` ne crea uno o ne copia uno con `from`, e `update_place_template` ne cambia uno; `create_place` accetta anche un modello per nome.
+- Le app AI possono fare lo stesso: `create_place` prende un `template`, e `update_place` un `template`, un `turn` o un `layout` ([client MCP](/it/users/mcp-clients/#gli-strumenti)); lì una modifica della disposizione aggiunge soltanto e non toglie nessun vano. Unire e dividere restano nell'app. `list_place_templates` elenca i modelli integrati e i tuoi, `create_place_template` ne crea uno o ne copia uno con `from`, e `update_place_template` ne cambia uno; `create_place` accetta anche un modello per nome.
+
+### Cambiare la disposizione
+
+**Cambia disposizione…** nella pagina del mobile, quando una scaffalatura a cubi guadagna una fila, una libreria perde un ripiano o i vani diventano cassetti.
+
+- **I suoi vani sono**: **Vani**, **Scaffali** o **Cassetti**. Scaffali e cassetti sono una colonna, quindi passare dai vani ai cassetti ne tiene una colonna.
+- **Dimensione:** vani **In larghezza** e **In altezza**, o quanti scaffali o cassetti, come sta ora.
+- **Le nuove file vanno** **In basso** o **In alto**, e **Le nuove colonne vanno** **A destra** o **A sinistra**; per scaffali e cassetti dice **I nuovi vanno**. Quando diventa più piccolo, la stessa scelta è **File tolte** e **Colonne tolte**, o **Tolti** per scaffali e cassetti: escono da quel lato.
+- **I suoi vani** viene chiesto ogni volta, come per ruotarlo. **Rinumera** li conta di nuovo dall'alto a sinistra, ognuno con numero, nome e codice della posizione in cui si trova ora; un codice il cui posto scompare viene liberato. **Mantieni i codici** tiene ogni numero, nome e codice e numera i vani nuovi dopo di loro e dopo quelli che hai messo da soli nel cestino. **Rinumera** non conta ciò che è nel cestino, quindi ripristinarne uno più tardi può ripetere un nome.
+- Il foglio mostra la griglia dopo la modifica, i vani nuovi segnati **Nuovo**, e l'elenco **Tolti**, con ciò che contiene ciascuno. Un taglio attraverso un vano unito viene rifiutato: dividilo prima.
+- **Quello che contengono va in** viene chiesto solo quando un vano tolto contiene qualcosa: il mobile stesso o un vano che resta. Nel cestino finiscono solo i vani vuoti, e i loro codici sono subito liberi.
+- **Annulla** lo rimette com'era, vani, codici e contenuto compresi, purché nulla sia cambiato da allora. I vani che **Annulla** toglie vanno nel Cestino, e **Ripristina** dal Cestino li riporta, con i loro codici, a meno che nel frattempo uno non sia su qualcos'altro.
+- **Ripristina** dal cestino riporta un vano tolto come un posto normale dentro il mobile, non nella sua griglia; **Annulla** lo rimette nella griglia, a meno che nel frattempo non abbia avuto dei vani propri: allora torna anche così come un posto normale.
+- **Un vano messo da solo nel cestino** tiene il suo posto nella griglia: un cambio di disposizione o una rotazione lo sposta con la sua fila e la sua colonna, e **Ripristina** o **Annulla** lo rimette lì. Se la sua fila o colonna è stata tolta, o il suo posto è occupato, torna come un posto normale dentro il mobile.
+- **Un vano che sposti in un altro posto** esce dalla griglia e lì è un posto normale. **Annulla** lo rimette dov'era, se è ancora libero.
 
 ### Armadi rack
 
@@ -107,7 +137,7 @@ Un armadio rack da 19 o da 10 pollici è un mobile misurato in unità rack (U). 
 - Le **app AI** possono fare lo stesso: `create_place` prende un modello di armadio con `units` e
   `numbering`; `update_place` prende `rack` (`units`, `numbering`, `width` 19 o 10, `mount` floor
   o wall) per impostare un luogo come armadio rack o modificarne uno; `update_thing` prende
-  `rack_units` e `rack_at`; e `search_things` trova l’apparato a un indirizzo.
+  `rack_units` e `rack_at`; e `search_things` trova l’apparato a un indirizzo ([Client MCP](/it/users/mcp-clients/#gli-strumenti)).
 
 ## La sua icona
 
@@ -124,7 +154,7 @@ Ogni luogo può avere una sua icona, così Casa, Garage e un box si distinguono.
 
 ## Misure: ci sta qui?
 
-Un posto può avere delle misure, e anche un oggetto ([Oggetti](/it/users/things/)), così Kept ti
+Un posto può avere delle misure, e anche un oggetto ([Oggetti](/it/users/things/#dimensioni)), così Kept ti
 dice se una cosa ci sta prima di spostarla.
 
 - **L’interno di un posto:** nella sua pagina, **Dimensioni → Aggiungi le misure**: larghezza,
@@ -143,7 +173,7 @@ dice se una cosa ci sta prima di spostarla.
   spostamento: una scatola morbida si schiaccia, un coperchio si toglie. Se manca una misura, non
   dice niente.
 - **Le stanze** qui non hanno misure: la misura di una stanza è il suo rettangolo sulla
-  [mappa](/it/users/location-map/).
+  [mappa](/it/users/location-map/#la-vera-misura-di-una-stanza).
 - **Armadi rack:** un apparato con misure viene confrontato con larghezza e profondità del rack
   (l’altezza sono le sue unità). L’apertura di un rack da 19 pollici è 450 mm, a meno che tu non
   gli dia un interno; la profondità conta quando la indichi. La pagina del rack, **Posizionalo** e
@@ -151,12 +181,12 @@ dice se una cosa ci sta prima di spostarla.
   perché un apparato profondo può sporgere dietro.
 - **App di IA:** `add_thing` e `update_thing` accettano `size` (le misure esterne) e `inside`,
   e `update_place` accetta `inside` e `outside`, ciascuno `[larghezza, profondità, altezza]` in
-  millimetri, null per cancellarne uno; `get_thing` li restituisce ([Client MCP](/it/users/mcp-clients/)).
+  millimetri, null per cancellarne uno; `get_thing` li restituisce ([Client MCP](/it/users/mcp-clients/#gli-strumenti)).
 
 ## La sua posizione
 
 La posizione di un luogo permette a **Suggerisci dove sono** di **Acquisisci** di sceglierlo quando
-sei lì ([Kept sul tuo telefono](/it/users/phone-app/)).
+sei lì ([Kept sul tuo telefono](/it/users/phone-app/#fotocamera-galleria-e-scansione)).
 
 - **Impostarla:** **Impostazioni del luogo → Generali → Posizione**, per proprietari e
   amministratori. **Usa dove sono ora** legge una volta la posizione del telefono (prima il browser

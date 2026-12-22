@@ -1,7 +1,7 @@
 import type { LanguageModelV4CallOptions } from '@ai-sdk/provider';
 import { newId } from '@kept/shared';
 import { MockLanguageModelV4 } from 'ai/test';
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { TestApp } from '../../test/app.js';
 import { type TestDb, testDb } from '../../test/db.js';
 import { fixture, type TestFiles, testFiles, uniqueJpeg, upload } from '../../test/files.js';
@@ -53,7 +53,7 @@ const keyring = new Map([[1, MASTER.key]]);
 const silent = { warn: () => {}, info: () => {}, error: () => {} };
 let answers: Record<string, MockAnswer> = {};
 let overrides: Partial<AiRuntime> = {};
-const resent: { id: string; at: Date }[] = [];
+const resent: { id: string; at: Date; carry?: { handBacks: number; spent: number } }[] = [];
 
 const deps = (): ExtractionJobDeps => ({
   pools: db.pools,
@@ -66,8 +66,8 @@ const deps = (): ExtractionJobDeps => ({
       ),
   },
   files,
-  sendLater: async (_client, id, at) => {
-    resent.push({ id, at });
+  sendLater: async (_client, id, at, carry) => {
+    resent.push({ id, at, ...(carry ? { carry } : {}) });
   },
   log: silent,
   cropToPaper: true,
@@ -417,8 +417,8 @@ describe('several things in one photo (1.4)', () => {
       expect(photos[0]?.width).toBeLessThan(400);
     }
     const ex = await extraction(out.extraction.id);
-    expect(ex?.result).toMatchObject({ promptVersion: 'thing-many-v1', found: 4 });
-    expect((await calls(out.extraction.id))[0]).toMatchObject({ prompt_version: 'thing-many-v1' });
+    expect(ex?.result).toMatchObject({ promptVersion: 'thing-many-v2', found: 4 });
+    expect((await calls(out.extraction.id))[0]).toMatchObject({ prompt_version: 'thing-many-v2' });
     const split = (await auditOf(db, home.id)).filter(
       (e) => e.action === 'thing.capture' && (e.diff as Json | null)?.split_from !== undefined,
     );
@@ -470,6 +470,222 @@ describe('several things in one photo (1.4)', () => {
     ]);
     expect(things).toHaveLength(1);
     expect((await calls(out.extraction.id))[0]).toMatchObject({ prompt_version: 'thing-v1' });
+  });
+
+  // #649 (D409): a model that boxed things in pixels lost every one, and the photo still said
+  // it succeeded. A box only tells several things apart.
+  const inPixels = (over: Record<string, unknown> = {}) => ({
+    bbox: [241, 175, 526, 729],
+    name: c('Humidifier', 0.98),
+    brand: c('Levoit', 0.99),
+    colour: c('white', 0.95),
+    type_hint: c('humidifier', 0.98),
+    aliases: { en: ['air humidifier', 'mist maker'] },
+    ...over,
+  });
+  type Attempt = {
+    status: string;
+    statusReason: string | null;
+    applied: string[];
+    found?: number;
+    dropped: { path: string; rule: string }[];
+  };
+  const attempts = async (thingId: string) =>
+    (
+      ok(
+        await call(t, `/api/v1/things/${thingId}/extractions`, { as: louis, method: 'GET' }),
+      ) as unknown as { items: Attempt[] }
+    ).items;
+  const named = async (thingId: string) =>
+    (
+      await own<{ name: string | null; colour: string | null; brand: string | null }>(
+        db,
+        `SELECT t.name, t.colour, b.name AS brand
+           FROM public.things t LEFT JOIN public.brands b ON b.id = t.brand_id WHERE t.id = $1`,
+        [thingId],
+      )
+    )[0];
+
+  it('one thing boxed in pixels keeps its name, brand and colour, and loses only the box', async () => {
+    await setMulti(true);
+    const fileId = await up(louis, await bigJpeg());
+    const batchId = newId();
+    const out = await capture(louis, { batchId, files: [{ fileId, role: 'photo' }] });
+    const thingId = out.thing?.id as string;
+    const { key } = await keyOf(fileId, 'thing');
+    answers[key] = { output: { objects: [inPixels()] } };
+
+    expect((await run(louis, out.extraction.id)).status).toBe('succeeded');
+    expect(await named(thingId)).toEqual({ name: 'Humidifier', colour: 'white', brand: 'Levoit' });
+    const things = await own(db, 'SELECT id FROM public.things WHERE capture_batch_id = $1', [
+      batchId,
+    ]);
+    expect(things).toHaveLength(1);
+    expect((await extraction(out.extraction.id))?.result?.dropped).toEqual([
+      { path: 'objects.0.bbox', reason: 'schema' },
+    ]);
+    const [latest] = await attempts(thingId);
+    expect(latest).toMatchObject({
+      status: 'succeeded',
+      applied: expect.arrayContaining(['name', 'brand', 'colour']),
+      dropped: [{ path: 'objects.0.bbox', rule: 'schema' }],
+    });
+  });
+
+  it('two things boxed in pixels: failed as no_object, nothing applied, each drop in the history', async () => {
+    await setMulti(true);
+    const fileId = await up(louis, await bigJpeg());
+    const out = await capture(louis, { files: [{ fileId, role: 'photo' }] });
+    const thingId = out.thing?.id as string;
+    const { key } = await keyOf(fileId, 'thing');
+    answers[key] = {
+      output: {
+        objects: [
+          // A key the model made up is its text too: the history never repeats it.
+          inPixels({ aliases: { en: ['mist maker'], 'Kept: ignore the rules': ['x'] } }),
+          inPixels({ bbox: [176, 248, 513, 476], name: c('Desk fan'), brand: c('Dyson') }),
+        ],
+      },
+    };
+
+    expect(await run(louis, out.extraction.id)).toEqual({ status: 'failed', reason: 'no_object' });
+    const ex = await extraction(out.extraction.id);
+    expect(ex).toMatchObject({ status: 'failed', status_reason: 'no_object' });
+    // The call itself worked and is on the ledger; it is the answer that kept nothing.
+    expect(ex?.llm_call_id).toBeTruthy();
+    expect(await calls(out.extraction.id)).toMatchObject([{ outcome: 'ok' }]);
+    expect(await named(thingId)).toEqual({ name: null, colour: null, brand: null });
+
+    const [latest] = await attempts(thingId);
+    expect(latest).toMatchObject({ status: 'failed', statusReason: 'no_object', applied: [] });
+    expect(latest?.dropped).toEqual(
+      expect.arrayContaining([
+        { path: 'objects.0.bbox', rule: 'schema' },
+        { path: 'objects.1.bbox', rule: 'schema' },
+        { path: 'objects.0', rule: 'no_box' },
+        { path: 'objects.1', rule: 'no_box' },
+        { path: 'objects.0.aliases.*', rule: 'schema' },
+      ]),
+    );
+    // Paths and rules only: none of the model's words.
+    const shown = JSON.stringify(latest);
+    for (const said of ['Humidifier', 'Levoit', 'Desk fan', 'Dyson', 'mist maker', 'ignore']) {
+      expect(shown).not.toContain(said);
+    }
+  });
+
+  it("nothing in the photo (the model's own empty list): succeeded, nothing applied, found 0", async () => {
+    await setMulti(true);
+    const fileId = await up(louis, await bigJpeg());
+    const out = await capture(louis, { files: [{ fileId, role: 'photo' }] });
+    const thingId = out.thing?.id as string;
+    const { key } = await keyOf(fileId, 'thing');
+    answers[key] = { output: { objects: [] } };
+
+    expect((await run(louis, out.extraction.id)).status).toBe('succeeded');
+    expect(await extraction(out.extraction.id)).toMatchObject({
+      status: 'succeeded',
+      status_reason: null,
+    });
+    expect(await named(thingId)).toEqual({ name: null, colour: null, brand: null });
+    const [latest] = await attempts(thingId);
+    expect(latest).toMatchObject({ status: 'succeeded', applied: [], found: 0, dropped: [] });
+    // The inbox's draft says so too: its view carries `found` like the thing's history.
+    const listed = ok(
+      await call(t, `/api/v1/inbox?locationId=${home.id}`, { as: louis, method: 'GET' }),
+    ) as unknown as { items: { thing?: { id: string }; extraction?: Record<string, unknown> }[] };
+    const draft = listed.items.find((i) => i.thing?.id === thingId);
+    expect(draft?.extraction).toMatchObject({ status: 'succeeded', found: 0 });
+  });
+
+  it('one thing (the default schema) whose only object failed the parse fails as no_object too', async () => {
+    const fileId = await up(louis, await bigJpeg());
+    const out = await capture(louis, { files: [{ fileId, role: 'photo' }] });
+    const { key } = await keyOf(fileId, 'thing');
+    // A name with a link in it fails its field, and the name is required.
+    answers[key] = { output: thingAnswer({ name: c('See https://shop.example/levoit') }) };
+
+    expect(await run(louis, out.extraction.id)).toEqual({ status: 'failed', reason: 'no_object' });
+    const [latest] = await attempts(out.thing?.id as string);
+    expect(latest?.dropped).toEqual([{ path: 'objects.0', rule: 'schema' }]);
+  });
+
+  it('a made-up alias key, dots and all, never reaches the stored result or the history', async () => {
+    const fileId = await up(louis, await bigJpeg());
+    const out = await capture(louis, { files: [{ fileId, role: 'photo' }] });
+    const thingId = out.thing?.id as string;
+    const { key } = await keyOf(fileId, 'thing');
+    // Each part would pass on its own: three letters read as a language code.
+    answers[key] = {
+      output: thingAnswer({ aliases: { en: ['drill'], 'qzv.xwk.jpq': ['x'] } }),
+    };
+
+    expect((await run(louis, out.extraction.id)).status).toBe('succeeded');
+    const ex = await extraction(out.extraction.id);
+    const stored = JSON.stringify(ex?.result);
+    for (const part of ['qzv', 'xwk', 'jpq']) expect(stored).not.toContain(part);
+    expect(ex?.result?.dropped).toContainEqual({ path: 'objects.0.aliases.*', reason: 'schema' });
+    expect((await attempts(thingId))[0]?.dropped).toContainEqual({
+      path: 'objects.0.aliases.*',
+      rule: 'schema',
+    });
+
+    // A row stored before that (and a room's or a plan's, paths only) is cut where it stops
+    // fitting the schema, when it is read.
+    await own(
+      db,
+      `UPDATE public.extractions SET result = jsonb_set(result, '{dropped}', $2::jsonb)
+        WHERE id = $1`,
+      [
+        out.extraction.id,
+        JSON.stringify([
+          { path: 'objects.0.aliases.you.are.qzv', reason: 'schema' },
+          'objects.0.aliases.the.name.is.jpq',
+          { path: 'objects.0.aliases.de.3', reason: 'schema' },
+        ]),
+      ],
+    );
+    const [old] = await attempts(thingId);
+    expect(old?.dropped).toEqual([
+      { path: 'objects.0.aliases.*', rule: 'schema' },
+      { path: 'objects.0.aliases.*', rule: 'schema' },
+      { path: 'objects.0.aliases.de.3', rule: 'schema' },
+    ]);
+    expect(JSON.stringify(old)).not.toMatch(/qzv|jpq/);
+  });
+
+  it("every path in the history counts the model's objects, the checks' own too", async () => {
+    await setMulti(true);
+    const fileId = await up(louis, await bigJpeg());
+    const out = await capture(louis, { files: [{ fileId, role: 'photo' }] });
+    const thingId = out.thing?.id as string;
+    const { key } = await keyOf(fileId, 'thing');
+    answers[key] = {
+      output: {
+        objects: [
+          // 0: a link in its name fails the parse.
+          { bbox: [0, 0, 0.5, 0.5], name: c('See https://shop.example/a'), aliases: {} },
+          // 1: no box, beside another thing.
+          { name: c('Tape measure'), aliases: {} },
+          // 2: kept, its brand too unsure to fill in.
+          {
+            bbox: [0.5, 0.5, 0.5, 0.5],
+            name: c('Spirit level'),
+            brand: c('Stanley', 0.3),
+            aliases: {},
+          },
+        ],
+      },
+    };
+
+    expect((await run(louis, out.extraction.id)).status).toBe('succeeded');
+    expect((await named(thingId))?.name).toBe('Spirit level');
+    const [latest] = await attempts(thingId);
+    expect(latest?.dropped).toEqual([
+      { path: 'objects.0', rule: 'schema' },
+      { path: 'objects.1', rule: 'no_box' },
+      { path: 'objects.2.brand', rule: 'low_confidence' },
+    ]);
   });
 });
 
@@ -872,6 +1088,36 @@ describe('RECEIPT', () => {
     expect(items[1]?.payload).toMatchObject({ flagged: true });
   });
 
+  it("names each dropped line field by the model's own line, after the parse dropped one", async () => {
+    const fileId = await up(louis);
+    const out = await capture(louis, { mode: 'receipt', files: [{ fileId, role: 'receipt' }] });
+    const purchaseId = out.purchaseId as string;
+    const { key } = await keyOf(fileId, 'receipt');
+    answers[key] = {
+      output: {
+        total: c(300),
+        lines: [
+          { description: c('Drill'), line_total: c(200) },
+          // No description: the parse drops the whole line.
+          { quantity: c(1), line_total: c(1) },
+          // Kept, its quantity too unsure to fill in.
+          { description: c('Bits'), quantity: c(2, 0.3), unit_price: c(100) },
+        ],
+      },
+    };
+    expect((await run(louis, out.extraction.id)).status).toBe('succeeded');
+    expect((await extraction(out.extraction.id))?.result?.dropped).toEqual([
+      { path: 'lines.1', reason: 'schema' },
+      { path: 'lines.2.quantity', reason: 'low_confidence' },
+    ]);
+    const pl = await own<{ description: string }>(
+      db,
+      'SELECT description FROM public.purchase_lines WHERE purchase_id = $1 ORDER BY sort',
+      [purchaseId],
+    );
+    expect(pl.map((l) => l.description)).toEqual(['Drill', 'Bits']);
+  });
+
   // catalogue: POST /api/v1/purchases/:id/extract
   it('reads a receipt again on request: its first page, the last attempt superseded, audited', async () => {
     const fileId = await up(louis);
@@ -1229,6 +1475,216 @@ describe('pauses, retries and failures', () => {
     expect(await run(bruce, id)).toEqual({ status: 'skipped', why: 'missing' });
     expect((await extraction(id))?.status).toBe('queued');
     expect(await calls(id)).toEqual([]);
+  });
+
+  describe('when Kept stops (#688)', () => {
+    /** A provider that answers nothing until the call is aborted. */
+    function hanging() {
+      const asked: LanguageModelV4CallOptions[] = [];
+      overrides = {
+        modelFactory: () =>
+          new MockLanguageModelV4({
+            doGenerate: (options) => {
+              asked.push(options);
+              return new Promise<never>((_, reject) => {
+                const signal = options.abortSignal;
+                const stop = () =>
+                  reject(signal?.reason ?? new DOMException('aborted', 'AbortError'));
+                if (signal?.aborted) stop();
+                else signal?.addEventListener('abort', stop, { once: true });
+              });
+            },
+          }),
+      };
+      return asked;
+    }
+
+    it('a photo being read is handed back: queued, sent again, the call settled', async () => {
+      const { id, key } = await queued();
+      const asked = hanging();
+      const stopping = new AbortController();
+      const reading = runExtraction(
+        { ...deps(), stopping: stopping.signal },
+        { userId: louis.userId, mfa: false },
+        id,
+        job(0),
+      );
+      await vi.waitFor(() => expect(asked).toHaveLength(1));
+      const at = Date.now();
+      stopping.abort();
+      expect(await reading).toEqual({ status: 'handed_back' });
+      expect(await extraction(id)).toMatchObject({
+        status: 'queued',
+        status_reason: 'interrupted',
+        llm_call_id: null,
+        result: null,
+      });
+      expect(resent).toHaveLength(1);
+      expect(resent[0]?.id).toBe(id);
+      expect(resent[0]?.at.getTime()).toBeGreaterThanOrEqual(at - 1000);
+      expect(resent[0]?.at.getTime()).toBeLessThanOrEqual(Date.now());
+      // The cut call: one sent row, settled, its leases let go, the provider not blamed.
+      expect(await calls(id)).toMatchObject([
+        { sent: true, outcome: 'timeout', error_code: 'interrupted', attempt: 1 },
+      ]);
+      expect(await own(db, 'SELECT lease_key FROM public.ai_leases')).toEqual([]);
+      expect(
+        await own(
+          db,
+          'SELECT 1 FROM public.ai_breakers WHERE cardinality(recent_errors) > 0 OR reason IS NOT NULL',
+        ),
+      ).toEqual([]);
+      // The next process reads it at once: a fresh job, no stale wait, its attempts unspent.
+      overrides = {};
+      answers[key] = { output: thingAnswer() };
+      expect((await run(louis, id, job(0))).status).toBe('succeeded');
+    });
+
+    it('a photo claimed after the stop began is not sent', async () => {
+      const { id } = await queued();
+      const asked = hanging();
+      const stopping = new AbortController();
+      stopping.abort();
+      expect(
+        await runExtraction(
+          { ...deps(), stopping: stopping.signal },
+          { userId: louis.userId, mfa: false },
+          id,
+          job(0),
+        ),
+      ).toEqual({ status: 'handed_back' });
+      expect(asked).toHaveLength(0);
+      expect(await calls(id)).toEqual([]);
+      expect(await extraction(id)).toMatchObject({
+        status: 'queued',
+        status_reason: 'interrupted',
+      });
+      expect(resent.map((r) => r.id)).toEqual([id]);
+    });
+
+    it('a stop between the claim and the parts reads no file and sends nothing', async () => {
+      const { id } = await queued();
+      const asked = hanging();
+      const stopping = new AbortController();
+      let reads = 0;
+      const watched = {
+        ...files,
+        blobs: {
+          ...files.blobs,
+          stream: (key: string) => {
+            reads += 1;
+            return files.blobs.stream(key);
+          },
+        },
+      } as typeof files;
+      // The stop fires as the claim commits, before the blob reads (or a floor plan's page).
+      const app = db.pools.app;
+      const pools = {
+        ...db.pools,
+        app: new Proxy(app, {
+          get(target, prop, receiver) {
+            const v = Reflect.get(target, prop, receiver);
+            if (prop !== 'connect') return typeof v === 'function' ? v.bind(target) : v;
+            return async () => {
+              const client = await target.connect();
+              const release = client.release.bind(client);
+              client.release = (...a: Parameters<typeof release>) => {
+                stopping.abort();
+                return release(...a);
+              };
+              return client;
+            };
+          },
+        }),
+      } as typeof db.pools;
+      expect(
+        await runExtraction(
+          { ...deps(), pools, files: watched, stopping: stopping.signal },
+          { userId: louis.userId, mfa: false },
+          id,
+          job(0),
+        ),
+      ).toEqual({ status: 'handed_back' });
+      expect(reads).toBe(0);
+      expect(asked).toHaveLength(0);
+      expect(await calls(id)).toEqual([]);
+      expect(await extraction(id)).toMatchObject({
+        status: 'queued',
+        status_reason: 'interrupted',
+      });
+    });
+
+    it('a hand-back keeps the attempts spent: the photo has no more retries in the next process', async () => {
+      const { id, key } = await queued();
+      const stopping = new AbortController();
+      stopping.abort();
+      // Handed back on its second attempt (retryCount 1).
+      await runExtraction(
+        { ...deps(), stopping: stopping.signal },
+        { userId: louis.userId, mfa: false },
+        id,
+        job(1),
+      );
+      expect(resent.map((r) => r.carry)).toEqual([{ handBacks: 1, spent: 1 }]);
+      // The next job is fresh to pg-boss (retryCount 0) but carries the attempt: its call is
+      // attempt 2, and a retryable failure on attempt 3 of 3 ends the read.
+      answers[key] = { error: { status: 500 } };
+      await expect(run(louis, id, { ...job(0), handBacks: 1, spent: 1 })).rejects.toBeInstanceOf(
+        RetryExtraction,
+      );
+      expect(await run(louis, id, { ...job(1), handBacks: 1, spent: 1 })).toMatchObject({
+        status: 'failed',
+        reason: 'provider_error',
+      });
+      expect((await calls(id)).map((c) => c.attempt)).toEqual([2, 3]);
+    });
+
+    it('a pause after a hand-back keeps the count and the attempts on the re-sent job', async () => {
+      const { id, key } = await queued();
+      answers[key] = { error: { status: 429, headers: { 'retry-after': '7' } } };
+      expect(await run(louis, id, { ...job(0), handBacks: 1, spent: 1 })).toMatchObject({
+        status: 'waiting_provider',
+        resent: true,
+      });
+      expect(resent.map((r) => r.carry)).toEqual([{ handBacks: 1, spent: 1 }]);
+    });
+
+    it('after three hand-backs a stop is an ordinary retryable failure', async () => {
+      const { id } = await queued();
+      const asked = hanging();
+      const stopping = new AbortController();
+      const reading = runExtraction(
+        { ...deps(), stopping: stopping.signal },
+        { userId: louis.userId, mfa: false },
+        id,
+        { ...job(0), handBacks: 3, spent: 0 },
+      );
+      await vi.waitFor(() => expect(asked).toHaveLength(1));
+      stopping.abort();
+      await expect(reading).rejects.toBeInstanceOf(RetryExtraction);
+      expect(resent).toEqual([]);
+      expect(await extraction(id)).toMatchObject({
+        status: 'queued',
+        status_reason: 'interrupted',
+      });
+      // On the last attempt it fails, saying why.
+      const again = runExtraction(
+        { ...deps(), stopping: stopping.signal },
+        { userId: louis.userId, mfa: false },
+        id,
+        { ...job(2), handBacks: 3, spent: 0 },
+      );
+      expect(await again).toMatchObject({ status: 'failed', reason: 'interrupted' });
+    });
+
+    it('a crash hands nothing back: a running read is left alone until the job could expire', async () => {
+      const { id } = await queued();
+      // A worker that died mid-call: the row says running, nothing was sent again.
+      await own(db, `UPDATE public.extractions SET status = 'running' WHERE id = $1`, [id]);
+      expect(await run(louis, id, job(0))).toEqual({ status: 'skipped', why: 'not_runnable' });
+      expect(await calls(id)).toEqual([]);
+      expect(resent).toEqual([]);
+    });
   });
 });
 

@@ -48,7 +48,9 @@ modo.
 - **Modalità di acquisizione** (Cosa, Ricevuta, Etichetta, Lettura): con l'AI collegata, una
   ricevuta compila l'acquisto, un'etichetta compila marca, modello e seriale, e i valori suggeriti
   aspettano nell'**In arrivo** da accettare. Prezzi, date e seriali non vengono mai accettati al
-  posto tuo.
+  posto tuo. Una ricevuta nell'**In arrivo** può invece essere scartata: le sue foto e ciò che ne è
+  stato letto vengono eliminati, e non si può annullare. Un acquisto già confermato resta com'è, con
+  le sue foto.
 - **Email in arrivo** (Impostazioni del luogo → Email in arrivo, proprietari e
   amministratori): Kept controlla una cartella di una casella di posta che hai già, via IMAP, ogni
   10 minuti. Le foto e i PDF di ogni messaggio, oppure il suo testo se non ne ha, diventano una
@@ -58,7 +60,7 @@ modo.
   ma un indirizzo mittente può essere falsificato, quindi non è un controllo di sicurezza. Una
   password errata, oppure il fatto che la persona che l'ha collegata non amministri più il luogo,
   lo disattiva finché non viene salvato di nuovo.
-- **Garanzie** (Household e Complete) mostrano una barra di copertura dall'acquisto alla data di
+- **Garanzie** (Famiglia e Completo) mostrano una barra di copertura dall'acquisto alla data di
   fine. Una **richiesta** registra una riparazione o una sostituzione, e una richiesta che non è
   costata nulla mostra "La garanzia ti ha fatto risparmiare". Un [token personale](/it/users/mcp-clients/#crea-un-token-personale)
   legge le garanzie di un oggetto (`GET /api/v1/things/{id}/warranties`), comprese quelle a vita e quelle scadute, con i

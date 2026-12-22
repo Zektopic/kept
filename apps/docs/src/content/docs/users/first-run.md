@@ -121,7 +121,7 @@ holds at most 20 of them.
 
 **Settings → Me → Display** holds the device's display choices, applied before the page draws:
 
-- **Language**: العربية, Deutsch, English, Español, Français, Italiano, Українська, Tiếng Việt or 简体中文.
+- **Language**: العربية, Deutsch, English, Español, Français, Italiano, Polski, Українська, Tiếng Việt or 简体中文.
   Open the list, or type to find one: its own name, its name in English or in the language you're
   using, and small typos are fine (`german`, `deutsch` and `francais` all work). Arabic lays the whole app out
   right to left. The sign-in pages have the same picker. Until you pick one, Kept follows the browser's language. Emails and reminders follow the language you last chose.
@@ -141,6 +141,8 @@ holds at most 20 of them.
 - **Amounts** are read the way your region writes them. Where the comma is the decimal mark, as
   in Germany, `1.234` is one thousand two hundred and thirty-four and `12,50` is twelve and a half.
   An amount that could be read either way, like `0.125`, is refused rather than guessed.
+  Quantities, number fields, meter readings, schedules, exchange rates, and AI prices and limits
+  are read the same way.
 - **Date format**: **Default** (29 Oct, with the year only for other years), 29 Oct 2026,
   29/10/2026 or 2026-10-29 (as the United Kingdom writes them). Each choice shows today's date
   written that way, in your region. Purchase and

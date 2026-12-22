@@ -90,7 +90,7 @@ const HOUSEHOLD_SECTIONS = [
   '/src/assistant/surface.tsx',
   '/src/components/things/household-sections.tsx',
   '/src/components/incidents/screens.household.tsx',
-  // A brand's logo and its Add · Replace · Remove.
+  // A brand's logo and its Add, Replace, Remove.
   '/src/components/registries/brand-logo.household.tsx',
   // A things list's Export view and Print: both need the server.
   '/src/components/filters/list-export.household.tsx',
@@ -193,6 +193,8 @@ const HOUSEHOLD_ROUTES = [
     'settings.location.$id.email-in',
     // 1.x (D248): a location's Paperless-ngx connection.
     'settings.location.$id.paperless',
+    // kept#624: where Print label sends a label.
+    'settings.location.$id.label-webhook',
     // 1.x (D235): condition reports and one report.
     'condition-reports',
     'condition-reports.$id',
@@ -226,6 +228,7 @@ const COMPONENT_ONLY_ROUTES = new Set<string>([
   '/_app/settings/location/$id/track',
   '/_app/settings/location/$id/email-in',
   '/_app/settings/location/$id/paperless',
+  '/_app/settings/location/$id/label-webhook',
   '/_app/settings/location/$id/share-links',
   // 1.5 (D233): the public page of a share link reads the server only.
   '/s/$token',
@@ -381,6 +384,44 @@ const HOUSEHOLD_SHARED = [
   '/node_modules/reduce-function-call/',
   '/node_modules/math-expression-evaluator/',
   '/node_modules/reduce-css-calc/',
+  // An on-demand entry that an on-demand chunk also imports statically gets a chunk without a
+  // facade, which ON_DEMAND_ENTRIES and HOUSEHOLD_SECTIONS can't name, so it was precached: a
+  // rack (furniture and the map import its caption) and "Keep at least" (Consumables' list).
+  '/src/components/places/rack.tsx',
+  '/src/components/consumables/stock.household.tsx',
+  '/packages/shared/src/consumables.ts',
+  // What only server-reading screens import, each in a chunk of its own that no precached chunk
+  // loads (1.14.16, 70 KiB out of the precache): AI's spending caps (AI settings, a location's
+  // Track); the assistant's threads list with its search field; a share link's page (the public
+  // page and Settings' preview); a vehicle's and the fuel log's words; the import's file parser
+  // (the import, a vehicle's fuel import); Admin's Home Assistant backups; the authenticator's
+  // setup; the export's, condition reports' and counts' own helpers.
+  '/src/components/ai/caps.tsx',
+  '/src/api/assistant/paths.ts',
+  '/packages/shared/src/assistant.ts',
+  '/react-aria-components/dist/private/SearchField.mjs',
+  '/react-aria/dist/private/searchfield/',
+  '/react-aria/dist/private/intl/searchfield/',
+  '/react-stately/dist/private/searchfield/',
+  '/src/components/sharelinks/shared-view.tsx',
+  '/src/components/vehicles/words.tsx',
+  '/src/components/vehicles/consumption.ts',
+  '/src/components/fuel/labels.tsx',
+  '/packages/shared/src/fuel.ts',
+  '/packages/shared/src/decimal.ts',
+  '/src/components/import/parse.ts',
+  '/src/components/import/memory-list.ts',
+  '/packages/shared/src/homebox.ts',
+  '/packages/shared/src/csv-import.ts',
+  '/src/components/ops/ops-words.ts',
+  '/src/components/ops/kit-download.tsx',
+  '/src/components/ops/home-assistant-backups.tsx',
+  '/src/components/confirm-address-first.tsx',
+  '/src/components/export/labels.ts',
+  '/src/components/condition/labels.ts',
+  '/packages/shared/src/condition.ts',
+  '/src/api/counts/',
+  '/src/components/private-address-link.tsx',
 ];
 const chunkFileName = (chunk: { facadeModuleId: string | null; moduleIds: string[] }) => {
   if (chunk.facadeModuleId?.endsWith('/messages.po')) return 'assets/locales/[name]-[hash].js';

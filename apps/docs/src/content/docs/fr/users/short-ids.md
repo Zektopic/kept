@@ -44,13 +44,11 @@ images, **Partager en images** fait un PNG par étiquette. Le ruban étroit n’
 porte l’identifiant court en gros à la place : le scanner le lit dans le texte ([Lire un code sans QR
 code](#scanner-un-code-sans-qr-code)).
 
+Un lieu peut envoyer chaque étiquette à un service qui vous appartient, au lieu de la boîte de dialogue d'impression du navigateur : voir [Webhook d’étiquettes](/fr/users/label-webhook/).
+
 **Le code QR contient**, sous le support d’étiquettes pour les supports avec code QR : **Le lien** (par défaut), que l’appareil photo de n’importe quel téléphone ouvre, ou **Le code seul** : l’identifiant court seul, un code QR bien plus petit, plus facile à imprimer et à scanner sur de petites étiquettes. Seul le scanner de Kept lit une étiquette avec le code seul ; l’appareil photo d’un téléphone n’affiche que le texte. Les étiquettes des deux sortes continuent de fonctionner, et le choix est retenu sur ce navigateur, comme le support.
 
-Ensuite, **Bien imprimé ?** demande des nouvelles du lot que vous venez d’imprimer et l’enregistre ; à partir de là, ces
-objets et emplacements affichent le ruban ambré. **Lots récents** montre ce que contient chacun, quand et où il a été fait et s’il
-a été imprimé ; un lot non confirmé peut y être marqué **Bien imprimée** ou **Pas imprimée**, et se réimprime avec les mêmes
-codes. Réimprimer les mêmes objets pendant que leur feuille n’est pas confirmée propose cette feuille au lieu d’une nouvelle.
-Les objets dont l’identifiant est encore en attente ne peuvent pas encore être imprimés.
+**Imprimer l’emplacement**, coché par défaut : l’emplacement sous le nom de chaque étiquette, par exemple « Garage › Étagère 2 ». Décochez-le pour les objets qui changent de place, pour qu’aucune étiquette n’affiche un ancien emplacement : le nom prend la place libérée, et scanner l’étiquette montre où se trouve l’objet maintenant. Le choix est retenu sur ce navigateur, comme le support, et la vue d’impression a la même case : vous pouvez le changer en réimprimant un lot ou en l’ouvrant dans un autre navigateur. Les étiquettes déjà imprimées ne changent pas. Un [webhook d’étiquettes](/fr/users/label-webhook/) envoie toujours l’emplacement, quoi qu’indique **Imprimer l’emplacement** ; c’est le modèle du destinataire qui décide de l’imprimer ou non.
 
 ### Vos propres planches
 
@@ -93,6 +91,14 @@ largeur et une en hauteur. Posez-la sur la planche d'étiquettes devant une lumi
 l'écart entre les croix et le centre des étiquettes : si elles sortent 1 mm trop à droite,
 saisissez −1 mm en largeur. Si la règle de 100 mm mesure 99 mm, saisissez 101 %. Réimprimez la page
 de test pour vérifier.
+
+### Après l'impression
+
+Ensuite, **Bien imprimé ?** demande des nouvelles du lot que vous venez d’imprimer et l’enregistre ; à partir de là, ces
+objets et emplacements affichent le ruban ambré. **Lots récents** montre ce que contient chacun, quand et où il a été fait et s’il
+a été imprimé ; un lot non confirmé peut y être marqué **Bien imprimée** ou **Pas imprimée**, et se réimprime avec les mêmes
+codes. Réimprimer les mêmes objets pendant que leur feuille n’est pas confirmée propose cette feuille au lieu d’une nouvelle.
+Les objets dont l’identifiant est encore en attente ne peuvent pas encore être imprimés.
 
 ## Scanner
 

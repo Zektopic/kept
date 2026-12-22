@@ -118,7 +118,7 @@ tiene como máximo 20 de ellas.
 
 **Configuración → Yo → Visualización** guarda las opciones de visualización del dispositivo, aplicadas antes de que se dibuje la página:
 
-- **Idioma**: العربية, Deutsch, English, Español, Français, Italiano, Українська, Tiếng Việt o 简体中文.
+- **Idioma**: العربية, Deutsch, English, Español, Français, Italiano, Polski, Українська, Tiếng Việt o 简体中文.
   Abre la lista, o escribe para encontrar uno: su propio nombre, su nombre en inglés o en el idioma que estés
   usando, y los pequeños errores tipográficos están bien (`german`, `deutsch` y `francais` funcionan todos). El árabe diseña toda la aplicación
   de derecha a izquierda. Las páginas de inicio de sesión tienen el mismo selector. Hasta que elijas uno, Kept sigue el idioma del navegador. Los correos y los recordatorios siguen el idioma que elegiste por última vez.
@@ -139,6 +139,8 @@ tiene como máximo 20 de ellas.
 - **Los importes** se leen como los escribe tu región. Donde la coma es el separador decimal, como en
   España, `1.234` es mil doscientos treinta y cuatro y `12,50` es doce y medio. Un importe que se
   puede leer de dos maneras, como `0.125`, se rechaza en lugar de adivinarse.
+  Las cantidades, los campos numéricos, las lecturas de contadores, los horarios, los tipos de
+  cambio y los precios y límites de la IA se leen igual.
 - **Formato de fecha**: **Predeterminado** (29 oct, con el año solo para otros años), 29 oct 2026,
   29/10/2026 o 2026-10-29 (como los escribe el Reino Unido). Cada opción muestra la fecha de hoy
   escrita así, en tu región. Las fechas de compra y
@@ -161,19 +163,19 @@ pasos cada uno:
 
 | Capítulo | Qué muestra |
 |---|---|
-| Aspectos básicos | Inicio, tus ubicaciones, Escanear, Buscar, y dónde está todo lo demás |
-| Objetos y lugares | añadir a una ubicación, qué contiene, y la página de un objeto y sus pestañas |
-| Gráfico y mapa 3D | el conmutador Lista, Cuadrícula, Gráfico, Tabla, Mapa (Tabla en una computadora), el gráfico en 2D o 3D, 3D o planta, pines, pisos y Organizar, donde una sala se mueve con lo que contiene |
-| Capturar y Bandeja de entrada | elegir qué capturar, el obturador, y revisar lo que Kept leyó |
-| Escaneo | una sesión de escaneo: contar, empacar o mover, dónde, y qué cambia Finalizar |
-| Búsqueda y etiquetas | el campo de búsqueda, vistas guardadas, Seleccionar (mover, imprimir etiquetas, Mover a la papelera), imprimir etiquetas y Escanear, que puede poner una etiqueta en blanco en un lugar que tengas |
+| Básicos | Inicio, tus ubicaciones, Escanear, Buscar, y dónde está todo lo demás |
+| Objetos & lugares | añadir a una ubicación, qué contiene, y la página de un objeto y sus pestañas |
+| Gráfico & mapa 3D | el conmutador Lista, Cuadrícula, Gráfico, Tabla, Mapa (Tabla en una computadora), el gráfico en 2D o 3D, 3D o planta, pines, pisos y Organizar, donde una sala se mueve con lo que contiene |
+| Capturar y bandeja de entrada | elegir qué capturar, el obturador, y revisar lo que Kept leyó |
+| Escaneando | una sesión de escaneo: contar, empacar o mover, dónde, y qué cambia Finalizar |
+| Búsqueda & etiquetas | el campo de búsqueda, vistas guardadas, Seleccionar (mover, imprimir etiquetas, Mover a la papelera), imprimir etiquetas y Escanear, que puede poner una etiqueta en blanco en un lugar que tengas |
 | Mudanza | iniciar una mudanza, sus cajas, y dónde están |
 | Préstamos | qué está prestado, Marcar como devuelto, y Prestar un objeto |
-| Horarios y recordatorios | un nuevo horario, qué vence, Completo, y cómo te llegan los recordatorios |
-| Documentación y garantías | la biblioteca de documentación, qué está por vencer, añadir un archivo, reclamaciones |
-| Vehículos y combustible | la lista de vehículos, registrar una lectura o un servicio, los servicios que puedes abrir, y combustible |
-| Importación y exportación | de dónde proviene una importación, el archivo, y exportar |
-| Configuración y uso compartido | notificaciones, tus ubicaciones, invitar a personas, qué seguir |
+| Horarios & recordatorios | un nuevo horario, qué vence, Completo, y cómo te llegan los recordatorios |
+| Documentos y garantías | la biblioteca de documentación, qué está por vencer, añadir un archivo, reclamaciones |
+| Vehículos & combustible | la lista de vehículos, registrar una lectura o un servicio, los servicios que puedes abrir, y combustible |
+| Importar y exportar | de dónde proviene una importación, el archivo, y exportar |
+| Configuración y compartir | notificaciones, tus ubicaciones, invitar a personas, qué seguir |
 
 Solo se muestran los capítulos que tienes: el capítulo de un módulo se muestra mientras está activado en una de tus
 ubicaciones, y un espectador no recibe pasos que cambien nada.

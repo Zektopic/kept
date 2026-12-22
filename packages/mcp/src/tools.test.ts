@@ -1,4 +1,4 @@
-import { MODULE_IDS } from '@kept/shared';
+import { MODULE_IDS, PLACE_LAYOUT_LIMITS } from '@kept/shared';
 import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import {
@@ -71,6 +71,8 @@ const TABLE: Record<
   // Schedules (1.x, #620): the schedule sheet's New schedule and Edit, MCP only.
   create_schedule: ['write', 'schedules', '1.x'],
   update_schedule: ['write', 'schedules', '1.x'],
+  // Things as drafts for the Inbox (1.x, #501), MCP only.
+  draft_thing: ['write', null, '1.x'],
 };
 
 const MCP_ONLY = [
@@ -88,22 +90,55 @@ const MCP_ONLY = [
   'unlink_things',
   'create_schedule',
   'update_schedule',
+  'draft_thing',
 ];
 
 describe('TOOL_DEFS', () => {
   it('is exactly the plan’s table: scope, module and step', () => {
     expect(Object.keys(TOOL_DEFS).sort()).toEqual(Object.keys(TABLE).sort());
     for (const [name, d] of defs) expect([d.scope, d.module, d.since]).toEqual(TABLE[name]);
-    expect(TOOL_NAMES).toHaveLength(46);
+    expect(TOOL_NAMES).toHaveLength(47);
   });
 
-  it('offers every tool at both doors but Moving mode’s, change_lifecycle, the template writes, thing links and the schedule writes, which only MCP is offered', () => {
+  it('offers every tool at both doors but Moving mode’s, change_lifecycle, the template writes, thing links, the schedule writes and draft_thing, which only MCP is offered', () => {
     for (const [name, d] of defs) {
       expect([...d.doors].sort(), name).toEqual(
         MCP_ONLY.includes(name) ? ['mcp'] : ['assistant', 'mcp'],
       );
       expect(Object.isFrozen(d.doors)).toBe(true);
     }
+  });
+
+  it('draft_thing takes add_thing’s items; a new place is read only to say it was left out', () => {
+    const add = Object.keys(TOOL_DEFS.add_thing.input.shape.items.element.shape).sort();
+    const draft = Object.keys(TOOL_DEFS.draft_thing.input.shape.items.element.shape).sort();
+    expect(draft).toEqual(add);
+    const input = TOOL_DEFS.draft_thing.input;
+    const item = { name: 'Kettle', purchase: { shop: 'Ace', price: '39.99', currency: 'EUR' } };
+    expect(input.safeParse({ items: [item] }).success).toBe(true);
+    // Kept to be reported in not_set, never made: the schema the model reads says so.
+    const parsed = input.parse({ items: [{ ...item, new_place: { name: 'Attic' } }] }) as {
+      items: Record<string, unknown>[];
+    };
+    expect(parsed.items[0]?.new_place).toEqual({ name: 'Attic' });
+    expect(TOOL_DEFS.draft_thing.input.shape.items.element.shape.new_place.description).toMatch(
+      /not_set/,
+    );
+    const notSet = TOOL_DEFS.draft_thing.output.shape.not_set.unwrap().element;
+    expect(
+      notSet.parse({ item: 0, field: 'new_place', untrusted: { value: 'Attic' } }),
+    ).toBeTruthy();
+    expect(
+      notSet.parse({ item: 0, field: 'belongs_to', untrusted: { value: 'Murdock' } }),
+    ).toBeTruthy();
+    // A draft makes no tag and no person: the descriptions the model reads say so, not add_thing's.
+    const shape = TOOL_DEFS.draft_thing.input.shape.items.element.shape;
+    for (const field of ['tags', 'belongs_to'] as const) {
+      expect(shape[field].description, field).toMatch(/not_set/);
+      expect(shape[field].description, field).not.toMatch(/makes one/);
+    }
+    expect(input.safeParse({ items: [] }).success).toBe(false);
+    expect(TOOL_DEFS.draft_thing.annotations.destructiveHint).toBe(false);
   });
 
   it('moving: a box status is packed or in transit (unpacking is unpack_box), or a room', () => {
@@ -284,6 +319,30 @@ describe('TOOL_DEFS', () => {
     }
   });
 
+  it('tells a client that a thing’s notes take Markdown, in every tool that sets them (#613)', () => {
+    for (const name of ['add_thing', 'update_thing', 'draft_thing'] as const) {
+      const json = JSON.stringify(z.toJSONSchema(TOOL_DEFS[name].input, { io: 'input' }));
+      expect(json, name).toMatch(/"notes":\{[^}]*Markdown works/);
+    }
+  });
+
+  it('takes notes as long as the app does: 5000 characters, in every tool that sets them', () => {
+    const loc = '01926f00-0000-7000-8000-000000000001';
+    const long = 'n'.repeat(5000);
+    const items = (notes: string) => ({ location_id: loc, items: [{ name: 'Drill', notes }] });
+    for (const name of ['add_thing', 'draft_thing'] as const) {
+      expect(TOOL_DEFS[name].input.safeParse(items(long)).success, name).toBe(true);
+      expect(TOOL_DEFS[name].input.safeParse(items(`${long}n`)).success, name).toBe(false);
+    }
+    const update = (fields: Record<string, unknown>) =>
+      TOOL_DEFS.update_thing.input.safeParse({ location_id: loc, thing_id: 'K7D2QX', fields });
+    expect(update({ notes: long }).success).toBe(true);
+    expect(update({ notes: `${long}n` }).success).toBe(false);
+    // The thing page's other notes: where it came from, and its purchase's.
+    expect(update({ provenance_notes: long }).success).toBe(true);
+    expect(update({ purchase: { notes: long } }).success).toBe(true);
+  });
+
   it('keeps user-written names under untrusted in outputs', () => {
     const json = JSON.stringify(z.toJSONSchema(TOOL_DEFS.where_is.output));
     expect(json).toContain('"untrusted"');
@@ -325,6 +384,44 @@ describe('TOOL_DEFS', () => {
     ).toBe(false);
   });
 
+  it('log_fuel takes the fill form’s station, time and missed fill, each optional (#745, #746)', () => {
+    const input = TOOL_DEFS.log_fuel.input;
+    const base = { thing_id: 'K7D2QX', amount: 40, unit: 'L' };
+    const parse = (v: object) => input.safeParse({ ...base, ...v });
+    expect(parse({}).success).toBe(true);
+    const all = parse({
+      vendor: 'Wataniya Heliopolis',
+      taken_at: '2026-12-10T08:15:00+02:00',
+      missed_before: true,
+    });
+    expect(all.success && all.data).toMatchObject({
+      vendor: 'Wataniya Heliopolis',
+      taken_at: '2026-12-10T08:15:00+02:00',
+      missed_before: true,
+    });
+    expect(parse({ taken_at: '2026-12-10T06:15:00Z' }).success).toBe(true);
+    // As log_reading's taken_at: an instant with its offset, never a bare day or local time.
+    expect(parse({ taken_at: '2026-12-10' }).success).toBe(false);
+    expect(parse({ taken_at: '2026-12-10T08:15:00' }).success).toBe(false);
+    // As log_service's vendor: up to 120 characters.
+    expect(parse({ vendor: 'x'.repeat(120) }).success).toBe(true);
+    expect(parse({ vendor: 'x'.repeat(121) }).success).toBe(false);
+    expect(parse({ missed_before: 'yes' }).success).toBe(false);
+    // Trimmed before the limit, as the route's Station is.
+    const padded = parse({ vendor: `  ${'x'.repeat(120)} ` });
+    expect(padded.success && padded.data.vendor).toBe('x'.repeat(120));
+  });
+
+  it('log_fuel takes the fill form’s note: 500 characters, trimmed, as the route does', () => {
+    const input = TOOL_DEFS.log_fuel.input;
+    const parse = (note: string) =>
+      input.safeParse({ thing_id: 'K7D2QX', amount: 40, unit: 'L', note });
+    const ok = parse('  Receipt from the glovebox ');
+    expect(ok.success && ok.data.note).toBe('Receipt from the glovebox');
+    expect(parse('n'.repeat(500)).success).toBe(true);
+    expect(parse('n'.repeat(501)).success).toBe(false);
+  });
+
   it('update_place: the place form’s fields, a step up or down, never nothing', () => {
     const input = TOOL_DEFS.update_place.input;
     const ok = (v: object) => input.safeParse({ place_id: 'H4M9TR', ...v }).success;
@@ -342,6 +439,83 @@ describe('TOOL_DEFS', () => {
     expect(ok({ fields: { name: 'x'.repeat(121) } })).toBe(false);
     // A step is not idempotent: asked twice, it moves twice.
     expect(TOOL_DEFS.update_place.annotations.idempotentHint).toBe(false);
+  });
+
+  it('update_place: `layout` adds rows or columns or switches the kind, with `renumber` asked', () => {
+    const input = TOOL_DEFS.update_place.input;
+    const ok = (v: object) => input.safeParse({ place_id: 'H4M9TR', ...v }).success;
+    expect(ok({ layout: { rows: 5 }, renumber: false })).toBe(true);
+    expect(ok({ layout: { kind: 'drawers', rows: 4 }, renumber: true })).toBe(true);
+    expect(ok({ layout: { columns: 3, add_at: 'start' }, renumber: false })).toBe(true);
+    expect(
+      ok({ layout: { compartment_name: 'Drawer {n}', kind: 'drawers' }, renumber: false }),
+    ).toBe(true);
+    // Renumbering is asked every time, as for a turn.
+    expect(ok({ layout: { rows: 5 } })).toBe(false);
+    expect(ok({ turn: 'right' })).toBe(false);
+    expect(ok({ renumber: true, fields: { name: 'Shelf' } })).toBe(false);
+    // A kind or a count to change; its ranges are the service's (the assistant's size budget),
+    // which refuses rows 0 or 41 and any change that takes compartments out
+    // (apps/server/src/tools/places.test.ts).
+    expect(ok({ layout: {}, renumber: false })).toBe(false);
+    expect(ok({ layout: { compartment_name: 'Box {n}' }, renumber: false })).toBe(false);
+    expect(ok({ layout: { add_at: 'middle', rows: 2 }, renumber: false })).toBe(false);
+    // Nothing that names compartments to take out, or where their contents go.
+    const layout = TOOL_DEFS.update_place.input.shape.layout.unwrap();
+    expect(Object.keys(layout.shape)).toEqual([
+      'kind',
+      'rows',
+      'columns',
+      'add_at',
+      'compartment_name',
+    ]);
+  });
+
+  it('update_place: `template` adds compartments from a template, flat like create_place', () => {
+    const input = TOOL_DEFS.update_place.input;
+    const ok = (v: object) => input.safeParse({ place_id: 'H4M9TR', ...v }).success;
+    expect(ok({ template: 'cube_2x4' })).toBe(true);
+    expect(
+      ok({
+        template: 'Wide cube shelf',
+        orientation: 'side',
+        count: 5,
+        code_pattern: '{parent}-F{col:02}{row:02}',
+      }),
+    ).toBe(true);
+    expect(ok({ template: 'cube_2x4', code_pattern: null })).toBe(true);
+    // The template is a name, not an object, and not empty.
+    expect(ok({ template: '' })).toBe(false);
+    expect(ok({ template: { from: 'cube_2x4' } })).toBe(false);
+    expect(ok({ template: 'cube_2x4', orientation: 'diagonal' })).toBe(false);
+    // The same ranges as create_place's: a count is 1 to the layout limit.
+    expect(ok({ template: 'cube_2x4', count: 0 })).toBe(false);
+    expect(ok({ template: 'cube_2x4', count: PLACE_LAYOUT_LIMITS.count + 1 })).toBe(false);
+    expect(ok({ template: 'cube_2x4', count: PLACE_LAYOUT_LIMITS.count })).toBe(true);
+    // `orientation`, `count` and `code_pattern` go with `template`, and only then.
+    for (const alone of [{ orientation: 'upright' }, { count: 3 }, { code_pattern: null }]) {
+      const res = input.safeParse({ place_id: 'H4M9TR', fields: { name: 'X' }, ...alone });
+      expect(res.success).toBe(false);
+      expect(res.error?.issues[0]).toMatchObject({
+        path: ['template'],
+        message: '`orientation`, `count` and `code_pattern` go with `template`, and only then',
+      });
+    }
+    // One kind of change per call: `renumber` stays with `turn` and `layout`.
+    expect(ok({ template: 'cube_2x4', renumber: false })).toBe(false);
+    // The fields sit beside the template under create_place's names, as a flat form.
+    const flat = ['template', 'orientation', 'count', 'code_pattern'];
+    expect(Object.keys(TOOL_DEFS.update_place.input.shape).filter((k) => flat.includes(k))).toEqual(
+      flat,
+    );
+    // No new tool, and the table above holds: update_place is still write, no module, 1.x.
+    expect(TOOL_NAMES).not.toContain('add_compartments');
+  });
+
+  it('list_contents: a piece of furniture answers its size, in a few words', () => {
+    const f = TOOL_DEFS.list_contents.output.shape.furniture;
+    expect(f.safeParse(undefined).success).toBe(true);
+    expect(f.safeParse({ kind: 'grid', columns: 2, rows: 2 }).success).toBe(true);
   });
 
   it('turn_into_boxes: 1 to 50 places, each answered: a box, or why it stays a place', () => {

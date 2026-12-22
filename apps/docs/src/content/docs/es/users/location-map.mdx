@@ -24,7 +24,7 @@ El mapa necesita conexión: no forma parte de la copia sin conexión del teléfo
 
 | En el mapa | De dónde viene |
 |---|---|
-| **Pisos** | Lugares del tipo **Piso** en la parte superior de la ubicación. Sin ninguno, la ubicación es un solo nivel. |
+| **Pisos** | Lugares del tipo **Piso** en la parte superior de la ubicación. Sin ninguno, la ubicación es un solo nivel. Se apilan en su orden, el primero abajo: **Orden de los pisos** en la página de la ubicación lo cambia. |
 | **Habitaciones** | Cada lugar directamente en un piso (o en la parte superior, cuando no hay pisos), sea cual sea su tipo. |
 | **Estantes, armarios, áreas** | Los lugares directamente en una habitación. |
 | **Cajas y otros contenedores** | Los contenedores directamente en una habitación. |
@@ -104,7 +104,7 @@ Arrastrar la esquina ámbar sigue yendo de 10 en 10 cm; un tamaño que escribist
 
 ### El tamaño real de un objeto
 
-Un objeto con medidas ([Objetos](/es/users/things/)) se dibuja con ellas: una forma dibujada se
+Un objeto con medidas ([Objetos](/es/users/things/#tamaño)) se dibuja con ellas: una forma dibujada se
 estira a su ancho, fondo y alto, y un modelo detallado se escala por igual hasta lo más grande que
 cabe dentro, así un sofá nunca se ve estirado. Ocupa su propio sitio en el suelo, girado con él.
 

@@ -14,7 +14,7 @@ import {
   type ShapeGroup,
 } from '@kept/shared';
 
-export type Lang = 'ar' | 'de' | 'en' | 'es' | 'fr' | 'it' | 'uk' | 'vi' | 'zh';
+export type Lang = 'ar' | 'de' | 'en' | 'es' | 'fr' | 'it' | 'pl' | 'uk' | 'vi' | 'zh';
 /** The languages with a file in langs/. */
 export type OtherLang = Exclude<Lang, 'en' | 'ar'>;
 /** English, then Arabic. */
@@ -102,6 +102,7 @@ export const MODEL_NAMES: Record<MapModelKey, Two> = {
   rack_42u: ['Server rack 42U', 'خزانة سيرفر ٤٢ وحدة'],
   box: ['Storage box', 'صندوق تخزين'],
   washer: ['Washing machine', 'غسالة'],
+  dishwasher: ['Dishwasher', 'غسالة صحون'],
   water_purifier: ['Water purifier', 'جهاز تنقية مياه'],
   stick_vacuum: ['Stick vacuum', 'مكنسة كهربائية عمودية'],
   workbench: ['Workbench', 'طاولة عمل'],
@@ -770,6 +771,7 @@ const PACKS: Record<OtherLang, () => Promise<{ default: Pack }>> = {
   es: () => import('./langs/es'),
   fr: () => import('./langs/fr'),
   it: () => import('./langs/it'),
+  pl: () => import('./langs/pl'),
   uk: () => import('./langs/uk'),
   vi: () => import('./langs/vi'),
   zh: () => import('./langs/zh'),

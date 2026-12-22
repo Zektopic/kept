@@ -61,9 +61,9 @@ einen eigenen Standort. Wähle **Dein erstes Zuhause erstellen** (oder **Neuer S
    Jeder Standort hat auch **Ohne Ort** für Gegenstände, die noch keinen Platz haben. **Überspringen** behält nur
    Ohne Ort.
 3. **Was erfasst wird.** Drei Voreinstellungen:
-   - **Basis**: Gegenstände finden: Räume, Boxen, Etiketten und Suche.
+   - **Basis**: Gegenstände finden: Räume, Kisten, Etiketten und Suche.
    - **Haushalt**: ergänzt Quittungen und Garantien, Erinnerungen, Ausleihen, Unterlagen und Fahrzeuge.
-   - **Erledigen**: ergänzt Kraftstoff, Gegenstände, die zur Neige gehen, Passwörter und Codes, Umzug und
+   - **Vollständig**: ergänzt Kraftstoff, Was zur Neige geht, Passwörter und Codes, Umzug und
      "ChatGPT oder Claude verbinden".
 
 Zeitzone und Währung kommen aus deinem Browser. Ändere sie und schalte einzelne Module ein oder aus in den
@@ -75,7 +75,7 @@ blendet es aus; nichts wird gelöscht.
 Der schnellste Weg ist **Erfassen**, der mittlere Tab auf dem Handy: richte die Kamera aus, drücke den Auslöser, und
 der Gegenstand wird dort gespeichert, wo der Ortschip oben steht. Ein Name ist beim Erfassen optional:
 mit einem verbundenen KI-Anbieter benennt Kept ihn anhand des Fotos; ohne einen warten unbenannte Gegenstände im
-**Eingang** auf einen Namen. Auf einem Computer fügt **Hier hinzufügen** auf einem Raum oder einer Box über ein Formular einen Gegenstand hinzu.
+**Eingang** auf einen Namen. Auf einem Computer fügt **Hier hinzufügen** auf einem Raum oder einer Kiste über ein Formular einen Gegenstand hinzu.
 [Alltägliche Nutzung](/de/users/everyday-use/) deckt Erfassen, Etiketten und den Rest ab.
 
 ## 5. Leute einladen
@@ -120,7 +120,7 @@ nimmt höchstens 20 davon auf.
 
 **Einstellungen → Profil → Anzeige** enthält die Anzeigeoptionen des Geräts, die angewendet werden, bevor die Seite gezeichnet wird:
 
-- **Sprache**: العربية, Deutsch, English, Español, Français, Italiano, Українська, Tiếng Việt oder 简体中文.
+- **Sprache**: العربية, Deutsch, English, Español, Français, Italiano, Polski, Українська, Tiếng Việt oder 简体中文.
   Öffne die Liste oder tippe, um eine zu finden: ihren eigenen Namen, ihren Namen auf Englisch oder in der Sprache, die du
   verwendest, und kleine Tippfehler sind in Ordnung (`german`, `deutsch` und `francais` funktionieren alle). Arabisch legt die ganze App von rechts
   nach links aus. Die Anmeldeseiten haben denselben Auswähler. Bis du eine wählst, folgt Kept der Sprache des Browsers. E-Mails und Erinnerungen folgen der Sprache, die du zuletzt gewählt hast.
@@ -140,13 +140,15 @@ nimmt höchstens 20 davon auf.
 - **Beträge** werden so gelesen, wie deine Region sie schreibt. Wo das Komma das Dezimalzeichen ist,
   wie in Deutschland, ist `1.234` eintausendzweihundertvierunddreißig und `12,50` zwölfeinhalb. Ein
   Betrag, der sich auf zwei Arten lesen lässt, etwa `0.125`, wird abgelehnt statt geraten.
+  Mengen, Zahlenfelder, Zählerstände, Zeitpläne, Wechselkurse sowie KI-Preise und -Limits werden
+  genauso gelesen.
 - **Datumsformat**: **Standard** (29 Oct, mit dem Jahr nur für andere Jahre), 29 Oct 2026,
   29/10/2026 oder 2026-10-29 (so, wie das Vereinigte Königreich sie schreibt). Jede Wahl zeigt das heutige Datum
   auf diese Weise, in deiner Region. Kauf- und
   Garantiedaten zeigen immer das Jahr.
 - **Design**: **System** (folgt der hellen oder dunklen Einstellung des Geräts), **Hell** oder **Dunkel**.
 - **Einheiten**: **Metrisch** oder **Imperial**, gespeichert in deinem Konto statt auf dem Gerät, sodass jedes
-  Gerät ihr folgt. Imperial zeigt Raumgrößen, Möbelgrößen, die Höhe eines Dings an einer Wand und
+  Gerät ihr folgt. Imperial zeigt Raumgrößen, Möbelgrößen, die Höhe eines Gegenstands an einer Wand und
   die Größen des Etikettenmaterials in Fuß und Zoll, den Kraftstoffverbrauch in mpg oder mi/kWh, und ein
   Fahrzeug, das du hinzufügst, bekommt einen Kilometerzähler in Meilen. Was du gespeichert hast, ändert sich nie:
   Größen bleiben in Zentimetern und Ablesungen so, wie du sie eingegeben hast. Ein Kilometerzähler hat seine
@@ -163,16 +165,16 @@ Schritten:
 | Kapitel | Was es zeigt |
 |---|---|
 | Grundlagen | Home, deine Standorte, Scan, Suche und wo alles andere ist |
-| Gegenstände & Plätze | zu einem Standort hinzufügen, was darin ist, und die Seite eines Gegenstands sowie ihre Tabs |
+| Gegenstände & Orte | zu einem Standort hinzufügen, was darin ist, und die Seite eines Gegenstands sowie ihre Tabs |
 | Graph & 3D-Karte | die Liste, Raster, Graph, Tabelle, Karte umschalten (Tabelle am Computer), der Graph in 2D oder 3D, 3D oder Grundriss, Pins, Etagen und Anordnen, wo ein Raum sich mit dem mitbewegt, was darin ist |
 | Erfassen & Eingang | auswählen, was du erfasst, den Auslöser und das Überprüfen dessen, was Kept gelesen hat |
 | Scannen | eine Scan-Sitzung: zählen, packen oder verschieben, wo, und was Beenden ändert |
 | Suche & Etiketten | das Suchfeld, gespeicherte Ansichten, Auswählen (verschieben, Etiketten drucken, In den Papierkorb verschieben), Etiketten drucken und Scannen, womit du ein leeres Etikett auf einen Ort, den du hast, setzen kannst |
-| Umzug | einen Umzug starten, seine Boxen und wo sie sind |
-| Ausleihen | was ausgeliehen ist, Zurückgegeben markieren und Ausleihen an einem Gegenstand |
+| Umzug | einen Umzug starten, seine Kartons und wo sie sind |
+| Verleihen | was ausgeliehen ist, Zurückgegeben markieren und Ausleihen an einem Gegenstand |
 | Zeitpläne & Erinnerungen | ein neuer Zeitplan, was fällig ist, Erledigen und wie Erinnerungen dich erreichen |
 | Unterlagen & Garantien | die Unterlagenbibliothek, was abläuft, eine Datei hinzufügen, Schadensfälle |
-| Fahrzeuge & Kraftstoff | die Fahrzeugliste, das Protokollieren eines Messwerts oder einer Wartung, die Wartungen, die du öffnen kannst, und Kraftstoff |
+| Fahrzeuge & Tanken | die Fahrzeugliste, das Protokollieren eines Messwerts oder einer Wartung, die Wartungen, die du öffnen kannst, und Kraftstoff |
 | Import & Export | woher ein Import kommt, die Datei und das Exportieren |
 | Einstellungen & Teilen | Benachrichtigungen, deine Standorte, Leute einladen, was erfasst wird |
 

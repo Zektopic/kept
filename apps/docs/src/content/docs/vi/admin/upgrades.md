@@ -17,6 +17,14 @@ docker compose up -d
 Build riêng từ checkout: `git pull`, `docker build -t kept:local .`, sau đó
 `docker compose up -d` với `KEPT_IMAGE=kept:local`.
 
+Câu trả lời của trợ lý, một ảnh đang được đọc hoặc một lô từ đồng nghĩa đang chờ AI khi Kept dừng
+sẽ được trả lại, không bị bỏ: bản mới nhận lại ngay khi chạy, và câu trả lời tiếp tục từ bước cuối
+của nó. Chỉ một sự cố (container bị giết, máy chủ mất điện) mới để công việc đó chờ đến khi tác vụ
+của nó hết hạn, tối đa khoảng 15 phút với một câu trả lời. Dịch vụ `kept` trong `compose.yaml` cho
+Kept 40 giây để dừng (`stop_grace_period`), không phải 10 giây như Docker thường dùng: công việc
+khác, như một bản sao lưu, có thể cần đến 30 giây để xong. Nếu bạn dùng file compose của riêng mình,
+hãy thêm cùng dòng đó.
+
 Một bản phát hành cũng có thể thay đổi `compose.yaml`; ghi chú phát hành sẽ nói rõ. Tải file của bản phát hành đè lên file của bạn
 (`curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v<version>/compose.yaml`, hoặc
 `compose.full.yaml` nếu bạn chạy file đó); `.env` giữ nguyên.
@@ -103,7 +111,7 @@ lần nâng cấp, về bản phát hành mới nhất của repository mà imag
 có phiên bản, không có định danh instance). Không có gì được tải hoặc cài đặt. `KEPT_UPDATE_CHECK=true`
 bật và khóa nó; `false` khóa tắt nó.
 
-Công tắc nằm trong Admin → Đăng ký, dưới mục "Phiên bản mới". Admin → Trạng thái nói "Kept X có sẵn"
+Công tắc nằm trong Quản trị → Cài đặt, dưới mục "Phiên bản mới". Quản trị → Trạng thái nói "Đã có Kept X"
 khi có bản phát hành mới hơn, và **Kiểm tra ngay** của nó hỏi ngay lập tức. Sau khi nâng cấp, thông báo biến mất ngay, và Kept
 hỏi lại trong vòng một giờ.
 
@@ -114,7 +122,7 @@ Khi `kept migrate` tìm thấy migration chưa áp dụng trên cơ sở dữ li
 bản chụp nhanh thất bại, không có migration nào được thực hiện** và lệnh dừng lại kèm lý do. 3 bản chụp nhanh
 pre-upgrade gần nhất được giữ lại.
 
-- Không có mục tiêu sao lưu: Kept vẫn migrate, ghi log rõ ràng, và Admin → Trạng thái nói nó đã "nâng cấp
+- Không có mục tiêu sao lưu: Kept vẫn migrate, ghi log rõ ràng, và Quản trị → Trạng thái nói nó đã "nâng cấp
   không có sao lưu" cho đến lần sao lưu tốt tiếp theo.
 - `KEPT_UPGRADE_SNAPSHOT=off` (hoặc `kept migrate --skip-snapshot`) bỏ qua nó cố ý.
 - [Ứng dụng Home Assistant](/vi/install/home-assistant/) không bao giờ chụp: sao lưu của Home Assistant
@@ -132,7 +140,7 @@ File Compose cấp cho nó cả ba thứ; mục tiêu thư mục cũng cần mou
 
 Kept ghi lại migration của từng bản phát hành trong cơ sở dữ liệu, và kiểm tra khi khởi động:
 
-- cơ sở dữ liệu **mới hơn một bản phát hành** so với image: Kept khởi động, và Admin → Trạng thái nói nó đã
+- cơ sở dữ liệu **mới hơn một bản phát hành** so với image: Kept khởi động, và Quản trị → Trạng thái nói nó đã
   được khôi phục từ X;
 - **nhiều hơn một** bản phát hành, hoặc mới hơn bởi migration không do bản phát hành nào ghi nhận: Kept từ chối
   khởi động (`downgrade_refused`) và nêu cả hai phiên bản. Đó là lúc để
@@ -142,6 +150,11 @@ Kept ghi lại migration của từng bản phát hành trong cơ sở dữ li�
 Từ 1.14.4 về 1.14.3: bản đồ của 1.14.3 có tối thiểu 1 m. Phòng dưới 1 m một cạnh giữ kích thước của nó
 cho đến khi ai đó bấm **Xong** trong **Sắp xếp**, lúc đó nó lưu ở 1 m (hoặc từ chối, nếu điều đó làm nó
 chồng lên phòng kế tiếp). Để giữ những kích thước đó, đừng sắp xếp bản đồ cho đến khi bạn quay lại 1.14.4.
+
+Từ 1.14.15 về 1.14.14: 1.14.14 biết sáu loại kênh, không có Discord và Slack. Trang
+**Cài đặt → Tôi → Thông báo** của nó không hiển thị được kênh Discord hay Slack, nên ai có một kênh
+như vậy sẽ không tải được trang, và các kênh đó không gửi gì. Trước khi quay về, hãy nhờ từng người
+gỡ các kênh Discord và Slack của họ ở đó; họ có thể thêm lại trên 1.14.15.
 
 ## Nâng cấp Postgres major
 

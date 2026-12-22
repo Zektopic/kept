@@ -46,11 +46,21 @@ PNG per label. Narrow tape has no room for a QR code that scans, so it carries t
 instead: the scanner reads it from the text ([Scanning a code with no QR
 code](#scanning-a-code-with-no-qr-code)).
 
+A location can send each label to a service of its own instead of the browser's print dialog: see [Label webhook](/users/label-webhook/).
+
 **The QR code holds**, below the stock on stocks with a QR code: **The link** (the default), which
 any phone camera opens, or **The code only**: the short ID alone, a much smaller QR code that prints
 and scans more easily on small labels. Only Kept's own scanner reads a code-only label; a phone
 camera shows just the text. Labels of both kinds keep working, and the choice is remembered on this
 browser, like the stock.
+
+**Print the place**, on by default: the place under each label's name, such as "Garage › Shelf
+2". Untick it for things that move around, so no label shows an old place: the name gets the room,
+and scanning the label shows where the thing is now. The choice is remembered on this browser, like
+the stock, and the print view has the same tick box, so you can change it when you reprint a batch
+or open one on another browser. Labels already printed don't change. A [label webhook](/users/label-webhook/)
+always sends the place, whatever **Print the place** says; the receiver's template decides whether
+to print it.
 
 ### Your own sheets
 

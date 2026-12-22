@@ -1,7 +1,7 @@
 /**
  * Words a catalogue got wrong once, read from the catalogues themselves: the layout switch's
- * "Table" is no piece of furniture, Spanish says one word for a passkey, and Chinese tells the
- * Complete preset from a finished schedule.
+ * "Table" is no piece of furniture, Spanish says one word for a passkey, German one word for a
+ * thing, and Chinese tells the Complete preset from a finished schedule.
  */
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -44,6 +44,7 @@ describe('the catalogues', () => {
 
   it.each([
     ['es', 'Tabla', 'Enlace del manual'],
+    ['pl', 'Tabela', 'Link do instrukcji'],
     ['uk', 'Таблиця', 'Посилання на інструкцію'],
     ['vi', 'Bảng', 'Liên kết sách hướng dẫn'],
     ['zh', '表格', '说明书链接'],
@@ -69,11 +70,19 @@ describe('the catalogues', () => {
     expect(entries('es').get('Secret access key')).toBe('Clave de acceso secreta');
   });
 
+  it('call a thing a Gegenstand in German, never a Ding or a Sache', () => {
+    const de = contextual('de');
+    for (const [id, text] of de) expect(text, id).not.toMatch(/\b(Ding(e|en|es|s)?|Sachen?)\b/);
+    expect(de.get('Thing')).toBe('Gegenstand');
+    expect(de.get('Find a thing in {0}')).toBe('Einen Gegenstand in {0} finden');
+    expect(de.get('Small thing')).toBe('Kleiner Gegenstand');
+  });
+
   it('call Kept and its sections by name in Spanish', () => {
     const es = entries('es');
     expect(es.get('Settings')).toBe('Configuración');
     expect(es.get('Allow private addresses in Admin → Settings')).toContain(
-      'Admin → Configuración',
+      'Administrador → Configuración',
     );
     expect(es.get('Also in Paperwork')).toBe(`También en ${es.get('Paperwork')}`);
     expect(es.get('{cell} roll')).toBe('Rollo {cell}');
@@ -84,14 +93,62 @@ describe('the catalogues', () => {
 });
 
 /**
+ * A path such as "Admin → Settings" names what the screen shows: the Admin section in the settings
+ * tabs, then the instance admin tab, each in the catalogue's own word for it. After #763 renamed
+ * the Settings tab, several catalogues still wrote another word in their paths.
+ */
+describe('paths to the instance admin tabs', () => {
+  /** The tabs' source labels, by the key Lingui files them under. */
+  const tabs: Record<string, string> = {
+    Users: 'Users',
+    Admins: 'instance admins tab\u0004Admins',
+    Status: 'Status',
+    Backups: 'Backups',
+    'Failed jobs': 'Failed jobs',
+    Alerts: 'Alerts',
+    Settings: 'Settings',
+    Currencies: 'Currencies',
+    AI: 'AI',
+  };
+  const tabPath = new RegExp(`Admin → (${Object.keys(tabs).join('|')})\\b`, 'g');
+
+  it.each(['ar', 'de', 'en', 'es', 'fr', 'it', 'pl', 'uk', 'vi', 'zh'])(
+    'use the words %s shows for Admin and the tab',
+    (locale) => {
+      const words = contextual(locale);
+      const arrow = locale === 'ar' ? '←' : '→';
+      const admin = words.get('settings section\u0004Admin');
+      const settings = words.get('Settings');
+      let paths = 0;
+      for (const [id, text] of words) {
+        for (const [, tab] of id.matchAll(tabPath)) {
+          paths += 1;
+          expect(text, id).toContain(
+            `${admin} ${arrow} ${words.get(tabs[tab as string] as string)}`,
+          );
+        }
+        if (id.includes('Settings → Admin')) {
+          paths += 1;
+          expect(text, id).toContain(`${settings} ${arrow} ${admin}`);
+        }
+      }
+      expect(paths).toBeGreaterThan(0);
+    },
+  );
+});
+
+/**
  * The middle dot is not a separator Kept uses (#633): a comma in each language's own form (", ",
  * Arabic "، ", Chinese "，"), or two elements, says it. No message and no translation writes it.
  */
 describe('middle dots in messages', () => {
-  it.each(['ar', 'de', 'en', 'es', 'fr', 'it', 'uk', 'vi', 'zh'])('are none in %s', (locale) => {
-    const dotted = [...entries(locale)].filter(
-      ([source, text]) => source.includes('·') || text.includes('·'),
-    );
-    expect(dotted).toEqual([]);
-  });
+  it.each(['ar', 'de', 'en', 'es', 'fr', 'it', 'pl', 'uk', 'vi', 'zh'])(
+    'are none in %s',
+    (locale) => {
+      const dotted = [...entries(locale)].filter(
+        ([source, text]) => source.includes('·') || text.includes('·'),
+      );
+      expect(dotted).toEqual([]);
+    },
+  );
 });

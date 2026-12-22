@@ -17,6 +17,7 @@
  * fixtures and their tests keep their counts.
  */
 import {
+  AI_WAIT_SECONDS,
   INBOX_KINDS,
   type InboxKind,
   RECOMMENDED,
@@ -474,6 +475,7 @@ export function captureFixtures(meId: string): CaptureState {
         currency: { seen: '$', options: ['USD', 'CAD'] },
         receipt: {
           purchaseId: I.purchase.currency,
+          reviewState: 'draft',
           pages: [{ fileId: I.file.receiptPage, thumbUrl: null }],
           vendorSeen: 'Hardware Depot',
           total: '42.50',
@@ -511,6 +513,7 @@ export function captureFixtures(meId: string): CaptureState {
         createdByName: 'تاليا',
         receipt: {
           purchaseId: I.purchase.arReceipt,
+          reviewState: 'draft',
           pages: [{ fileId: cid(45), thumbUrl: null }],
           vendorSeen: 'بي تك',
           purchasedOn: '2026-09-20',
@@ -590,6 +593,9 @@ export function captureFixtures(meId: string): CaptureState {
           id: cid(156),
           status: 'waiting_provider',
           statusReason: 'rate_limited',
+          // A finite wait always has an end on the server (extraction/job.ts); the page looks
+          // again when it passes, not every 3 s meanwhile.
+          pausedUntil: new Date(Date.now() + 20_000).toISOString(),
           call: null,
         },
       }),
@@ -603,6 +609,7 @@ export function captureFixtures(meId: string): CaptureState {
         batchId: I.batch.garageShelves,
         receipt: {
           purchaseId: I.purchase.ace,
+          reviewState: 'draft',
           pages: [{ fileId: cid(53), thumbUrl: null }],
           vendorSeen: 'Ace Hardware',
           purchasedOn: '2026-10-03',
@@ -672,6 +679,7 @@ export function captureFixtures(meId: string): CaptureState {
         models: { vision: RECOMMENDED.model },
         capabilities: { vision: true, structured: true },
         reasoning: 'low',
+        waitSeconds: AI_WAIT_SECONDS.default,
         disabled: false,
         rowVersion: 1,
       },

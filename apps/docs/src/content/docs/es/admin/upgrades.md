@@ -17,6 +17,14 @@ docker compose up -d
 Su propia compilación desde un checkout en su lugar: `git pull`, `docker build -t kept:local .`, luego
 `docker compose up -d` con `KEPT_IMAGE=kept:local`.
 
+Una respuesta del asistente, una foto que se está leyendo o un lote de alias que espera a la IA cuando
+Kept se detiene se devuelve, no se pierde: la nueva versión lo retoma en cuanto arranca, y la respuesta
+continúa desde su último paso. Solo una caída (el contenedor eliminado, el host sin corriente) deja ese
+trabajo pendiente hasta que su tarea caduca, hasta unos 15 minutos para una respuesta. El servicio
+`kept` de `compose.yaml` da a Kept 40 segundos para detenerse (`stop_grace_period`), no los 10
+habituales de Docker: otro trabajo, como una copia de seguridad, puede tardar hasta 30 segundos en
+terminar. Si mantiene su propio archivo compose, añada la misma línea.
+
 Una versión puede cambiar `compose.yaml` también; sus notas lo indican. Descargue el archivo de la versión sobre el suyo
 (`curl -fsSLO https://raw.githubusercontent.com/keptinventory/kept/v<version>/compose.yaml`, o
 `compose.full.yaml` si ejecuta esa variante); `.env` permanece igual.
@@ -106,7 +114,7 @@ y una vez después de cada actualización, por la última versión del repositor
 sin identificador de instancia). Nada se descarga o instala. `KEPT_UPDATE_CHECK=true`
 lo activa y lo bloquea; `false` lo desactiva y lo bloquea.
 
-El interruptor está en Admin → Registro, bajo "Nuevas versiones". Admin → Estado dice "Kept X está disponible"
+El interruptor está en Administrador → Configuración, bajo "Nuevas versiones". Administrador → Estado dice "Kept X está disponible"
 cuando existe una versión más reciente, y su **Comprobar ahora** pregunta de inmediato. Tras una actualización el aviso desaparece de
 inmediato, y Kept vuelve a preguntar en menos de una hora.
 
@@ -117,7 +125,7 @@ un objetivo de copia de seguridad, primero toma una instantánea solo de la base
 `pre_upgrade`. **Si la instantánea falla, no se migra nada** y el comando se detiene con la razón. Se conservan
 las últimas 3 instantáneas previas a la actualización.
 
-- Sin objetivo de copia de seguridad: Kept migra de todas formas, lo registra claramente, y Admin → Estado indica que fue
+- Sin objetivo de copia de seguridad: Kept migra de todas formas, lo registra claramente, y Administrador → Estado indica que fue
   "actualizado sin copia de seguridad" hasta la próxima copia de seguridad correcta.
 - `KEPT_UPGRADE_SNAPSHOT=off` (o `kept migrate --skip-snapshot`) lo omite intencionalmente.
 - La [aplicación de Home Assistant](/es/install/home-assistant/) nunca toma una: la copia de seguridad de Home Assistant
@@ -135,7 +143,7 @@ Para revertir, vuelva a ejecutar la imagen de la versión anterior: `KEPT_IMAGE`
 
 Kept registra las migraciones de cada versión en la base de datos y verifica al iniciar:
 
-- la base de datos está **un lanzamiento por delante** de la imagen: Kept inicia, y Admin → Estado indica que se
+- la base de datos está **un lanzamiento por delante** de la imagen: Kept inicia, y Administrador → Estado indica que se
   retrocedió desde X;
 - **más de un lanzamiento** por delante, o por delante por migraciones que ningún lanzamiento registrado realizó: Kept se niega a
   iniciar (`downgrade_refused`) y menciona ambas versiones. Ese es el momento de
@@ -146,6 +154,12 @@ Desde la versión 1.14.4 hasta la 1.14.3: el mapa de 1.14.3 tiene un mínimo de 
 de lado mantiene su tamaño hasta que alguien toca **Listo** en **Organizar**, lo que lo guarda a 1 m (o lo rechaza, si
 eso provoca que se solape con la siguiente habitación). Para mantener esos tamaños, no organice el mapa hasta que
 vuelva a la versión 1.14.4.
+
+Desde la versión 1.14.15 hasta la 1.14.14: la 1.14.14 conoce seis tipos de canal, sin Discord ni
+Slack. Su **Configuración → Yo → Notificaciones** no puede mostrar un canal de Discord o Slack, así
+que la página no carga para quien tenga uno, y esos canales no envían nada. Antes de volver atrás,
+pide a cada persona que quite allí sus canales de Discord y Slack; podrá añadirlos de nuevo en la
+1.14.15.
 
 ## Actualizaciones mayores de Postgres
 

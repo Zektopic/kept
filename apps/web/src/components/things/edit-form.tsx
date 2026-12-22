@@ -14,21 +14,21 @@
  * does), and the old type's fields leave the form until the new type's arrive with the save.
  */
 import { Trans, useLingui } from '@lingui/react/macro';
-import { type ReactNode, useCallback, useState } from 'react';
-import { TextArea, TextField as TextFieldPrimitive } from 'react-aria-components';
+import { useCallback, useState } from 'react';
 import { isApiError } from '@/api/client';
 import { inventoryApi } from '@/api/inventory/queries';
 import { useTypeDetail } from '@/api/inventory/thing-api';
 import type { ResolvedField, ThingView } from '@/api/inventory/types';
 import { useOfferUndo } from '@/components/history/undo';
+import { MarkdownField } from '@/components/markdown/markdown-field';
 import { useErrorText } from '@/components/page';
 import { Button } from '@/components/ui/button';
 import { Combobox } from '@/components/ui/combobox';
 import { DatePicker } from '@/components/ui/date-picker';
-import { FieldError, inputClass, Label } from '@/components/ui/field';
 import { Switch } from '@/components/ui/switch';
 import { TextField } from '@/components/ui/text-field';
 import { toast } from '@/components/ui/toast';
+import { numberLocale, usePrefs } from '@/lib/prefs';
 import { type Conflict, merge } from '@/lib/three-way';
 import { ConflictSheet, type Resolution } from './conflict-sheet';
 import { useThingCtx } from './context';
@@ -41,6 +41,7 @@ import {
   isEmptyPatch,
   type Money,
   mergeFields,
+  splitValues,
   toPatch,
   validate,
 } from './form-model';
@@ -206,34 +207,6 @@ export function useThingEditor() {
 
 export type ThingEditor = ReturnType<typeof useThingEditor>;
 
-function TextAreaField({
-  id,
-  label,
-  value,
-  onChange,
-  errorMessage,
-}: {
-  id: string;
-  label: ReactNode;
-  value: string;
-  onChange: (v: string) => void;
-  errorMessage?: string;
-}) {
-  return (
-    <TextFieldPrimitive
-      id={id}
-      value={value}
-      onChange={onChange}
-      isInvalid={!!errorMessage}
-      className="grid gap-1"
-    >
-      <Label>{label}</Label>
-      <TextArea dir="auto" rows={4} className={inputClass} />
-      <FieldError>{errorMessage}</FieldError>
-    </TextFieldPrimitive>
-  );
-}
-
 /** The form itself: the thing's own fields, then its type's (secrets have their own section). */
 export function EditForm({ editor }: { editor: ThingEditor }) {
   const { thing, location } = useThingCtx();
@@ -369,7 +342,7 @@ export function EditForm({ editor }: { editor: ThingEditor }) {
           {...(err(`custom.${f.key}`) ? { errorMessage: err(`custom.${f.key}`) as string } : {})}
         />
       ))}
-      <TextAreaField
+      <MarkdownField
         id="edit-notes"
         label={t`Notes`}
         value={v.notes}
@@ -546,28 +519,18 @@ function CustomInput({
       </fieldset>
     );
   }
-  if (field.kind === 'multi_select' || field.repeatable) {
-    const list = Array.isArray(value) ? value : [];
+  if (field.kind === 'multi_select' || field.repeatable)
     return (
-      <TextField
+      <ListInput
+        field={field}
         label={withUnit}
-        description={t`Separate several with commas.`}
-        value={list.join(', ')}
-        onChange={(x) =>
-          onChange(
-            x
-              .split(/[,،]/)
-              .map((s) => s.trim())
-              .filter(Boolean),
-          )
-        }
-        inputProps={{ dir: 'auto' }}
+        value={value}
+        onChange={onChange}
         id={id}
         autoFocus={autoFocus}
-        {...invalid}
+        {...(errorMessage ? { errorMessage } : {})}
       />
     );
-  }
   return (
     <TextField
       label={withUnit}
@@ -584,3 +547,57 @@ function CustomInput({
     />
   );
 }
+
+/**
+ * A repeatable or multi-choice field, typed as one line (#664). The text stays exactly as typed
+ * while the field has focus, spaces and commas included. The draft only ever holds the values as
+ * a list (`splitValues`), never the text: the list is written on every change, so Save, Enter
+ * and Save and next all send what was typed last, whether or not the field was left first (and
+ * `validate` checks each value). Leaving the field shows the values tidied. A list the draft gets
+ * from elsewhere (a merge after a 412, Keep theirs) replaces the typed text.
+ */
+function ListInput({
+  field,
+  label,
+  value,
+  onChange,
+  id,
+  autoFocus,
+  errorMessage,
+}: {
+  field: ResolvedField;
+  label: string;
+  value: FormValue;
+  onChange: (v: FormValue) => void;
+  id: string;
+  autoFocus: boolean;
+  errorMessage?: string;
+}) {
+  const { t } = useLingui();
+  const { locale, digits, region } = usePrefs();
+  // A number field keeps a decimal comma where the reader writes one (de, fr, …): "2,5, 3".
+  const numbers = field.kind === 'number' ? numberLocale(locale, digits, region) : undefined;
+  const list = Array.isArray(value) ? value : [];
+  const [typed, setTyped] = useState<string | null>(null);
+  const current =
+    typed !== null && sameList(splitValues(typed, numbers), list) ? typed : list.join(', ');
+  return (
+    <TextField
+      label={label}
+      description={t`Separate several with commas.`}
+      value={current}
+      onChange={(x) => {
+        setTyped(x);
+        onChange(splitValues(x, numbers));
+      }}
+      onBlur={() => setTyped(null)}
+      inputProps={{ dir: 'auto' }}
+      id={id}
+      autoFocus={autoFocus}
+      {...(errorMessage ? { errorMessage, isInvalid: true } : {})}
+    />
+  );
+}
+
+const sameList = (a: readonly string[], b: readonly string[]) =>
+  a.length === b.length && a.every((x, i) => x === b[i]);

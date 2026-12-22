@@ -3,6 +3,40 @@
 The app's version is Kept's. Newest first; Kept's full notes:
 <https://github.com/keptinventory/kept/blob/main/CHANGELOG.md>.
 
+## 1.14.15
+
+- Reminders in Discord and Slack. A Discord or Slack webhook is a reminder channel beside ntfy, Telegram and Apprise, in Settings, Me, Notifications. Reminders and the daily digest arrive with the same words as the email (#690).
+- Admin alerts where each admin wants them. An instance admin chooses where admin alerts go: email, push, ntfy, Telegram, Apprise, Discord or Slack. Email and push stay on until changed (#692).
+- An assistant's things wait in the Inbox. An MCP connection can add things as drafts for someone to check. They wait in the Inbox, and stay off reminders and Home until accepted (#691).
+- Fixes. AI work in progress is handed back when Kept stops, and picked up again (#689). A slow search-by-meaning job is no longer run twice at once (#718). Archived and custom fields keep their own names (#714). Four messages count and show numbers your way (#720). A receipt in the Inbox can be discarded, with D or its button, thanks to @cDurham (#706).
+
+## 1.14.14
+
+- Details show what's filled in. A thing's Details list only the fields that have a value. An empty field leaves no row (Size stays for anyone who can add one), a line under the box says how many are still empty, and a thing with none filled in has no Details box (#685).
+- How long Kept waits for the AI. Each AI provider has its own wait, from 10 to 240 seconds (80 unless you change it), for a slow model on your own machine. A photo read that runs out says the provider took too long (#686).
+- Fixes. The Inbox says when the AI found nothing in a photo, and a receipt's history names the right line (#680). The Batteries field reads Battery size (#708). The mail-in port reads your region's digits (#683). The Home Assistant app runs Postgres 18.7 (#717).
+
+## 1.14.13
+
+- Print a label to a webhook. A location can send a label's words to an address its owners or admins set, such as a small script that drives a label printer, instead of the browser's print dialog. The address and its secret are stored sealed, and only an explicit Print sends (#639, thanks @strausmann).
+- Numbers read the way you write them. Quantities, number fields, readings, schedules, exchange rates and AI prices and limits all read and show numbers in your region's format: 2,5 in German, Arabic digits in Arabic. A number that could mean two things is refused instead of guessed (#661, #662, thanks @canblmz1; #677, #679). Repeatable text fields keep spaces and commas while typing (#674).
+- The thing page and the map. A thing's name sits beside its photo, and its notes come first under Details (#676). The map has a dishwasher shape (#675).
+- Fixes. The Home Assistant app starts with ssl on when the key is root's alone (#673). A place with a repeatable number field saves its Details again (#699). The AI model list keeps a model you typed (#678). The docs use the app's own words in every language (#693, #700).
+
+## 1.14.12
+
+- The name arrives on its own. A thing's page shows its name and fields as soon as AI has read the photo, without a reload, and looks again when a provider's wait ends (#650).
+- AI settings save. Loading the model list or testing the connection no longer counts as a change, so the open form saves instead of answering "This changed since you opened it" (#651).
+- A photo AI couldn't use says so. When nothing in the model's answer could be used, the photo fails with that reason instead of passing as read. One thing keeps its name and details even when the model gives its box in the wrong units (#649).
+- Fixes and security updates. In languages that write 2,5, the stock dialog no longer saves a quantity of 2,5 as 25. A broken invite or reset link shows "this link is incomplete" instead of an error page (#656), small AI calls are no longer recorded as free (#657), and glob, minimatch, cross-spawn and the docs' astro are on patched versions.
+
+## 1.14.11
+
+- Step through a place. Previous and next on a thing's page, also with `[` and `]`, and Save and next on the edit form, for going through a batch you just captured (#550).
+- Move by scanning. The move sheet scans the label of the place or box it goes to, and each field has a clear button to search again (#575). The installed app gets Scan and Scan session shortcuts on Android (#577).
+- Tags as photos. A tag's page shows its things as a grid of photo tiles in three sizes (#561).
+- More over MCP and tokens. Create and change schedules, link things to each other, and set a rack unit while moving gear into a rack; every change is in the history and can be undone (#620, #631, #547).
+
 ## 1.14.10
 
 - Kept's docs in Simplified Chinese. Every user, admin and install page at keptinventory.info is now in Simplified Chinese too, so the docs speak every language the app does (#626).

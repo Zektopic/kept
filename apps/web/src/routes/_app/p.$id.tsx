@@ -9,7 +9,7 @@
  * "Off in this location" when the Labels module is off. The Unplaced area (D118) is a place too,
  * but a fixed one: it can't be renamed, moved, merged, converted or trashed.
  *
- * List · Grid · Map as on its location's page (#190), remembered for this place: Map is the
+ * List, Grid, Map as on its location's page (#190), remembered for this place: Map is the
  * location's map opened on this place, in place of the list. Not on the Unplaced area, which the
  * map doesn't draw.
  */
@@ -34,6 +34,7 @@ import {
   ChevronEndIcon,
   ChevronStartIcon,
   DocumentIcon,
+  GridIcon,
   LinkIcon,
   PencilIcon,
   PrinterIcon,
@@ -42,6 +43,8 @@ import {
   TrashIcon,
 } from '@/components/icons';
 import { IdChip } from '@/components/id-chip';
+import { PrintToWebhookDialog } from '@/components/label-webhook/print-dialog';
+import { useWebhookRoute } from '@/components/label-webhook/use-webhook-route';
 import {
   EmptyState,
   ErrorState,
@@ -63,6 +66,7 @@ import { ContentsList } from '@/components/places/contents-list';
 import { placeSearch } from '@/components/places/contents-search';
 import { ConvertToContainerDialog } from '@/components/places/convert-dialog';
 import { PlaceCover } from '@/components/places/cover';
+import { FurnitureForm } from '@/components/places/furniture-lazy';
 import {
   PLACE_KIND_ICONS,
   PLACE_KINDS,
@@ -158,6 +162,7 @@ function PlaceScreen({ id, param }: { id: string; param: string }) {
 type Open =
   | 'rename'
   | 'move'
+  | 'compartments'
   | 'merge'
   | 'convert'
   | 'boxes'
@@ -476,6 +481,25 @@ function PlaceBody({ place, location }: { place: PlaceView; location: LocationDe
                 onPress={() => setOpen('boxes')}
               />
             )}
+            {/* #436: next to the other ways to change what a place is. The server decides which
+                places can take compartments (null where it won't, and from an older server). */}
+            {place.addCompartments ? (
+              <ActionRow
+                icon={<GridIcon />}
+                title={<Trans>Add compartments…</Trans>}
+                subtitle={<Trans>Shelves, drawers or cubes, keeping what's in it</Trans>}
+                onPress={() => setOpen('compartments')}
+              />
+            ) : place.kindKey === 'room' && !place.furniture && !place.rack ? (
+              // Room is the kind a new place starts with, so a cupboard is often one: say why
+              // it can't be done instead of hiding it.
+              <ActionRow
+                icon={<GridIcon />}
+                title={<Trans>Add compartments…</Trans>}
+                subtitle={<Trans>If this is furniture, change its kind first</Trans>}
+                muted
+              />
+            ) : null}
             {place.counts.places > 1 ? (
               <ActionRow
                 icon={<ArrowUpDownIcon />}
@@ -512,6 +536,14 @@ function PlaceBody({ place, location }: { place: PlaceView; location: LocationDe
 
       <RenameSheet place={place} isOpen={open === 'rename'} onClose={close} />
       <ReparentSheet place={place} isOpen={open === 'move'} onClose={close} />
+      {/* Not tied to addCompartments: it turns null once the compartments are in, while the
+          sheet is still closing (as Rename and Merge, it is gated by `open` alone). */}
+      <CompartmentsSheet
+        place={place}
+        parentCode={place.addCompartments?.parentCode ?? null}
+        isOpen={open === 'compartments'}
+        onClose={close}
+      />
       <MergePlaceDialog
         place={place}
         isOpen={open === 'merge'}
@@ -559,6 +591,13 @@ function LabelRow({ place, location }: { place: PlaceView; location: LocationDet
   const navigate = useNavigate();
   const on = (location.effectiveModules ?? location.modules).includes('labels');
   const admin = location.role === 'owner' || location.role === 'admin';
+  // With a label webhook set up (every member may ask), "Print its label" sends there.
+  const route = useWebhookRoute(location.id, on && accessOf(location).can('labels.use'));
+  const viaWebhook = route.configured;
+  const [printing, setPrinting] = useState(false);
+  const locationName = useLocationName()(location);
+  const toBuilder = () =>
+    void navigate({ to: '/labels', search: { loc: location.id, places: place.id } });
   const label = useMutation({
     mutationFn: () => placeApi.label(place.id),
     onSuccess: async ({ code }) => {
@@ -622,10 +661,21 @@ function LabelRow({ place, location }: { place: PlaceView; location: LocationDet
           trailing={
             <IdChip code={place.shortCode} variant={place.labelPrinted ? 'tape' : 'quiet'} />
           }
-          onPress={() =>
-            void navigate({ to: '/labels', search: { loc: location.id, places: place.id } })
-          }
+          onPress={() => route.decide(() => setPrinting(true), toBuilder)}
         />
+        {viaWebhook ? (
+          <PrintToWebhookDialog
+            locationId={location.id}
+            locationName={locationName}
+            target={{ kind: 'place', id: place.id }}
+            name={place.isUnplaced ? t`Unplaced` : place.name}
+            code={place.shortCode}
+            path={place.path.slice(0, -1)}
+            isOpen={printing}
+            onOpenChange={setPrinting}
+            onPrintInBrowser={toBuilder}
+          />
+        ) : null}
         {blank}
         {everything}
       </>
@@ -692,6 +742,40 @@ function PlaceAttachment({ attachment: a }: { attachment: PlaceView['attachments
           ? { onPress: file.press }
           : {})}
     />
+  );
+}
+
+/** #436: the furniture dialog for a place that is already there: no name, no own code. */
+function CompartmentsSheet({
+  place,
+  parentCode,
+  isOpen,
+  onClose,
+}: {
+  place: PlaceView;
+  parentCode: string | null;
+  isOpen: boolean;
+  onClose: () => void;
+}) {
+  const current = place.name;
+  return (
+    <Sheet
+      isOpen={isOpen}
+      onOpenChange={(o) => !o && onClose()}
+      title={
+        <Trans>
+          Add compartments to <bdi>{current}</bdi>
+        </Trans>
+      }
+    >
+      {({ close }) => (
+        <FurnitureForm
+          locationId={place.locationId}
+          existing={{ id: place.id, name: place.name, parentCode }}
+          onDone={close}
+        />
+      )}
+    </Sheet>
   );
 }
 

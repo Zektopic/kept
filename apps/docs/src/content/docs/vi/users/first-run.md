@@ -57,7 +57,7 @@ một địa điểm riêng. Chọn **Tạo ngôi nhà đầu tiên của bạn*
 3. **Theo dõi gì.** Ba bản thiết lập:
    - **Thiết yếu**: tìm đồ vật: phòng, hộp, nhãn và tìm kiếm.
    - **Hộ gia đình**: thêm hóa đơn và bảo hành, nhắc nhở, cho mượn, giấy tờ và xe cộ.
-   - **Hoàn chỉnh**: thêm nhiên liệu, đồ vật sắp hết, mật mã, chuyển nhà, và
+   - **Đầy đủ**: thêm nhiên liệu, đồ vật sắp hết, mật mã, chuyển nhà, và
      "Kết nối ChatGPT hoặc Claude".
 
 Múi giờ và tiền tệ lấy từ trình duyệt. Thay đổi chúng, và bật tắt từng mô-đun riêng lẻ,
@@ -105,7 +105,7 @@ chứa tối đa 20 tài khoản như vậy.
 
 **Cài đặt → Tôi → Hiển thị** chứa các lựa chọn hiển thị của thiết bị, được áp dụng trước khi trang vẽ:
 
-- **Ngôn ngữ**: العربية, Deutsch, English, Español, Français, Italiano, Українська, Tiếng Việt hoặc 简体中文.
+- **Ngôn ngữ**: العربية, Deutsch, English, Español, Français, Italiano, Polski, Українська, Tiếng Việt hoặc 简体中文.
   Mở danh sách, hoặc gõ để tìm: tên của chính nó, tên tiếng Anh hoặc tên trong ngôn ngữ bạn đang dùng, và lỗi đánh máy nhỏ không sao (`german`, `deutsch` và `francais` đều được). Tiếng Ả Rập bố cục toàn bộ ứng dụng từ phải sang trái. Trang đăng nhập có bộ chọn giống hệt. Cho đến khi bạn chọn, Kept theo ngôn ngữ của trình duyệt. Email và lời nhắc theo ngôn ngữ bạn chọn gần đây nhất.
 - **Chữ số trong tiếng Ả Rập**: Phương Tây (0123) hoặc Phương Đông (٠١٢٣), chỉ hiện khi ngôn ngữ là Ả Rập.
   ID ngắn và số seri luôn ở chữ số Phương Tây.
@@ -123,6 +123,8 @@ chứa tối đa 20 tài khoản như vậy.
 - **Số tiền** được đọc theo cách vùng của bạn viết. Ở nơi dấu phẩy là dấu thập phân, như ở Việt
   Nam, `1.234` là một nghìn hai trăm ba mươi tư và `12,50` là mười hai rưỡi. Số tiền có thể đọc theo
   hai cách, như `0.125`, sẽ bị từ chối thay vì đoán.
+  Số lượng, trường số, chỉ số đồng hồ, lịch trình, tỷ giá hối đoái, cùng giá và giới hạn AI cũng
+  được đọc theo cách này.
 - **Định dạng ngày**: **Mặc định** (29 Oct, có năm chỉ cho năm khác), 29 Oct 2026,
   29/10/2026 hoặc 2026-10-29 (theo cách Vương quốc Anh viết). Mỗi lựa chọn hiển thị hôm nay viết theo cách đó, trong vùng của bạn. Ngày mua và
   bảo hành luôn hiển thị năm.
@@ -139,15 +141,15 @@ chứa tối đa 20 tài khoản như vậy.
 |---|---|
 | Cơ bản | Trang chủ, các địa điểm của bạn, Quét, Tìm kiếm, và nơi mọi thứ khác ở |
 | Đồ vật & vị trí | thêm vào địa điểm, những gì có trong đó, và trang của một đồ vật cùng các thẻ |
-| Đồ thị & bản đồ 3D | công tắc Danh sách, Lưới, Đồ thị, Bảng, Bản đồ (Bảng trên máy tính), đồ thị 2D hoặc 3D, 3D hoặc mặt bằng, ghim, tầng và Sắp xếp, nơi phòng di chuyển cùng những gì bên trong |
+| Sơ đồ và bản đồ 3D | công tắc Danh sách, Lưới, Đồ thị, Bảng, Bản đồ (Bảng trên máy tính), đồ thị 2D hoặc 3D, 3D hoặc mặt bằng, ghim, tầng và Sắp xếp, nơi phòng di chuyển cùng những gì bên trong |
 | Chụp & Hộp thư đến | chọn gì để chụp, nút chụp, và xem lại Kept đọc được gì |
-| Quét | một phiên quét: đếm, đóng gói hoặc di chuyển, đâu, và điều Finish thay đổi gì |
+| Đang quét | một phiên quét: đếm, đóng gói hoặc di chuyển, đâu, và điều Finish thay đổi gì |
 | Tìm kiếm & nhãn | ô tìm kiếm, khung nhìn đã lưu, Chọn (di chuyển, in nhãn, Di chuyển đến Rác), in nhãn và Quét, có thể dán nhãn trống lên vị trí bạn có |
 | Chuyển nhà | bắt đầu một lần chuyển, các hộp của nó, và chúng ở đâu |
 | Cho mượn | gì đang được mượn, Đánh dấu đã trả, và Cho mượn trên một đồ vật |
-| Lịch trình & nhắc nhở | một lịch trình mới, gì đến hạn, Hoàn thành, và cách nhắc nhở đến bạn |
+| Lịch trình & lời nhắc | một lịch trình mới, gì đến hạn, Hoàn thành, và cách nhắc nhở đến bạn |
 | Giấy tờ & bảo hành | thư viện giấy tờ, gì sắp hết hạn, thêm tệp, yêu cầu bồi thường |
-| Xe cộ & nhiên liệu | danh sách xe cộ, ghi đọc số hoặc dịch vụ, các dịch vụ bạn có thể mở, và nhiên liệu |
+| Xe & nhiên liệu | danh sách xe cộ, ghi đọc số hoặc dịch vụ, các dịch vụ bạn có thể mở, và nhiên liệu |
 | Nhập & xuất | nhập đến từ đâu, tệp, và xuất |
 | Cài đặt & chia sẻ | thông báo, các địa điểm của bạn, mời mọi người, theo dõi gì |
 
